@@ -97,6 +97,7 @@
       endif
     -%}
     <script src="{{ 'ga-cro-analytics.js' | asset_url }}" defer="defer"></script>
+    {%- render 'google-analytics-4' -%}
     {{ content_for_header }}
     {%- endunless -%}
 

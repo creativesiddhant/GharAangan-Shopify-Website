@@ -150,18 +150,34 @@
                 </div>
                 {%- if section.settings.show_policy == true -%}
                   <ul class="hdt-policies hdt-row-flex md:hdt-justify-start hdt-justify-center">
-                    {%- assign has_valid_policy = false -%}
+                    {%- assign rendered_refund = false -%}
+                    {%- assign rendered_shipping = false -%}
+                    {%- assign rendered_terms = false -%}
+                    {%- assign rendered_privacy = false -%}
+                    {%- assign rendered_contact = false -%}
                     {%- for policy in shop.policies -%}
                       {%- if policy != blank -%}
-                        {%- assign has_valid_policy = true -%}
                         <li class="hdt-inline-flex"><a href="{{ policy.url }}">{{ policy.title }}</a></li>
+                        {%- if policy.url contains 'refund' -%}{%- assign rendered_refund = true -%}{%- endif -%}
+                        {%- if policy.url contains 'shipping' -%}{%- assign rendered_shipping = true -%}{%- endif -%}
+                        {%- if policy.url contains 'terms' -%}{%- assign rendered_terms = true -%}{%- endif -%}
+                        {%- if policy.url contains 'privacy' -%}{%- assign rendered_privacy = true -%}{%- endif -%}
+                        {%- if policy.url contains 'contact' -%}{%- assign rendered_contact = true -%}{%- endif -%}
                       {%- endif -%}
                     {%- endfor -%}
-                    {%- unless has_valid_policy -%}
+                    {%- unless rendered_refund -%}
+                      <li class="hdt-inline-flex"><a href="/policies/refund-policy">Refund Policy</a></li>
+                    {%- endunless -%}
+                    {%- unless rendered_shipping -%}
+                      <li class="hdt-inline-flex"><a href="/policies/shipping-policy">Shipping Policy</a></li>
+                    {%- endunless -%}
+                    {%- unless rendered_terms -%}
+                      <li class="hdt-inline-flex"><a href="/policies/terms-of-service">Terms of Service</a></li>
+                    {%- endunless -%}
+                    {%- unless rendered_privacy -%}
                       <li class="hdt-inline-flex"><a href="/policies/privacy-policy">Privacy Policy</a></li>
-                      <li class="hdt-inline-flex"><a href="/pages/refund-return-policies">Refund & Return Policy</a></li>
-                      <li class="hdt-inline-flex"><a href="/pages/shipping-delivery">Shipping Policy</a></li>
-                      <li class="hdt-inline-flex"><a href="/pages/terms-and-conditions">Terms of Service</a></li>
+                    {%- endunless -%}
+                    {%- unless rendered_contact -%}
                       <li class="hdt-inline-flex"><a href="/pages/contact">Contact Us</a></li>
                     {%- endunless -%}
                   </ul>

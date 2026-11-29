@@ -1,0 +1,28 @@
+{%- comment -%}
+  snippets/google-analytics-4.liquid
+  Direct Google Analytics 4 (GA4) Tag Fallback for Ghar Aangan.
+  
+  HOW TO USE:
+  1. Primary & Recommended: Connect GA4 via the official "Google & YouTube" Shopify sales channel
+     (Shopify Admin > Sales channels > Google & YouTube > Settings > Connect Google Analytics).
+     This captures full server-side & checkout conversion funnels automatically.
+  2. Fallback / Direct Tag: If you prefer direct Liquid integration, replace 'G-XXXXXXXXXX'
+     below with your actual GA4 Measurement ID (e.g., G-ABC123XYZ) and render this snippet in layout/theme.liquid.
+{%- endcomment -%}
+
+{%- assign ga4_measurement_id = settings.ga4_measurement_id | default: 'G-XXXXXXXXXX' -%}
+
+{%- if ga4_measurement_id != 'G-XXXXXXXXXX' and ga4_measurement_id != blank -%}
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga4_measurement_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ ga4_measurement_id }}', {
+      'send_page_view': true,
+      'currency': 'INR',
+      'cookie_flags': 'SameSite=None;Secure'
+    });
+  </script>
+{%- endif -%}
