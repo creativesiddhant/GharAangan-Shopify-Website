@@ -155,8 +155,10 @@
                     {%- assign rendered_terms = false -%}
                     {%- assign rendered_privacy = false -%}
                     {%- assign rendered_contact = false -%}
+                    {%- assign has_valid_policy = false -%}
                     {%- for policy in shop.policies -%}
                       {%- if policy != blank -%}
+                        {%- assign has_valid_policy = true -%}
                         <li class="hdt-inline-flex"><a href="{{ policy.url }}">{{ policy.title }}</a></li>
                         {%- if policy.url contains 'refund' -%}{%- assign rendered_refund = true -%}{%- endif -%}
                         {%- if policy.url contains 'shipping' -%}{%- assign rendered_shipping = true -%}{%- endif -%}
