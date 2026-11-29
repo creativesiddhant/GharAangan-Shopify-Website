@@ -41,7 +41,11 @@
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when '1' -%}
-            {%- assign heading_titles = block.settings.heading | default: heading_title -%}
+            {%- if request.page_type == "policy" -%}
+              {%- assign heading_titles = page_title | default: policy.title -%}
+            {%- else -%}
+              {%- assign heading_titles = block.settings.heading | default: heading_title -%}
+            {%- endif -%}
             <div class="hdt-heading-template-text" {{ block.shopify_attributes }}>
               <{{ tagName }} class="hdt-{{ block.settings.heading_size }} hdt-s-text {{ block.settings.text_color }}{% if block.settings.hidden_br_mobile %} hdt-br-hidden{% endif %}{% if block.settings.hidden_on_mobile %} hdt-hide-mobile {% endif %}"> {{ heading_titles }} </{{ tagName }}>
               {%- if block.settings.heading_size == "h_custom" -%}

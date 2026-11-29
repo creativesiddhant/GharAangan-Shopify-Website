@@ -123,9 +123,6 @@
       {%- sections 'header-group' -%}
     {%- endunless -%}
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
-      {%- if request.page_type == "policy" -%}
-        {%- section 'main-heading' -%}
-      {%- endif -%}
       {{ content_for_layout }}
       {%- if template.suffix == 'only_config' -%}
         {%- section 'color-swatch' -%}
