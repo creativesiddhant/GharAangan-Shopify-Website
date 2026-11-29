@@ -27,6 +27,10 @@
       {%- render 'page-refund-policy-custom' -%}
     {%- elsif page.handle == 'terms-and-conditions' or page.handle == 'terms-of-service' or page.handle == 'terms' -%}
       {%- render 'page-terms-custom' -%}
+    {%- elsif page.handle == 'privacy-policy' or page.handle == 'privacy' -%}
+      {%- render 'page-privacy-custom' -%}
+    {%- elsif page.handle == 'contact-information' or page.handle == 'legal-notice' -%}
+      {%- render 'page-contact-custom' -%}
     {%- elsif page.content != blank -%}
       <div class="hdt-main-area hdt-rte hdt-relative">
       {{ page.content }}
