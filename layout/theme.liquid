@@ -62,13 +62,23 @@
       {%- if page_description != blank -%}
         {{ page_description | escape }}
       {%- elsif request.page_type == 'product' -%}
-        Buy {{ product.title }} by Ghar Aangan. Handcrafted Vedic A2 Badri cow Bilona ghee & Himalayan foods from Uttarakhand. 100% pure, lab-tested, delivered across India.
+        {%- if product.description != blank -%}
+          {{ product.description | strip_html | truncatewords: 26 | escape }}
+        {%- elsif product.title contains 'Ghee' or product.type == 'Ghee' -%}
+          Buy authentic {{ product.title }} by Ghar Aangan. Traditional wood-fired Vedic A2 Badri cow Bilona ghee handcrafted in Uttarakhand. Lab-tested A2 purity delivered across India.
+        {%- elsif product.title contains 'Honey' or product.type == 'Honey' -%}
+          Buy pure raw {{ product.title }} by Ghar Aangan. Wild high-altitude Himalayan multi-floral honey from Uttarakhand. Unheated, raw, zero preservatives.
+        {%- else -%}
+          Buy authentic {{ product.title }} by Ghar Aangan. Farm-fresh, traditional Himalayan foods and heirloom mountain harvests from Uttarakhand delivered across India.
+        {%- endif -%}
       {%- elsif request.page_type == 'collection' -%}
         Explore authentic {{ collection.title }} handcrafted in Uttarakhand by Ghar Aangan. Pure Vedic Bilona A2 Badri cow ghee, mountain raw honey & organic Pahadi essentials.
       {%- elsif request.page_type == 'article' -%}
         {{ article.excerpt_or_content | strip_html | truncatewords: 25 | escape }}
       {%- elsif request.page_type == 'page' and page.content != blank -%}
         {{ page.content | strip_html | truncatewords: 25 | escape }}
+      {%- elsif request.page_type == 'policy' -%}
+        Official customer care, store policies, delivery standards, and service terms for Ghar Aangan, handcrafted in Uttarakhand.
       {%- else -%}
         Pure Himalayan foods & wood-fired A2 Badri cow Bilona ghee, handcrafted in Uttarakhand with ancient Vedic traditions. Certified A2 purity delivered across India.
       {%- endif -%}

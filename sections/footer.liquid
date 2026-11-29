@@ -50,6 +50,7 @@
                         <li><a href="/pages/the-bilona-method" class="hdt-footer-menu_item hdt-s-text2 {{ section.settings.text_size }}">The 5-Step Bilona Method</a></li>
                         <li><a href="/collections/all" class="hdt-footer-menu_item hdt-s-text2 {{ section.settings.text_size }}">Shop All Products</a></li>
                         <li><a href="/pages/terms-and-conditions" class="hdt-footer-menu_item hdt-s-text2 {{ section.settings.text_size }}">Terms & Conditions</a></li>
+                        <li><a href="/policies/privacy-policy" class="hdt-footer-menu_item hdt-s-text2 {{ section.settings.text_size }}">Privacy Policy</a></li>
                       {%- else -%}
                         <li><a href="/pages/contact" class="hdt-footer-menu_item hdt-s-text2 {{ section.settings.text_size }}">Contact Us</a></li>
                         <li><a href="/pages/frequently-asked-questions" class="hdt-footer-menu_item hdt-s-text2 {{ section.settings.text_size }}">FAQs</a></li>
@@ -149,11 +150,20 @@
                 </div>
                 {%- if section.settings.show_policy == true -%}
                   <ul class="hdt-policies hdt-row-flex md:hdt-justify-start hdt-justify-center">
+                    {%- assign has_valid_policy = false -%}
                     {%- for policy in shop.policies -%}
                       {%- if policy != blank -%}
+                        {%- assign has_valid_policy = true -%}
                         <li class="hdt-inline-flex"><a href="{{ policy.url }}">{{ policy.title }}</a></li>
                       {%- endif -%}
                     {%- endfor -%}
+                    {%- unless has_valid_policy -%}
+                      <li class="hdt-inline-flex"><a href="/policies/privacy-policy">Privacy Policy</a></li>
+                      <li class="hdt-inline-flex"><a href="/pages/refund-return-policies">Refund & Return Policy</a></li>
+                      <li class="hdt-inline-flex"><a href="/pages/shipping-delivery">Shipping Policy</a></li>
+                      <li class="hdt-inline-flex"><a href="/pages/terms-and-conditions">Terms of Service</a></li>
+                      <li class="hdt-inline-flex"><a href="/pages/contact">Contact Us</a></li>
+                    {%- endunless -%}
                   </ul>
                 {%- endif -%}
               </div>

@@ -93,7 +93,7 @@
         "enable_follow_on_shop": false,
         "show_currency": true,
         "show_language": true,
-        "show_policy": false,
+        "show_policy": true,
         "section_fullwidth": false,
         "color_scheme": "scheme-1",
         "spacing_top": 0,
