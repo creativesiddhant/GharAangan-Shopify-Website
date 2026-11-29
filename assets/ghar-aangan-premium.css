@@ -3781,22 +3781,48 @@ body[class*="5l"] .ga-cod-price-note:not(.ga-prepaid-tag) {
   text-decoration-color: #1a332c !important;
 }
 
+/* Bottom Bar Grid to Flex for Desktop: Prevents Legal Notice Orphan Wrap */
+@media (min-width: 768px) {
+  .hdt-footer-bt-bar {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 24px !important;
+  }
+  .hdt-footer-copyright {
+    flex: 1 1 auto !important;
+    max-width: none !important;
+  }
+  .hdt-footer-payments {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+  }
+}
+
 /* Legal Policy Links - Clean, Elegant Secondary Navigation */
 .hdt-footer-section .hdt-policies,
 .hdt-policies {
   display: flex !important;
-  flex-wrap: wrap !important;
   align-items: center !important;
-  gap: 8px 18px !important;
   margin-top: 8px !important;
   padding: 0 !important;
   list-style: none !important;
+  gap: 8px 16px !important;
+}
+
+/* On Desktop (>= 992px), enforce clean single-line flow so Legal Notice never orphans */
+@media (min-width: 992px) {
+  .hdt-policies {
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+  }
 }
 
 .hdt-policies li {
   display: inline-flex !important;
   align-items: center !important;
   margin: 0 !important;
+  white-space: nowrap !important;
 }
 
 .hdt-policies li a {
@@ -3827,6 +3853,7 @@ body[class*="5l"] .ga-cod-price-note:not(.ga-prepaid-tag) {
   }
   .hdt-policies {
     justify-content: center !important;
+    flex-wrap: wrap !important;
     gap: 8px 14px !important;
   }
   .hdt-policies li a {
