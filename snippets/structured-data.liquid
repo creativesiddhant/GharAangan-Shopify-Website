@@ -99,9 +99,14 @@
   </script>
 
   {%- comment -%} 3. ORGANIZATION / BRAND SCHEMA (Google Knowledge Graph & Sitelinks) {%- endcomment -%}
-  {%- assign logo_url = 'https://www.gharaangan.com/cdn/shop/files/logo_shopify.svg?v=1783989698&width=600' -%}
+  {%- assign raw_logo_url = 'https://www.gharaangan.com/cdn/shop/files/logo_shopify.svg?v=1783989698&width=600' -%}
   {%- if settings.logo != blank -%}
-    {%- assign logo_url = settings.logo | image_url: width: 600 -%}
+    {%- assign raw_logo_url = settings.logo | image_url: width: 600 -%}
+  {%- endif -%}
+  {%- if raw_logo_url contains '://' -%}
+    {%- assign logo_url = raw_logo_url -%}
+  {%- else -%}
+    {%- assign logo_url = 'https:' | append: raw_logo_url -%}
   {%- endif -%}
   <script type="application/ld+json">
     {
@@ -162,7 +167,19 @@
           "@type": "Brand",
           "name": "Ghar Aangan"
         },
-        "category": "Food, Beverages & Tobacco > Food Items > Cooking Oils & Fats > Ghee",
+        {%- assign product_category = "Food, Beverages & Tobacco > Food Items > Cooking Oils & Fats > Ghee" -%}
+        {%- if product.handle contains 'honey' or product.type contains 'Honey' -%}
+          {%- assign product_category = "Food, Beverages & Tobacco > Food Items > Condiments & Sauces > Sweeteners > Honey" -%}
+        {%- elsif product.handle contains 'dal' or product.handle contains 'pulse' or product.type contains 'Dal' -%}
+          {%- assign product_category = "Food, Beverages & Tobacco > Food Items > Grains, Rice & Cereal Products > Pulses & Beans" -%}
+        {%- elsif product.handle contains 'salt' or product.type contains 'Salt' -%}
+          {%- assign product_category = "Food, Beverages & Tobacco > Food Items > Seasonings & Spices > Salt" -%}
+        {%- elsif product.handle contains 'flour' or product.handle contains 'mandua' or product.handle contains 'millet' -%}
+          {%- assign product_category = "Food, Beverages & Tobacco > Food Items > Grains, Rice & Cereal Products > Flour" -%}
+        {%- elsif product.handle contains 'jaggery' or product.handle contains 'gud' -%}
+          {%- assign product_category = "Food, Beverages & Tobacco > Food Items > Condiments & Sauces > Sweeteners > Jaggery" -%}
+        {%- endif -%}
+        "category": {{ product_category | json }},
         "offers": [
           {%- for variant in product.variants -%}
             {
@@ -217,7 +234,13 @@
                 "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
                 "merchantReturnDays": 7,
                 "returnMethod": "https://schema.org/ReturnByMail",
-                "returnFees": "https://schema.org/FreeReturn"
+                "returnFees": "https://schema.org/FreeReturn",
+                "refundType": "https://schema.org/FullRefund",
+                "returnShippingFeesAmount": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "INR"
+                }
               }
             }{%- unless forloop.last -%},{%- endunless -%}
           {%- endfor -%}
@@ -260,7 +283,7 @@
           {%- if logo_url != blank -%}
           "logo": {
             "@type": "ImageObject",
-            "url": "https:{{ logo_url }}"
+            "url": "{{ logo_url }}"
           }
           {%- endif -%}
         },

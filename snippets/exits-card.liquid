@@ -47,10 +47,12 @@
         {%- if featured_media -%}
           <a data-pr-url href="{{ product_url }}" data-instant calc-nav class="hdt-card-product__media-wrapp hdt-ratio"{% if image_ratio == 'adapt_image' %} style="--aspect-ratioapt: {{ featured_media.aspect_ratio }}"{% endif %}>
             {%- liquid
-              echo featured_media | image_url: width: featured_media.width | image_tag: loading: 'lazy', sizes: sizes, widths: '165, 360', data-widths: '[165, 360]', class: 'hdt-card-product__media--main'
+              assign card_alt_main = featured_media.alt | default: card_product.title | append: ' - Pure A2 Vedic Bilona Ghee & Himalayan Foods | Ghar Aangan' | escape
+              echo featured_media | image_url: width: featured_media.width | image_tag: alt: card_alt_main, loading: 'lazy', sizes: sizes, widths: '165, 360', data-widths: '[165, 360]', class: 'hdt-card-product__media--main'
               if card_product.media[1] != null and settings.show_secondary_image
                 assign next_media = card_product.media[featured_media.position] | default: card_product.media[1]
-                echo next_media | image_url: width: next_media.width | image_tag: loading: 'lazy', sizes: sizes, widths: '165, 360', class: 'hdt-card-product__media--hover'
+                assign card_alt_hover = next_media.alt | default: card_product.title | append: ' - Uttarakhand Mountain Harvest | Ghar Aangan' | escape
+                echo next_media | image_url: width: next_media.width | image_tag: alt: card_alt_hover, loading: 'lazy', sizes: sizes, widths: '165, 360', class: 'hdt-card-product__media--hover'
               endif
             -%}
           </a>
