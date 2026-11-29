@@ -3745,3 +3745,93 @@ body[class*="5l"] .ga-cod-price-note:not(.ga-prepaid-tag) {
   border-radius: 6px !important;
 }
 
+/* ==========================================================================
+   8. FOOTER HIERARCHY: DESIGNER ATTRIBUTION & LEGAL POLICY NAVIGATION
+   ========================================================================== */
+.hdt-footer-copyright {
+  gap: 10px !important;
+}
+
+.hdt-coppy-right {
+  font-size: 1.35rem !important;
+  color: #333333 !important;
+  line-height: 1.6 !important;
+}
+
+.hdt-coppy-right .ga-brand-copy {
+  font-weight: 600 !important;
+  color: #1a332c !important;
+}
+
+/* Siddhant Saxena - Bold Designer Credit with Luxury Brand Accent */
+.hdt-coppy-right a,
+.hdt-coppy-right .ga-designer-link {
+  font-weight: 700 !important;
+  color: #1a332c !important;
+  text-decoration: underline !important;
+  text-decoration-color: #cda250 !important;
+  text-underline-offset: 3px !important;
+  transition: all 0.25s ease !important;
+  display: inline-block !important;
+}
+
+.hdt-coppy-right a:hover,
+.hdt-coppy-right .ga-designer-link:hover {
+  color: #cda250 !important;
+  text-decoration-color: #1a332c !important;
+}
+
+/* Legal Policy Links - Clean, Elegant Secondary Navigation */
+.hdt-footer-section .hdt-policies,
+.hdt-policies {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px 18px !important;
+  margin-top: 8px !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.hdt-policies li {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+}
+
+.hdt-policies li a {
+  font-size: 1.25rem !important;
+  font-weight: 450 !important;
+  color: #666666 !important;
+  text-decoration: none !important;
+  letter-spacing: 0.01em !important;
+  transition: color 0.2s ease, text-decoration 0.2s ease !important;
+}
+
+.hdt-policies li a:hover {
+  color: #1a332c !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+@media (max-width: 767px) {
+  .hdt-list-toleft {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .hdt-coppy-right {
+    text-align: center !important;
+    font-size: 1.25rem !important;
+    line-height: 1.65 !important;
+    margin-bottom: 8px !important;
+  }
+  .hdt-policies {
+    justify-content: center !important;
+    gap: 8px 14px !important;
+  }
+  .hdt-policies li a {
+    font-size: 1.2rem !important;
+  }
+}
+
+
