@@ -35,7 +35,7 @@
             {%- if symbol != blank -%}
               <img
                 src="{{ symbol | image_url: width: 32 }}"
-                alt=""
+                alt="{{ title | default: 'Ghar Aangan Product Feature' | escape }}"
                 class="cart-item__disclosure-tooltip-symbol"
                 width="40"
                 height="31"
@@ -103,7 +103,7 @@
                     {%- if symbol != blank -%}
                       <img
                         src="{{ symbol | image_url: width: 40 }}"
-                        alt=""
+                        alt="{{ title | default: 'Ghar Aangan Product Feature' | escape }}"
                         class="cart-disclosure-modal__symbol"
                         width="40"
                         height="31"

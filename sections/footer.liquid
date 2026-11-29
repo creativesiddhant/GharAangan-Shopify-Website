@@ -196,7 +196,7 @@
                     {%- assign getIMG = img | remove_first: "cust4__" -%}
                     {%- assign image = images[getIMG] -%}
                     {%- if image == blank -%}{%- continue -%}{%- endif -%}
-                    <img loading="lazy" class="lazyloadhdt hdt-icon-payment" src="https://cdn.shopify.com/s/assets/payment_icons/generic-dfdcaf09b6731ca14dd7441354c0ad8bc934184eb15ae1fda6a6b9e307675485.svg" data-src="{{ image | image_url: width: 100 }}" width="{{ image.width }}" height="{{ image.height }}"  alt="{{ image.alt | escape }}" />
+                    <img loading="lazy" class="lazyloadhdt hdt-icon-payment" src="https://cdn.shopify.com/s/assets/payment_icons/generic-dfdcaf09b6731ca14dd7441354c0ad8bc934184eb15ae1fda6a6b9e307675485.svg" data-src="{{ image | image_url: width: 100 }}" width="{{ image.width }}" height="{{ image.height }}"  alt="{{ image.alt | default: 'Ghar Aangan Accepted Payment Method' | escape }}" />
                   {%- else -%}
                     {% comment %} <img loading="lazy" class="lazyloadhdt" src="{{ img | payment_type_svg_tag }}" width="{{ img.width }}" height="{{ img.height }}"  alt="{{ img | replace: '_', ' ' }}" /> {% endcomment %}
                     {{ img | payment_type_svg_tag: class: 'hdt-icon-payment hdt-inline-block' }}

@@ -77,6 +77,7 @@
       {% endcase %}
     </span>
     {%- render 'loading-spinner' -%}
+    {%- assign thumb_alt = media.preview_image.alt | default: product.title | append: ' - Pure A2 Vedic Badri Ghee & Himalayan Foods | Ghar Aangan' | escape -%}
     <div class="product__media media media--transparent">
       {{
         media.preview_image
@@ -85,7 +86,8 @@
           class: image_class,
           loading: lazy,
           sizes: sizes,
-          widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946'
+          widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946',
+          alt: thumb_alt
       }}
     </div>
     <button

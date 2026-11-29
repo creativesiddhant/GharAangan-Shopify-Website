@@ -19,7 +19,7 @@
         {%- if image != blank -%}
           {{ image | image_url: width: image.width | image_tag: loading: 'lazy', width: image.width, height: image.height, class: 'hdt-radius', sizes: "462px", widths: "462, 924"}}
         {%- else -%} 
-          <img class="hdt-gift-card__image hdt-radius" src="{{ 'gift-card/card.svg' | shopify_asset_url }}" alt="" height="{{ 462 | divided_by: 1.59 }}" width="462">
+          <img class="hdt-gift-card__image hdt-radius" src="{{ 'gift-card/card.svg' | shopify_asset_url }}" alt="Ghar Aangan Authentic Himalayan Gift Card" height="{{ 462 | divided_by: 1.59 }}" width="462">
         {%- endif -%}
       </div>
       <div class="hdt-gift-card__price">
