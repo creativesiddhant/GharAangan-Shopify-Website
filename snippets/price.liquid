@@ -152,7 +152,20 @@
     if product.handle contains 'pahadi-honey-2-in-1-combo-35g' or product.handle contains 'combo-35g'
       assign is_honey_combo_35g = true
     endif
+    assign is_festive_ghee_300_off = false
+    if product.handle contains 'ghee'
+      if product.handle contains '1l' or product.handle contains '2l' or product.handle contains '5l' or product.handle contains '2-litres'
+        unless product.handle contains '550ml'
+          assign is_festive_ghee_300_off = true
+        endunless
+      endif
+    endif
   -%}
+  {%- if is_festive_ghee_300_off -%}
+    <div class="ga-festive-offer-wrap">
+      <span class="ga-festive-offer-pill">🎄 NEW YEAR FESTIVE OFFER • FLAT ₹300 OFF</span>
+    </div>
+  {%- endif -%}
   {%- if is_free_shipping_product -%}
     <div class="ga-price-free-shipping-wrap">
       <span class="ga-price-free-shipping-badge">

@@ -991,6 +991,15 @@
             assign savings_amount = compare_price | minus: price
             assign discount_pct = savings_amount | times: 100 | divided_by: compare_price
           endif
+
+          assign is_festive_ghee_300_off = false
+          if category == 'ghee'
+            if product_handle contains '1l' or product_handle contains '2l' or product_handle contains '5l' or product_handle contains '2-litres'
+              unless product_handle contains '550ml'
+                assign is_festive_ghee_300_off = true
+              endunless
+            endif
+          endif
         -%}
 
         <div class="ga-spec-card{% if is_featured %} is-featured{% endif %}" data-category="{{ category }}" {{ block.shopify_attributes }}>
@@ -998,8 +1007,10 @@
             <span class="ga-spec-badge-left">{{ badge_text }}</span>
           {%- endif -%}
 
-          <span class="ga-spec-badge-right" data-spec-badge-save>
-            {%- if discount_pct > 0 -%}
+          <span class="ga-spec-badge-right{% if is_festive_ghee_300_off %} is-festive-offer{% endif %}" data-spec-badge-save>
+            {%- if is_festive_ghee_300_off -%}
+              🎄 ₹300 OFF
+            {%- elsif discount_pct > 0 -%}
               SAVE {{ discount_pct }}%
             {%- else -%}
               100% PURE
@@ -1119,7 +1130,9 @@
                 <span class="ga-spec-compare" data-spec-compare style="display:none;"></span>
               {%- endif -%}
             </div>
-            {%- if discount_pct > 0 -%}
+            {%- if is_festive_ghee_300_off -%}
+              <span class="ga-spec-saving-pill is-festive-offer" data-spec-saving-pill>🎄 New Year Offer: ₹300 OFF</span>
+            {%- elsif discount_pct > 0 -%}
               <span class="ga-spec-saving-pill" data-spec-saving-pill>Save {{ savings_amount | money }}</span>
             {%- else -%}
               <span class="ga-spec-saving-pill" data-spec-saving-pill style="display:none;"></span>

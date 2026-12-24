@@ -447,12 +447,12 @@
             "title": "1 Litre Glass Jar - A2 Desi Pahadi Ghee",
             "category": "ghee",
             "is_featured": true,
-            "badge_text": "MOST POPULAR",
+            "badge_text": "🎄 ₹300 OFF • POPULAR",
             "origin_tag": "Danedar Granular Texture",
             "highlight": "Our flagship best-seller. Optimal monthly family size for pure daily wellness, gut health, and authentic Himalayan aroma.",
             "single_size_label": "1 Litre Glass Jar",
-            "default_price": 39900,
-            "default_compare_price": 44900
+            "default_price": 159900,
+            "default_compare_price": 189900
           }
         },
         "specialty_ghee_2l": {
@@ -462,12 +462,12 @@
             "title": "2 Litres (2 x 1L) - A2 Desi Pahadi Ghee",
             "category": "ghee",
             "is_featured": false,
-            "badge_text": "Twin Jar Saver",
+            "badge_text": "🎄 ₹300 OFF • TWIN PACK",
             "origin_tag": "100% Free Express Delivery",
             "highlight": "Two fresh 1L glass jars with economical twin jar savings. Free Express Delivery.",
             "single_size_label": "2 Litres (2 x 1L Jars)",
-            "default_price": 39900,
-            "default_compare_price": 44900
+            "default_price": 339900,
+            "default_compare_price": 369900
           }
         },
         "specialty_ghee_5l": {
@@ -477,12 +477,12 @@
             "title": "5 Litres Family Pack - A2 Desi Pahadi Ghee",
             "category": "ghee",
             "is_featured": false,
-            "badge_text": "Family Stock Saver",
+            "badge_text": "🎄 ₹300 OFF • FAMILY PACK",
             "origin_tag": "Lowest Cost-Per-Litre",
             "highlight": "Maximum value family pack with 12-18 months shelf-life & Free Express Delivery.",
             "single_size_label": "5 Litres Family Pack",
-            "default_price": 39900,
-            "default_compare_price": 44900
+            "default_price": 879900,
+            "default_compare_price": 909900
           }
         },
         "specialty_honey_combo_35g": {
