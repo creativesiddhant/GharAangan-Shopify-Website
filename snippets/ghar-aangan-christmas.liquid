@@ -1,0 +1,377 @@
+{%- comment -%}
+  Ghar Aangan - Luxury Christmas Festive Theme (2026)
+  Inspired by AEmotionStudio/ComfyUI-ChristmasTheme
+  Includes:
+  - 8 SVG Snowflake Designs (GPU-accelerated, visible on light & dark backgrounds)
+  - Twinkling Christmas Fairy Lights Garland along the header
+  - Festive Holly Crimson & Pine Evergreen UI Accents
+  - 100% non-blocking (pointer-events: none), mobile-responsive, reduced-motion safe
+{%- endcomment -%}
+
+<style id="ga-christmas-theme-styles">
+  /* 1. Festive Announcement Bar (Holly Crimson & Pine Evergreen) */
+  .hdt-announcement-bar,
+  [id*="announcement_bar"] .hdt-section-spacing,
+  .hdt-announcement-bar-section .hdt-announcement-bar {
+    background: linear-gradient(90deg, #6d141b 0%, #173d2b 50%, #6d141b 100%) !important;
+    color: #fffaf0 !important;
+    border-bottom: 1.5px solid rgba(205, 162, 80, 0.65) !important;
+    padding-top: 10px !important;
+  }
+  [id*="announcement_bar"] *,
+  .hdt-announcement-bar * {
+    color: #fffaf0 !important;
+  }
+
+  /* 2. Christmas Fairy Lights Garland (Below drawers/modals/WhatsApp, above sticky header) */
+  .ga-xmas-lights-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 26px;
+    pointer-events: none !important;
+    z-index: 150;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .ga-xmas-wire {
+    position: absolute;
+    top: -15px;
+    left: -2%;
+    width: 104%;
+    height: 22px;
+    border-bottom: 1.5px solid rgba(205, 162, 80, 0.45);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .ga-xmas-bulbs {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0 8px;
+    margin: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .ga-xmas-bulb {
+    position: relative;
+    width: 7px;
+    height: 12px;
+    border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+    margin-top: 3px;
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+
+  .ga-xmas-bulb::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    background: #1a332c;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .ga-xmas-bulb--red {
+    background: #ff3b4e;
+    box-shadow: 0 0 8px 2px rgba(255, 59, 78, 0.65);
+    animation: gaTwinkleA 2.2s infinite ease-in-out;
+  }
+  .ga-xmas-bulb--gold {
+    background: #ffd166;
+    box-shadow: 0 0 9px 2px rgba(255, 209, 102, 0.75);
+    animation: gaTwinkleB 2.6s infinite ease-in-out;
+  }
+  .ga-xmas-bulb--green {
+    background: #34b87a;
+    box-shadow: 0 0 8px 2px rgba(52, 184, 122, 0.65);
+    animation: gaTwinkleA 2.9s infinite ease-in-out 0.6s;
+  }
+  .ga-xmas-bulb--warm {
+    background: #fff3b0;
+    box-shadow: 0 0 10px 3px rgba(255, 243, 176, 0.75);
+    animation: gaTwinkleB 2.1s infinite ease-in-out 1.1s;
+  }
+
+  @keyframes gaTwinkleA {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.42; transform: scale(0.92); }
+  }
+  @keyframes gaTwinkleB {
+    0%, 100% { opacity: 0.48; transform: scale(0.94); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+
+  /* 3. Snowfall Container (Always non-blocking, below drawers/modals/WhatsApp) */
+  #ga-xmas-snow-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none !important;
+    z-index: 140;
+    overflow: hidden;
+  }
+
+  .ga-xmas-flake {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none !important;
+    will-change: transform;
+  }
+
+  /* 4. Festive Luxury Touches on Cards, Header & Footer */
+  .hdt-header-sticky,
+  header.hdt-section-header {
+    border-bottom: 1.5px solid rgba(205, 162, 80, 0.35) !important;
+  }
+
+  .hdt-card-product .hdt-card-product__wrapper,
+  .ga-specialty-card {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease !important;
+  }
+
+  .hdt-card-product:hover .hdt-card-product__wrapper,
+  .ga-specialty-card:hover {
+    box-shadow: 0 10px 28px rgba(139, 30, 38, 0.10), 0 0 0 1px rgba(205, 162, 80, 0.45) !important;
+  }
+
+  /* Festive WhatsApp Button Subtle Holiday Ring */
+  .ga-whatsapp-btn {
+    box-shadow: 0 4px 18px rgba(37, 211, 102, 0.42), 0 0 0 2px rgba(205, 162, 80, 0.45) !important;
+  }
+
+  /* Mobile Adjustments */
+  @media (max-width: 767px) {
+    .hdt-announcement-bar,
+    [id*="announcement_bar"] .hdt-section-spacing,
+    .hdt-announcement-bar-section .hdt-announcement-bar {
+      padding-top: 8px !important;
+    }
+    .ga-xmas-lights-wrap {
+      height: 22px;
+    }
+    .ga-xmas-bulb {
+      width: 6px;
+      height: 10px;
+      margin-top: 2px;
+    }
+    .ga-xmas-bulb:nth-child(n+11) {
+      display: none;
+    }
+  }
+
+  /* Accessibility: Respect Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    #ga-xmas-snow-layer {
+      display: none !important;
+    }
+    .ga-xmas-bulb {
+      animation: none !important;
+      opacity: 0.9 !important;
+    }
+  }
+</style>
+
+<!-- Christmas Fairy Lights Garland -->
+<div class="ga-xmas-lights-wrap" aria-hidden="true">
+  <div class="ga-xmas-wire"></div>
+  <ul class="ga-xmas-bulbs">
+    <li class="ga-xmas-bulb ga-xmas-bulb--red"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--gold"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--green"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--warm"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--red"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--gold"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--green"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--warm"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--red"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--gold"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--green"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--warm"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--red"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--gold"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--green"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--warm"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--red"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--gold"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--green"></li>
+    <li class="ga-xmas-bulb ga-xmas-bulb--warm"></li>
+  </ul>
+</div>
+
+<!-- Christmas Snowfall Layer -->
+<div id="ga-xmas-snow-layer" aria-hidden="true"></div>
+
+<script>
+  (function() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    var container = document.getElementById('ga-xmas-snow-layer');
+    if (!container) return;
+
+    // 8 SVG Snowflake Generators from AEmotionStudio/ComfyUI-ChristmasTheme
+    var SNOWFLAKE_TYPES = {
+      branched: function(size) {
+        var d = '';
+        for (var i = 0; i < 6; i++) {
+          var angle = (Math.PI / 3) * i;
+          var cos = Math.cos(angle), sin = Math.sin(angle);
+          d += 'M ' + (size / 2) + ' ' + (size / 2) + ' L ' + (size / 2 + sin * size * 0.45) + ' ' + (size / 2 - cos * size * 0.45) + ' ';
+          var bx = size / 2 + sin * size * 0.25, by = size / 2 - cos * size * 0.25;
+          var bLen = size * 0.15, bAngle = Math.PI / 5;
+          d += 'M ' + bx + ' ' + by + ' L ' + (bx + Math.sin(angle - bAngle) * bLen) + ' ' + (by - Math.cos(angle - bAngle) * bLen) + ' ';
+          d += 'M ' + bx + ' ' + by + ' L ' + (bx + Math.sin(angle + bAngle) * bLen) + ' ' + (by - Math.cos(angle + bAngle) * bLen) + ' ';
+        }
+        return d;
+      },
+      minimal: function(size) {
+        var d = '';
+        for (var i = 0; i < 6; i++) {
+          var angle = (Math.PI / 3) * i;
+          var cos = Math.cos(angle), sin = Math.sin(angle);
+          d += 'M ' + (size / 2) + ' ' + (size / 2) + ' L ' + (size / 2 + sin * size * 0.45) + ' ' + (size / 2 - cos * size * 0.45) + ' ';
+          var bx = size / 2 + sin * size * 0.25, by = size / 2 - cos * size * 0.25;
+          var bLen = size * 0.12;
+          d += 'M ' + bx + ' ' + by + ' L ' + (bx + Math.sin(angle - Math.PI / 4) * bLen) + ' ' + (by - Math.cos(angle - Math.PI / 4) * bLen) + ' ';
+          d += 'M ' + bx + ' ' + by + ' L ' + (bx + Math.sin(angle + Math.PI / 4) * bLen) + ' ' + (by - Math.cos(angle + Math.PI / 4) * bLen) + ' ';
+        }
+        return d;
+      },
+      stellar: function(size) {
+        var d = '';
+        for (var i = 0; i < 6; i++) {
+          var angle = (Math.PI / 3) * i;
+          var cos = Math.cos(angle), sin = Math.sin(angle);
+          d += 'M ' + (size / 2) + ' ' + (size / 2) + ' L ' + (size / 2 + sin * size * 0.45) + ' ' + (size / 2 - cos * size * 0.45) + ' ';
+          [0.2, 0.32].forEach(function(pos) {
+            var bx = size / 2 + sin * size * pos, by = size / 2 - cos * size * pos;
+            var bLen = size * (0.18 - pos * 0.3);
+            d += 'M ' + bx + ' ' + by + ' L ' + (bx + Math.sin(angle - Math.PI / 4) * bLen) + ' ' + (by - Math.cos(angle - Math.PI / 4) * bLen) + ' ';
+            d += 'M ' + bx + ' ' + by + ' L ' + (bx + Math.sin(angle + Math.PI / 4) * bLen) + ' ' + (by - Math.cos(angle + Math.PI / 4) * bLen) + ' ';
+          });
+        }
+        return d;
+      },
+      dendrite: function(size) {
+        var d = '';
+        for (var i = 0; i < 6; i++) {
+          var angle = (Math.PI / 3) * i;
+          var cos = Math.cos(angle), sin = Math.sin(angle);
+          d += 'M ' + (size / 2) + ' ' + (size / 2) + ' L ' + (size / 2 + sin * size * 0.45) + ' ' + (size / 2 - cos * size * 0.45) + ' ';
+          [0.18, 0.28, 0.38].forEach(function(pos, idx) {
+            var bx = size / 2 + sin * size * pos, by = size / 2 - cos * size * pos;
+            var bLen = size * (0.14 - idx * 0.03);
+            d += 'M ' + bx + ' ' + by + ' L ' + (bx + Math.sin(angle - Math.PI / 4) * bLen) + ' ' + (by - Math.cos(angle - Math.PI / 4) * bLen) + ' ';
+            d += 'M ' + bx + ' ' + by + ' L ' + (bx + Math.sin(angle + Math.PI / 4) * bLen) + ' ' + (by - Math.cos(angle + Math.PI / 4) * bLen) + ' ';
+          });
+        }
+        return d;
+      },
+      ornate: function(size) {
+        var d = '';
+        for (var i = 0; i < 6; i++) {
+          var angle = (Math.PI / 3) * i;
+          var cos = Math.cos(angle), sin = Math.sin(angle);
+          var tipX = size / 2 + sin * size * 0.42, tipY = size / 2 - cos * size * 0.42;
+          d += 'M ' + (size / 2) + ' ' + (size / 2) + ' L ' + tipX + ' ' + tipY + ' ';
+          var dSize = size * 0.05;
+          d += 'M ' + tipX + ' ' + (tipY - dSize) + ' L ' + (tipX + dSize * 0.7) + ' ' + tipY + ' L ' + tipX + ' ' + (tipY + dSize) + ' L ' + (tipX - dSize * 0.7) + ' ' + tipY + ' Z ';
+          var bx = size / 2 + sin * size * 0.22, by = size / 2 - cos * size * 0.22;
+          var bLen = size * 0.12;
+          d += 'M ' + bx + ' ' + by + ' L ' + (bx + Math.sin(angle - Math.PI / 4) * bLen) + ' ' + (by - Math.cos(angle - Math.PI / 4) * bLen) + ' ';
+          d += 'M ' + bx + ' ' + by + ' L ' + (bx + Math.sin(angle + Math.PI / 4) * bLen) + ' ' + (by - Math.cos(angle + Math.PI / 4) * bLen) + ' ';
+        }
+        return d;
+      }
+    };
+
+    var typeKeys = Object.keys(SNOWFLAKE_TYPES);
+    // Colors tuned for high visibility on both Warm Cream (#fbf7f0) & Dark Forest Green (#1a332c)
+    var colors = ['#8ecae6', '#cda250', '#a8dadc', '#ffffff', '#e0b865'];
+    var isMobile = window.innerWidth < 768;
+    var count = isMobile ? 18 : 34;
+    var flakes = [];
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+
+    window.addEventListener('resize', function() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+    }, { passive: true });
+
+    for (var i = 0; i < count; i++) {
+      var size = Math.round(10 + Math.random() * 10);
+      var type = typeKeys[i % typeKeys.length];
+      var color = colors[i % colors.length];
+      var el = document.createElement('div');
+      el.className = 'ga-xmas-flake';
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.opacity = (0.45 + Math.random() * 0.4).toFixed(2);
+      if (!isMobile) {
+        el.style.filter = 'drop-shadow(0 1px 2px rgba(26, 51, 44, 0.22))';
+      }
+
+      var pathData = SNOWFLAKE_TYPES[type](size);
+      el.innerHTML = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="' + pathData + '" stroke="' + color + '" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      container.appendChild(el);
+      flakes.push({
+        el: el,
+        x: Math.random() * w,
+        y: Math.random() * h,
+        speed: 0.45 + Math.random() * 0.85,
+        drift: 0.3 + Math.random() * 0.5,
+        driftOffset: Math.random() * Math.PI * 2,
+        rot: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 0.8,
+        size: size
+      });
+    }
+
+    var frame = 0;
+    var running = true;
+
+    document.addEventListener('visibilitychange', function() {
+      running = !document.hidden;
+      if (running) requestAnimationFrame(tick);
+    });
+
+    function tick() {
+      if (!running) return;
+      frame += 0.02;
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.speed;
+        f.x += Math.sin(frame + f.driftOffset) * f.drift;
+        f.rot += f.rotSpeed;
+
+        if (f.y > h + 20) {
+          f.y = -20;
+          f.x = Math.random() * w;
+        }
+        if (f.x > w + 20) f.x = -20;
+        if (f.x < -20) f.x = w + 20;
+
+        f.el.style.transform = 'translate3d(' + f.x.toFixed(1) + 'px,' + f.y.toFixed(1) + 'px,0) rotate(' + f.rot.toFixed(1) + 'deg)';
+      }
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  })();
+</script>
