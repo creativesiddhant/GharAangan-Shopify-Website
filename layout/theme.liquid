@@ -35,7 +35,14 @@
     {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
-    {%- if settings.library_font == 'google' -%}{{ settings.embed_google_font }}{%- endif -%}
+    {%- if settings.library_font == 'google' -%}
+      {{ settings.embed_google_font | replace: 'rel="stylesheet"', 'rel="stylesheet" media="print" onload="this.media=''all''"' }}
+      <noscript>{{ settings.embed_google_font }}</noscript>
+    {%- endif -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"></noscript>
 
     {%- if current_tags or current_page != 1 or request.page_type == 'search' or request.page_type == 'cart' or template == '404' or template == 'customers/login' or template == 'customers/register' -%}
       <meta name="robots" content="noindex, follow">
@@ -90,7 +97,12 @@
       render 'scripts'
       render 'css-variables', is_rtl: is_rtl
       echo 'theme.css' | asset_url | stylesheet_tag
-      echo 'hdt-product-card.scss.css' | asset_url | stylesheet_tag
+      if request.page_type == 'product'
+        echo '<link rel="stylesheet" href="' | append: ('hdt-product-card.scss.css' | asset_url) | append: '" media="print" onload="this.media=''all''">'
+        echo '<noscript>' | append: ('hdt-product-card.scss.css' | asset_url | stylesheet_tag) | append: '</noscript>'
+      else
+        echo 'hdt-product-card.scss.css' | asset_url | stylesheet_tag
+      endif
       echo 'ghar-aangan-premium.css' | asset_url | stylesheet_tag
       if request.page_type == "policy"
       echo 'hdt-policy.css' | asset_url | stylesheet_tag
@@ -164,13 +176,18 @@
               }, 500);
             }
           };
-          // Snappy 900ms load matching progress bar animation
-          var timeoutId = setTimeout(fadeOut, 900);
-          
-          window.addEventListener('load', function() {
+          // Fast 450ms max splash; dismiss immediately on DOMContentLoaded for instant mobile interactivity
+          var timeoutId = setTimeout(fadeOut, 450);
+          var dismiss = function() {
             clearTimeout(timeoutId);
             fadeOut();
-          });
+          };
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', dismiss, { once: true });
+          } else {
+            dismiss();
+          }
+          window.addEventListener('load', dismiss, { once: true });
         }
       })();
     </script>

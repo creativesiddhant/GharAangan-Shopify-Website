@@ -25,7 +25,8 @@
   endif 
   # end shipping protection
 -%}
-{{ 'hdt-cart-drawer.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="{{ 'hdt-cart-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'hdt-cart-drawer.css' | asset_url | stylesheet_tag }}</noscript>
 
 <hdt-cart-drawer detect-adm-se-evt section-id="{{ section.id }}" ref="hdt-cart" data-count="{{ cart.item_count | minus: has_protect_product }}" data-total-price="{{ cart.total_price | money }}" color-scheme="{{ section.settings.color_scheme }}" class="hdt-contents">
   <dialog id="CartDrawer" ref="dialog" class="hdt-dialog hdt-dialog-drawer hdt-dialog-drawer--cart hdt-mini-cart" scroll-lock pos="right">

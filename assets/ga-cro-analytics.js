@@ -70,23 +70,26 @@
 
   // Automatic Event Listeners
   document.addEventListener('DOMContentLoaded', function() {
-    // 1. Landing page view
-    window.GharAanganAnalytics.trackEvent('cro_landing_view', {
-      referrer: document.referrer,
-      utm_source: new URLSearchParams(window.location.search).get('utm_source') || 'direct',
-      device_type: window.innerWidth < 768 ? 'mobile' : 'desktop'
-    });
-
-    // 2. Product view tracking
-    var productWrap = document.querySelector('.hdt-secion-main-product, .hdt-main-product-wrap');
-    if (productWrap) {
-      var titleEl = document.querySelector('h1.hdt-product__title, .ga-product-title');
-      var priceEl = document.querySelector('.hdt-money, .ga-pack-price');
-      window.GharAanganAnalytics.trackEvent('cro_product_view', {
-        product_title: titleEl ? titleEl.textContent.trim() : document.title,
-        price: priceEl ? priceEl.textContent.trim() : ''
+    var scheduleIdle = window.requestIdleCallback || function(cb) { return setTimeout(cb, 150); };
+    scheduleIdle(function() {
+      // 1. Landing page view
+      window.GharAanganAnalytics.trackEvent('cro_landing_view', {
+        referrer: document.referrer,
+        utm_source: new URLSearchParams(window.location.search).get('utm_source') || 'direct',
+        device_type: window.innerWidth < 768 ? 'mobile' : 'desktop'
       });
-    }
+
+      // 2. Product view tracking
+      var productWrap = document.querySelector('.hdt-secion-main-product, .hdt-main-product-wrap');
+      if (productWrap) {
+        var titleEl = document.querySelector('h1.hdt-product__title, .ga-product-title');
+        var priceEl = document.querySelector('.hdt-money, .ga-pack-price');
+        window.GharAanganAnalytics.trackEvent('cro_product_view', {
+          product_title: titleEl ? titleEl.textContent.trim() : document.title,
+          price: priceEl ? priceEl.textContent.trim() : ''
+        });
+      }
+    });
 
     // 3. Variant selection tracking
     document.addEventListener('change', function(e) {

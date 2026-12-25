@@ -1,4 +1,5 @@
-{{ 'hdt-customer.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="{{ 'hdt-customer.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'hdt-customer.css' | asset_url | stylesheet_tag }}</noscript>
 
 {%- unless id -%}
   {%- assign id = section.id | default: 0 -%}

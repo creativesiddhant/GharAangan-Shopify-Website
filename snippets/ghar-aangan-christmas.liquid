@@ -67,7 +67,7 @@
     border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
     margin-top: 3px;
     pointer-events: none;
-    will-change: opacity, transform;
+    will-change: opacity;
   }
 
   .ga-xmas-bulb::before {
@@ -104,12 +104,12 @@
   }
 
   @keyframes gaTwinkleA {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.42; transform: scale(0.92); }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.42; }
   }
   @keyframes gaTwinkleB {
-    0%, 100% { opacity: 0.48; transform: scale(0.94); }
-    50% { opacity: 1; transform: scale(1.04); }
+    0%, 100% { opacity: 0.48; }
+    50% { opacity: 1; }
   }
 
   /* 3. Snowfall Container (Always non-blocking, below drawers/modals/WhatsApp) */
@@ -250,8 +250,9 @@
       return;
     }
 
-    var container = document.getElementById('ga-xmas-snow-layer');
-    if (!container) return;
+    function initChristmasSnowfall() {
+      var container = document.getElementById('ga-xmas-snow-layer');
+      if (!container) return;
 
     // 8 SVG Snowflake Generators from AEmotionStudio/ComfyUI-ChristmasTheme
     var SNOWFLAKE_TYPES = {
@@ -333,7 +334,7 @@
     // Colors tuned for high visibility on both Warm Cream (#fbf7f0) & Dark Forest Green (#1a332c)
     var colors = ['#8ecae6', '#cda250', '#a8dadc', '#ffffff', '#e0b865'];
     var isMobile = window.innerWidth < 768;
-    var count = isMobile ? 18 : 34;
+    var count = isMobile ? 12 : 30;
     var flakes = [];
     var w = window.innerWidth;
     var h = window.innerHeight;
@@ -403,5 +404,20 @@
     }
 
     requestAnimationFrame(tick);
+    }
+
+    function scheduleSnowfall() {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(initChristmasSnowfall, { timeout: 1500 });
+      } else {
+        setTimeout(initChristmasSnowfall, 300);
+      }
+    }
+
+    if (document.readyState === 'complete') {
+      scheduleSnowfall();
+    } else {
+      window.addEventListener('load', scheduleSnowfall, { once: true });
+    }
   })();
 </script>

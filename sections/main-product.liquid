@@ -54,7 +54,8 @@
       assign id_sticky = 'sticky-' | append: section.id
       assign image = selected_variant.featured_image | default: product.featured_image | default: settings.placeholder_img
     -%}
-  {{ 'hdt-sticky-atc.css' | asset_url | stylesheet_tag }}
+  <link rel="stylesheet" href="{{ 'hdt-sticky-atc.css' | asset_url }}" media="print" onload="this.media='all'">
+  <noscript>{{ 'hdt-sticky-atc.css' | asset_url | stylesheet_tag }}</noscript>
   <hdt-sticky-btn-atc form="{{ product_form_id }}" {% if product.has_only_default_variant %}is-pr-default {% endif %} color-scheme="{{ section.settings.color_scheme }}" class="hdt-sticky-btn-atc hdt-sticky_layout_mb--minimal hdt-s-gradient">
     <div class="hdt-container">
       <hdt-height-observer prefix="hdt-sticky-atc" class="hdt-flex hdt-align-center hdt-justify-center">

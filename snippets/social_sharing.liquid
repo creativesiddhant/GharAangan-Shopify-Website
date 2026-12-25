@@ -5,7 +5,8 @@
   endif
 -%}
 {%- unless use_social -%}
-  {{ 'hdt-icon-social.css' | asset_url | stylesheet_tag }}
+  <link rel="stylesheet" href="{{ 'hdt-icon-social.css' | asset_url }}" media="print" onload="this.media='all'">
+  <noscript>{{ 'hdt-icon-social.css' | asset_url | stylesheet_tag }}</noscript>
   {%- assign socials = "social_facebook_link social_twitter_link social_instagram_link social_threads_link social_youtube_link social_tiktok_link social_pinterest_link social_tumblr_link social_vimeo_link social_snapchat_link social_whatsapp_link social_linked_in_link social_wechat_link social_reddit_link social_line_link social_spotify_link social_discord_link social_kick_link social_twitch_link" | split: ' ' -%}
   {%- assign socials_icon = "facebook twitter instagram threads youtube tiktok pinterest tumblr vimeo snapchat whatsapp linked_in wechat reddit line spotify discord kick twitch" | split: ' ' -%}
   <ul class="hdt-socials__list hdt-socials__style-{{ socials_style }} hdt-socials__size-{{ socials_size }}"> 

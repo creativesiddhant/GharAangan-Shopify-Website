@@ -13,8 +13,7 @@
 {%- assign ga4_measurement_id = settings.ga4_measurement_id | default: 'G-XXXXXXXXXX' -%}
 
 {%- if ga4_measurement_id != 'G-XXXXXXXXXX' and ga4_measurement_id != blank -%}
-  <!-- Google tag (gtag.js) - Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga4_measurement_id }}"></script>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (Idle/Interaction Deferred) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -24,5 +23,26 @@
       'currency': 'INR',
       'cookie_flags': 'SameSite=None;Secure'
     });
+    (function(){
+      var loaded = false;
+      function loadGA4() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id={{ ga4_measurement_id }}';
+        document.head.appendChild(s);
+      }
+      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+        window.addEventListener(evt, loadGA4, { once: true, passive: true });
+      });
+      window.addEventListener('load', function() {
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(loadGA4, { timeout: 2500 });
+        } else {
+          setTimeout(loadGA4, 1500);
+        }
+      }, { once: true });
+    })();
   </script>
 {%- endif -%}

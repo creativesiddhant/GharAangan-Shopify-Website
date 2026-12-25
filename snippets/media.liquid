@@ -25,7 +25,14 @@
 {%- liquid
   unless lazy_load == false
     assign lazy = 'lazy'
+    assign fetch_priority = 'auto'
+    assign img_decoding = 'async'
+  else
+    assign lazy = 'eager'
+    assign fetch_priority = 'high'
+    assign img_decoding = 'sync'
   endunless
+  assign img_sizes = sizes | default: '(min-width: 1150px) 50vw, 100vw'
   if autoplay
     assign mute = true
   else
@@ -54,7 +61,7 @@
 {%- if media.media_type == 'image' -%}
   <div {{ media_hidden }}{% if variant_images contains media.src %} data-variants-id="{{ product.images | where: 'src', image.src | map: 'variants' | map: 'id' | join: ';' }}"{% endif %} class="{{ class }} hdt-product__media-item" data-media-id="{{ media.id }}" data-media-type="{{ media.media_type }}" data-group-name="{{ media_option_name }}"  data-group-value="{{ media_option_value | escape }}">
     <div class="hdt-ratio hdt-product__media" {{ imgatt }}style="{% if image_ratio == 'adapt_image' %}--aspect-ratioapt:{{ image.aspect_ratio }};{% endif %}--mw-media:{{ image.width }}px">
-      {{ image | image_url: width: image.width | image_tag: loading: lazy, sizes: sizes, widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946', hdt-el: '' }}
+      {{ image | image_url: width: image.width | image_tag: loading: lazy, fetchpriority: fetch_priority, decoding: img_decoding, sizes: img_sizes, widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946', hdt-el: '' }}
     </div>
   </div>
 {%- else -%}
