@@ -14,9 +14,9 @@
   assign linked_type = block.settings.linked_type | default: 'block'
   assign option_label = block.settings.option_name | default: 'Select Pack Size'
 
-  # Automatic support for A2 Ghee standalone products
+  # Automatic support for A2 Ghee & Badrigai Ghee standalone products
   assign is_ghee = false
-  if product.handle contains 'a2-desi-pahadi-ghee' or product.handle contains 'a2-ghee'
+  if product.handle contains 'a2-desi-pahadi-ghee' or product.handle contains 'a2-ghee' or product.handle contains 'badrigai'
     assign is_ghee = true
   endif
 
@@ -32,22 +32,20 @@
     assign is_loon = true
   endif
 
-  if product_list == blank or product_list.size == 0
-    if is_ghee
-      assign p1 = all_products['a2-desi-pahadi-ghee-550ml']
-      assign p2 = all_products['a2-desi-pahadi-ghee-1l']
-      assign p3 = all_products['a2-desi-pahadi-ghee-2l']
-      assign p4 = all_products['a2-desi-pahadi-ghee-5l']
-    elsif is_honey
-      assign h0 = all_products['pahadi-honey-2-in-1-combo-35g']
-      assign h2 = all_products['pahadi-honey-500g']
-    elsif is_loon
-      assign l1 = all_products['pahadi-bhaang-loon-100g']
-      assign l2 = all_products['pahadi-chatpata-laal-mirch-loon-100g']
-      assign l3 = all_products['pahadi-mix-seasoning-loon-100g']
-    else
-      continue
-    endif
+  if is_ghee
+    assign p1 = all_products['a2-desi-pahadi-ghee-550ml']
+    assign p2 = all_products['a2-desi-pahadi-ghee-1l']
+    assign p3 = all_products['a2-desi-pahadi-ghee-2l']
+    assign p4 = all_products['a2-desi-pahadi-ghee-5l']
+  elsif is_honey
+    assign h0 = all_products['pahadi-honey-2-in-1-combo-35g']
+    assign h2 = all_products['pahadi-honey-500g']
+  elsif is_loon
+    assign l1 = all_products['pahadi-bhaang-loon-100g']
+    assign l2 = all_products['pahadi-chatpata-laal-mirch-loon-100g']
+    assign l3 = all_products['pahadi-mix-seasoning-loon-100g']
+  elsif product_list == blank or product_list.size == 0
+    continue
   endif
 -%}
 
@@ -389,13 +387,148 @@
     gap: 6px;
   }
 
+  /* Competitor-Inspired Clean 4-Card "Choose Pack" Grid for Ghee */
+  .ga-pack-selector-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin-top: 10px !important;
+    margin-bottom: 16px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  @media screen and (max-width: 991px) {
+    .ga-pack-selector-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 12px 10px !important;
+    }
+  }
+  .ga-pack-selector-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 13px 8px 11px !important;
+    border-radius: 10px !important;
+    border: 1.5px solid #ddd6c7 !important;
+    background: #fbf7f0 !important;
+    color: #1a332c !important;
+    text-decoration: none !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    position: relative !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+    min-height: 92px !important;
+  }
+  .ga-pack-selector-card:hover {
+    border-color: #1a332c !important;
+    background: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(26, 51, 44, 0.08) !important;
+  }
+  .ga-pack-selector-card.is-selected {
+    border: 2px solid #cda250 !important;
+    background: #1a332c !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(26, 51, 44, 0.22) !important;
+  }
+  .ga-pack-card-tag {
+    position: absolute !important;
+    top: -9px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: #cda250 !important;
+    color: #1a332c !important;
+    font-size: 8.5px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    padding: 2.5px 8px !important;
+    border-radius: 20px !important;
+    letter-spacing: 0.5px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14) !important;
+    z-index: 2 !important;
+  }
+  .ga-pack-card-tag.tag-value {
+    background: #8b1e26 !important;
+    color: #ffffff !important;
+  }
+  .ga-pack-card-tag.tag-twin {
+    background: #2d5c4e !important;
+    color: #ffffff !important;
+  }
+  .ga-pack-card-name {
+    font-size: 13px !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+    color: #1a332c !important;
+    margin-bottom: 4px !important;
+  }
+  .ga-pack-selector-card.is-selected .ga-pack-card-name {
+    color: #ffffff !important;
+  }
+  .ga-pack-card-prices {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    margin-bottom: 3px !important;
+  }
+  .ga-pack-card-price {
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    color: #1a332c !important;
+    line-height: 1.1 !important;
+  }
+  .ga-pack-selector-card.is-selected .ga-pack-card-price {
+    color: #ffffff !important;
+  }
+  .ga-pack-card-compare {
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    color: #7c8581 !important;
+    text-decoration: line-through !important;
+    line-height: 1.1 !important;
+  }
+  .ga-pack-selector-card.is-selected .ga-pack-card-compare {
+    color: #d6c59c !important;
+  }
+  .ga-pack-card-per-litre {
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    color: #6b5835 !important;
+    line-height: 1.15 !important;
+  }
+  .ga-pack-selector-card.is-selected .ga-pack-card-per-litre {
+    color: #cda250 !important;
+  }
 </style>
 
 <div class="hdt-variant-picker hdt-linked-product" {{ block.shopify_attributes }}>
   <div class="hdt-product-form__input">
     {%- if is_ghee -%}
+      {%- liquid
+        assign p1_price = p1.price | default: 79900
+        assign p1_compare = p1.compare_at_price | default: 0
+        assign p1_per_l = p1_price | times: 100 | divided_by: 55
+
+        assign p2_price = p2.price | default: 159900
+        assign p2_compare = p2.compare_at_price | default: 0
+        assign p2_per_l = p2_price
+
+        assign p3_price = p3.price | default: 339900
+        assign p3_compare = p3.compare_at_price | default: 0
+        assign p3_per_l = p3_price | divided_by: 2
+
+        assign p4_price = p4.price | default: 879900
+        assign p4_compare = p4.compare_at_price | default: 0
+        assign p4_per_l = p4_price | divided_by: 5
+      -%}
       <div class="hdt-product-form__label hdt-s-text" style="font-weight:600; font-size:14px; margin-bottom: 4px;">
-        <span>{{ option_label }}: 
+        <span>Choose Pack: 
           <span class="hdt-font-semibold" style="color: #1a332c;">
             {%- if product.handle contains '550ml' -%}550ml Glass Jar
             {%- elsif product.handle contains '1l' -%}1 Litre Glass Jar
@@ -407,35 +540,56 @@
         </span>
       </div>
 
-      <div class="hdt-linked-pack-swatches">
-        <!-- 550ml -->
-        <a href="/products/a2-desi-pahadi-ghee-550ml" class="hdt-linked-pack-pill{% if product.handle contains '550ml' %} is-selected{% endif %}">
-          <span class="hdt-pill-title">550ml</span>
-          <span class="hdt-pill-sub">{% if p1.price %}{{ p1.price | money }}{% else %}₹799{% endif %}</span>
-          <span class="hdt-pill-delivery-tag">Free Delivery</span>
+      <div class="ga-pack-selector-grid" role="list" aria-label="Choose Pack Size">
+        <!-- 550ml Glass Jar -->
+        <a href="/products/a2-desi-pahadi-ghee-550ml" class="ga-pack-selector-card{% if product.handle contains '550ml' %} is-selected{% endif %}" role="listitem">
+          <span class="ga-pack-card-name">550ml Glass Jar</span>
+          <div class="ga-pack-card-prices">
+            <span class="ga-pack-card-price">{{ p1_price | money_without_trailing_zeros }}</span>
+            {%- if p1_compare > p1_price -%}
+              <span class="ga-pack-card-compare">{{ p1_compare | money_without_trailing_zeros }}</span>
+            {%- endif -%}
+          </div>
+          <span class="ga-pack-card-per-litre">{{ p1_per_l | money_without_trailing_zeros }}/L</span>
         </a>
 
         <!-- 1 Litre -->
-        <a href="/products/a2-desi-pahadi-ghee-1l" class="hdt-linked-pack-pill{% if product.handle contains '1l' or product.handle == 'a2-desi-pahadi-ghee' %} is-selected{% endif %}">
-          <span class="hdt-pill-badge badge-gold">POPULAR</span>
-          <span class="hdt-pill-title">1 Litre</span>
-          <span class="hdt-pill-sub">{% if p2.price %}{{ p2.price | money }}{% else %}₹1,599{% endif %}</span>
-          <span class="hdt-pill-delivery-tag">Free Delivery</span>
+        <a href="/products/a2-desi-pahadi-ghee-1l" class="ga-pack-selector-card{% if product.handle contains '1l' or product.handle == 'a2-desi-pahadi-ghee' %} is-selected{% endif %}" role="listitem">
+          <span class="ga-pack-card-tag">POPULAR</span>
+          <span class="ga-pack-card-name">1 Litre</span>
+          <div class="ga-pack-card-prices">
+            <span class="ga-pack-card-price">{{ p2_price | money_without_trailing_zeros }}</span>
+            {%- if p2_compare > p2_price -%}
+              <span class="ga-pack-card-compare">{{ p2_compare | money_without_trailing_zeros }}</span>
+            {%- endif -%}
+          </div>
+          <span class="ga-pack-card-per-litre">{{ p2_per_l | money_without_trailing_zeros }}/L</span>
         </a>
 
         <!-- 2 Litres -->
-        <a href="/products/a2-desi-pahadi-ghee-2l" class="hdt-linked-pack-pill{% if product.handle contains '2l' %} is-selected{% endif %}">
-          <span class="hdt-pill-title">2 Litres</span>
-          <span class="hdt-pill-sub">{% if p3.price %}{{ p3.price | money }}{% else %}₹3,198{% endif %}</span>
-          <span class="hdt-pill-delivery-tag tag-prepaid">Prepaid • Free Delivery</span>
+        <a href="/products/a2-desi-pahadi-ghee-2l" class="ga-pack-selector-card{% if product.handle contains '2l' %} is-selected{% endif %}" role="listitem">
+          <span class="ga-pack-card-tag tag-twin">TWIN PACK</span>
+          <span class="ga-pack-card-name">2 Litres</span>
+          <div class="ga-pack-card-prices">
+            <span class="ga-pack-card-price">{{ p3_price | money_without_trailing_zeros }}</span>
+            {%- if p3_compare > p3_price -%}
+              <span class="ga-pack-card-compare">{{ p3_compare | money_without_trailing_zeros }}</span>
+            {%- endif -%}
+          </div>
+          <span class="ga-pack-card-per-litre">{{ p3_per_l | money_without_trailing_zeros }}/L</span>
         </a>
 
         <!-- 5 Litres -->
-        <a href="/products/a2-desi-pahadi-ghee-5l" class="hdt-linked-pack-pill{% if product.handle contains '5l' %} is-selected{% endif %}">
-          <span class="hdt-pill-badge badge-green">FAMILY PACK</span>
-          <span class="hdt-pill-title">5 Litres</span>
-          <span class="hdt-pill-sub">{% if p4.price %}{{ p4.price | money }}{% else %}₹7,995{% endif %}</span>
-          <span class="hdt-pill-delivery-tag tag-prepaid">Prepaid • Free Delivery</span>
+        <a href="/products/a2-desi-pahadi-ghee-5l" class="ga-pack-selector-card{% if product.handle contains '5l' %} is-selected{% endif %}" role="listitem">
+          <span class="ga-pack-card-tag tag-value">BEST VALUE</span>
+          <span class="ga-pack-card-name">5 Litres</span>
+          <div class="ga-pack-card-prices">
+            <span class="ga-pack-card-price">{{ p4_price | money_without_trailing_zeros }}</span>
+            {%- if p4_compare > p4_price -%}
+              <span class="ga-pack-card-compare">{{ p4_compare | money_without_trailing_zeros }}</span>
+            {%- endif -%}
+          </div>
+          <span class="ga-pack-card-per-litre">{{ p4_per_l | money_without_trailing_zeros }}/L</span>
         </a>
       </div>
 

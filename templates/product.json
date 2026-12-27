@@ -53,9 +53,14 @@
             "product_linked_sizes": {
               "type": "_product-linked",
               "settings": {
-                "option_name": "Select Pack Size",
-                "option_values": "550ml Glass Jar, 1 Litre Glass Jar, 2 Litres (2x1L), 5 Litres Family Pack",
-                "product_list": [],
+                "option_name": "Choose Pack",
+                "option_values": "550ml Glass Jar, 1 Litre, 2 Litres, 5 Litres",
+                "product_list": [
+                  "a2-desi-pahadi-ghee-550ml",
+                  "a2-desi-pahadi-ghee-1l",
+                  "a2-desi-pahadi-ghee-2l",
+                  "a2-desi-pahadi-ghee-5l"
+                ],
                 "linked_type": "block",
                 "linked_size": "medium"
               },
@@ -101,7 +106,7 @@
                 "mess": "Guaranteed Safe Checkout",
                 "source": "1",
                 "wimg": 350,
-                "svg": "visa,paypal,master,american_express",
+                "svg": "visa,master,american_express",
                 "height": 28
               },
               "blocks": {}

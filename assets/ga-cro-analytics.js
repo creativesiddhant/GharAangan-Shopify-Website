@@ -83,10 +83,14 @@
       var productWrap = document.querySelector('.hdt-secion-main-product, .hdt-main-product-wrap');
       if (productWrap) {
         var titleEl = document.querySelector('h1.hdt-product__title, .ga-product-title');
-        var priceEl = document.querySelector('.hdt-money, .ga-pack-price');
+        var priceEl = document.querySelector('.hdt-price__sale .hdt-money, .hdt-money, .ga-pack-price');
+        var idInput = document.querySelector('form[action*="/cart/add"] input[name="id"]');
+        var rawPrice = priceEl ? parseFloat(priceEl.textContent.replace(/[^0-9.]/g, '')) : 0;
         window.GharAanganAnalytics.trackEvent('cro_product_view', {
+          product_id: idInput ? idInput.value : window.location.pathname,
+          variant_id: idInput ? idInput.value : undefined,
           product_title: titleEl ? titleEl.textContent.trim() : document.title,
-          price: priceEl ? priceEl.textContent.trim() : ''
+          price: isNaN(rawPrice) ? 0 : rawPrice
         });
       }
     });

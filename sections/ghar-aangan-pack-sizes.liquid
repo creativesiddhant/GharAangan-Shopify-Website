@@ -10,6 +10,35 @@
   assign img_1l = section.settings.image_1l | default: pr_1l.featured_image | default: fallback_pr.featured_image
   assign img_2l = section.settings.image_2l | default: pr_2l.featured_image | default: fallback_pr.featured_image
   assign img_5l = section.settings.image_5l | default: pr_5l.featured_image | default: fallback_pr.featured_image
+
+  # Strict Pricing & Offer Consistency Calculations
+  assign p550_price = pr_550.price | default: 79900
+  assign p550_compare = pr_550.compare_at_price | default: 0
+  assign p550_diff = 0
+  if p550_compare > p550_price
+    assign p550_diff = p550_compare | minus: p550_price
+  endif
+
+  assign p1l_price = pr_1l.price | default: 159900
+  assign p1l_compare = pr_1l.compare_at_price | default: 0
+  assign p1l_diff = 0
+  if p1l_compare > p1l_price
+    assign p1l_diff = p1l_compare | minus: p1l_price
+  endif
+
+  assign p2l_price = pr_2l.price | default: 339900
+  assign p2l_compare = pr_2l.compare_at_price | default: 0
+  assign p2l_diff = 0
+  if p2l_compare > p2l_price
+    assign p2l_diff = p2l_compare | minus: p2l_price
+  endif
+
+  assign p5l_price = pr_5l.price | default: 879900
+  assign p5l_compare = pr_5l.compare_at_price | default: 0
+  assign p5l_diff = 0
+  if p5l_compare > p5l_price
+    assign p5l_diff = p5l_compare | minus: p5l_price
+  endif
 -%}
 
 {%- style -%}
@@ -293,8 +322,15 @@
         <div class="ga-pack-price-box">
           <div class="ga-pack-price-row">
             <span class="ga-pack-price">{% if pr_550.price %}{{ pr_550.price | money }}{% else %}₹799{% endif %}</span>
-            <span class="ga-pack-compare">{% if pr_550.compare_at_price %}{{ pr_550.compare_at_price | money }}{% else %}₹1,150{% endif %}</span>
+            {%- if p550_diff > 0 -%}
+              <span class="ga-pack-compare">{{ p550_compare | money }}</span>
+            {%- endif -%}
           </div>
+          {%- if p550_diff == 30000 -%}
+            <span class="ga-festive-offer-pill">New Year Offer — ₹300 OFF</span>
+          {%- elsif p550_diff > 0 -%}
+            <span class="ga-pack-save-pill">Save {{ p550_diff | money }}</span>
+          {%- endif -%}
         </div>
         <div class="ga-pack-shipping-pill">
           <span class="ga-pack-ship-prepaid">
@@ -322,7 +358,7 @@
 
       <!-- 1 Litre Card -->
       <div class="ga-pack-card is-featured">
-        <span class="ga-pack-badge">🎄 ₹300 OFF • POPULAR</span>
+        <span class="ga-pack-badge">{% if p1l_diff == 30000 %}₹300 OFF • POPULAR{% else %}POPULAR{% endif %}</span>
         <a href="/products/a2-desi-pahadi-ghee-1l" class="ga-pack-image-wrap">
           {%- if img_1l != blank -%}
             {{ img_1l | image_url: width: 400 | image_tag: loading: 'lazy', alt: '1 Litre Glass Jar - A2 Desi Pahadi Ghee' }}
@@ -338,9 +374,15 @@
         <div class="ga-pack-price-box">
           <div class="ga-pack-price-row">
             <span class="ga-pack-price">{% if pr_1l.price %}{{ pr_1l.price | money }}{% else %}₹1,599{% endif %}</span>
-            <span class="ga-pack-compare">{% if pr_1l.compare_at_price %}{{ pr_1l.compare_at_price | money }}{% else %}₹1,899{% endif %}</span>
+            {%- if p1l_diff > 0 -%}
+              <span class="ga-pack-compare">{{ p1l_compare | money }}</span>
+            {%- endif -%}
           </div>
-          <span class="ga-festive-offer-pill">🎄 New Year Offer • ₹300 OFF</span>
+          {%- if p1l_diff == 30000 -%}
+            <span class="ga-festive-offer-pill">New Year Offer — ₹300 OFF</span>
+          {%- elsif p1l_diff > 0 -%}
+            <span class="ga-pack-save-pill">Save {{ p1l_diff | money }}</span>
+          {%- endif -%}
         </div>
         <div class="ga-pack-shipping-pill">
           <span class="ga-pack-ship-prepaid">
@@ -383,9 +425,15 @@
         <div class="ga-pack-price-box">
           <div class="ga-pack-price-row">
             <span class="ga-pack-price">{% if pr_2l.price %}{{ pr_2l.price | money }}{% else %}₹3,399{% endif %}</span>
-            <span class="ga-pack-compare">{% if pr_2l.compare_at_price %}{{ pr_2l.compare_at_price | money }}{% else %}₹3,699{% endif %}</span>
+            {%- if p2l_diff > 0 -%}
+              <span class="ga-pack-compare">{{ p2l_compare | money }}</span>
+            {%- endif -%}
           </div>
-          <span class="ga-festive-offer-pill">🎄 New Year Offer • ₹300 OFF</span>
+          {%- if p2l_diff == 30000 -%}
+            <span class="ga-festive-offer-pill">New Year Offer — ₹300 OFF</span>
+          {%- elsif p2l_diff > 0 -%}
+            <span class="ga-pack-save-pill">Save {{ p2l_diff | money }}</span>
+          {%- endif -%}
         </div>
         <div class="ga-pack-shipping-pill ga-pack-shipping-prepaid-only">
           <span class="ga-pack-ship-prepaid" style="color: #15803d;">
@@ -428,9 +476,15 @@
         <div class="ga-pack-price-box">
           <div class="ga-pack-price-row">
             <span class="ga-pack-price">{% if pr_5l.price %}{{ pr_5l.price | money }}{% else %}₹8,799{% endif %}</span>
-            <span class="ga-pack-compare">{% if pr_5l.compare_at_price %}{{ pr_5l.compare_at_price | money }}{% else %}₹9,099{% endif %}</span>
+            {%- if p5l_diff > 0 -%}
+              <span class="ga-pack-compare">{{ p5l_compare | money }}</span>
+            {%- endif -%}
           </div>
-          <span class="ga-festive-offer-pill">🎄 New Year Offer • ₹300 OFF</span>
+          {%- if p5l_diff == 30000 -%}
+            <span class="ga-festive-offer-pill">New Year Offer — ₹300 OFF</span>
+          {%- elsif p5l_diff > 0 -%}
+            <span class="ga-pack-save-pill">Save {{ p5l_diff | money }}</span>
+          {%- endif -%}
         </div>
         <div class="ga-pack-shipping-pill ga-pack-shipping-prepaid-only">
           <span class="ga-pack-ship-prepaid" style="color: #15803d;">

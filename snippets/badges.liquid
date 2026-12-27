@@ -60,8 +60,15 @@
   endif
   if target.compare_at_price > target.price
     assign on_sale = true
+    assign price_diff = target.compare_at_price | minus: target.price
+    if price_diff == 30000
+      assign is_exact_300_offer = true
+    else
+      assign is_exact_300_offer = false
+    endif
   else
     assign on_sale = false
+    assign is_exact_300_offer = false
   endif
   assign new_badge = false
   if settings.use_new_badge
@@ -93,33 +100,9 @@
 -%}
 
 {%- if only_show_sale -%}
-  {%- if use_variant and use_onsale_badge and product.has_only_default_variant == false %}
-    <hdt-badge {{ update_hidden_attr }} is="on_sale" type="{{ label_onsale_style }}" {% if form_id %} form="{{ form_id }}"{% endif %} class="hdt-badge hdt-badge__on-sale"{% unless on_sale %} hidden{% endunless %}>
-      {%- liquid
-        if label_onsale_style == 'text'
-          echo sale_text_t
-        else
-          if on_sale
-            assign save_percent = target.compare_at_price | minus: target.price | times: 100.0 | divided_by: target.compare_at_price | round | at_least: 1
-          endif
-          echo sale_percent_t | replace_first: 'save_1904', save_percent
-        endif -%}
-      </hdt-badge>
-  {%- elsif on_sale and use_onsale_badge -%}
-    <hdt-badge {{ update_hidden_attr }} is="on_sale" class="hdt-badge hdt-badge__on-sale">
-      {%- liquid
-      if label_onsale_style == 'text'
-        echo sale_text_t
-      else
-        assign save_percent = target.compare_at_price | minus: target.price | times: 100.0 | divided_by: target.compare_at_price | round | at_least: 1
-        echo sale_percent_t | replace_first: 'save_1904', save_percent
-      endif -%}
-    </hdt-badge>
-  {%- endif -%}
-{%- else -%}
-  <div class="hdt-badge__wrapp hdt-pe-none {{ class }}">
-    {%- if use_variant and use_onsale_badge and product.has_only_default_variant == false -%}
-      <hdt-badge {{ update_hidden_attr }} is="on_sale" type="{{ label_onsale_style }}" {% if form_id %} form="{{ form_id }}"{% endif %} class="hdt-badge hdt-badge__on-sale"{% unless on_sale %} hidden{% else %}{% assign style_hidden = false %}{% endunless %}>
+  {%- unless is_exact_300_offer -%}
+    {%- if use_variant and use_onsale_badge and product.has_only_default_variant == false %}
+      <hdt-badge {{ update_hidden_attr }} is="on_sale" type="{{ label_onsale_style }}" {% if form_id %} form="{{ form_id }}"{% endif %} class="hdt-badge hdt-badge__on-sale"{% unless on_sale %} hidden{% endunless %}>
         {%- liquid
           if label_onsale_style == 'text'
             echo sale_text_t
@@ -134,6 +117,36 @@
       <hdt-badge {{ update_hidden_attr }} is="on_sale" class="hdt-badge hdt-badge__on-sale">
         {%- liquid
         if label_onsale_style == 'text'
+          echo sale_text_t
+        else
+          assign save_percent = target.compare_at_price | minus: target.price | times: 100.0 | divided_by: target.compare_at_price | round | at_least: 1
+          echo sale_percent_t | replace_first: 'save_1904', save_percent
+        endif -%}
+      </hdt-badge>
+    {%- endif -%}
+  {%- endunless -%}
+{%- else -%}
+  <div class="hdt-badge__wrapp hdt-pe-none {{ class }}">
+    {%- if use_variant and use_onsale_badge and product.has_only_default_variant == false -%}
+      <hdt-badge {{ update_hidden_attr }} is="on_sale" type="{{ label_onsale_style }}" {% if form_id %} form="{{ form_id }}"{% endif %} class="hdt-badge hdt-badge__on-sale"{% unless on_sale %} hidden{% else %}{% assign style_hidden = false %}{% endunless %}>
+        {%- liquid
+          if is_exact_300_offer
+            echo '₹300 OFF'
+          elsif label_onsale_style == 'text'
+            echo sale_text_t
+          else
+            if on_sale
+              assign save_percent = target.compare_at_price | minus: target.price | times: 100.0 | divided_by: target.compare_at_price | round | at_least: 1
+            endif
+            echo sale_percent_t | replace_first: 'save_1904', save_percent
+          endif -%}
+        </hdt-badge>
+    {%- elsif on_sale and use_onsale_badge -%}
+      <hdt-badge {{ update_hidden_attr }} is="on_sale" class="hdt-badge hdt-badge__on-sale">
+        {%- liquid
+        if is_exact_300_offer
+          echo '₹300 OFF'
+        elsif label_onsale_style == 'text'
           echo sale_text_t
         else
           assign save_percent = target.compare_at_price | minus: target.price | times: 100.0 | divided_by: target.compare_at_price | round | at_least: 1

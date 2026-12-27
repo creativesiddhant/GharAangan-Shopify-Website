@@ -49,8 +49,16 @@
   endif
   if compare_at_price > price
     assign on_sale = true
+    assign price_diff = compare_at_price | minus: price
+    if price_diff == 30000
+      assign is_exact_300_offer = true
+    else
+      assign is_exact_300_offer = false
+    endif
   else
     assign on_sale = false
+    assign price_diff = 0
+    assign is_exact_300_offer = false
   endif
   assign price_varies_item = ''
   if target == product and product.price_varies
@@ -134,11 +142,13 @@
   </div>
   {%- liquid
     if show_badges
-    assign sale_text_t = 'products.product.on_sale_single' | t
-    assign sale_percent_t = 'products.product.save_percent_single' | t: percent: 'save_1904' | replace_first: 'save_1904', '<span percent>save_1904</span>'
-    render 'badges', product: product, use_variant: use_variant, form_id: form_id, only_show_sale: only_show_sale, sale_text_t: sale_text_t, sale_percent_t: sale_percent_t
+      unless is_exact_300_offer and only_show_sale
+        assign sale_text_t = 'products.product.on_sale_single' | t
+        assign sale_percent_t = 'products.product.save_percent_single' | t: percent: 'save_1904' | replace_first: 'save_1904', '<span percent>save_1904</span>'
+        render 'badges', product: product, use_variant: use_variant, form_id: form_id, only_show_sale: only_show_sale, sale_text_t: sale_text_t, sale_percent_t: sale_percent_t
+      endunless
     endif
-    -%}
+  -%}
   {%- liquid
     assign is_free_shipping_product = false
     if product.handle contains 'a2-desi-pahadi-ghee' or product.handle == 'a2-desi-pahadi-ghee-1l' or product.handle == 'a2-desi-pahadi-ghee-2l' or product.handle == 'a2-desi-pahadi-ghee-550ml' or product.handle == 'a2-desi-pahadi-ghee-5l' or product.handle contains 'pahadi-honey' or product.tags contains 'free-shipping'
@@ -152,18 +162,10 @@
     if product.handle contains 'pahadi-honey-2-in-1-combo-35g' or product.handle contains 'combo-35g'
       assign is_honey_combo_35g = true
     endif
-    assign is_festive_ghee_300_off = false
-    if product.handle contains 'ghee'
-      if product.handle contains '1l' or product.handle contains '2l' or product.handle contains '5l' or product.handle contains '2-litres'
-        unless product.handle contains '550ml'
-          assign is_festive_ghee_300_off = true
-        endunless
-      endif
-    endif
   -%}
-  {%- if is_festive_ghee_300_off -%}
+  {%- if is_exact_300_offer -%}
     <div class="ga-festive-offer-wrap">
-      <span class="ga-festive-offer-pill">🎄 NEW YEAR FESTIVE OFFER • FLAT ₹300 OFF</span>
+      <span class="ga-festive-offer-pill">New Year Offer — ₹300 OFF (Previous Price: {{ money_compare_at_price }})</span>
     </div>
   {%- endif -%}
   {%- if is_free_shipping_product -%}
