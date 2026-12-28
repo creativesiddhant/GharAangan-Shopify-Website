@@ -1,0 +1,138 @@
+{% comment %} GA: Frequently Bought Together (reads product.metafields.ga.bundle) {% endcomment %}
+{%- assign bundle_items = product.metafields.ga.bundle.value -%}
+{%- if bundle_items != blank and bundle_items.size > 0 -%}
+  <section class="ga-section ga-bundle" id="GaBundle-{{ section.id }}">
+    <div class="ga-container">
+      {%- render 'ga-heading', heading: section.settings.heading -%}
+      <div class="ga-card ga-bundle__box">
+        <div class="ga-bundle__list">
+          {%- for item in bundle_items -%}
+            {%- assign bv = item.selected_or_first_available_variant -%}
+            <label class="ga-bundle__row">
+              <input
+                type="checkbox"
+                class="ga-bundle__check"
+                data-variant-id="{{ bv.id }}"
+                data-price-paise="{{ bv.price }}"
+                {% if bv.available %}checked{% else %}disabled{% endif %}
+              >
+              {%- if item.featured_image != blank -%}
+                {{ item.featured_image | image_url: width: 160 | image_tag: width: 72, height: 72, loading: 'lazy', class: 'ga-bundle__img', alt: item.title | escape }}
+              {%- endif -%}
+              <span class="ga-bundle__info">
+                <strong>{{ item.metafields.ga.card_title.value | default: item.title | escape }}</strong>
+                <span class="ga-bundle__price">{{ bv.price | money }}{% unless bv.available %} (Sold out){% endunless %}</span>
+              </span>
+            </label>
+          {%- endfor -%}
+        </div>
+
+        <div class="ga-bundle__foot">
+          <div class="ga-bundle__total">
+            Total: <strong data-ga-bundle-total>—</strong>
+          </div>
+          <button type="button" class="ga-btn ga-btn--auto" data-ga-bundle-add>Add selected items</button>
+          <p class="ga-pcard__err" data-ga-bundle-err hidden role="alert"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .ga-bundle__box { padding: 18px; max-width: 720px; margin-inline: auto; }
+    .ga-bundle__list { display: flex; flex-direction: column; gap: 12px; }
+    .ga-bundle__row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid var(--ga-border);
+      border-radius: var(--ga-radius-card);
+      cursor: pointer;
+    }
+    .ga-bundle__check { width: 22px; height: 22px; accent-color: var(--ga-geru); }
+    .ga-bundle__img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; flex: 0 0 auto; }
+    .ga-bundle__info { display: flex; flex-direction: column; gap: 2px; }
+    .ga-bundle__price { font-family: var(--ga-font-heading); font-weight: 800; color: var(--ga-deodar); }
+    .ga-bundle__foot {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--ga-border);
+    }
+    @media screen and (min-width: 750px) {
+      .ga-bundle__foot {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  </style>
+
+  <script>
+    (function() {
+      var root = document.getElementById('GaBundle-{{ section.id }}');
+      if (!root) return;
+      var checks = root.querySelectorAll('.ga-bundle__check');
+      var totalEl = root.querySelector('[data-ga-bundle-total]');
+      var addBtn = root.querySelector('[data-ga-bundle-add]');
+      var errEl = root.querySelector('[data-ga-bundle-err]');
+
+      function calc() {
+        var sum = 0;
+        var count = 0;
+        checks.forEach(function(c) {
+          if (c.checked && !c.disabled) {
+            sum += parseInt(c.dataset.pricePaise, 10) || 0;
+            count++;
+          }
+        });
+        if (totalEl) totalEl.textContent = '₹' + (sum / 100).toLocaleString('en-IN');
+        if (addBtn) {
+          addBtn.disabled = count === 0;
+          addBtn.textContent = count > 0 ? 'Add ' + count + ' item' + (count > 1 ? 's' : '') : 'Select items';
+        }
+      }
+
+      checks.forEach(function(c) { c.addEventListener('change', calc); });
+      calc();
+
+      if (addBtn) {
+        addBtn.addEventListener('click', function() {
+          var items = [];
+          checks.forEach(function(c) {
+            if (c.checked && !c.disabled) {
+              items.push({ id: parseInt(c.dataset.variantId, 10), quantity: 1 });
+            }
+          });
+          if (!items.length) return;
+          if (errEl) errEl.hidden = true;
+          addBtn.disabled = true;
+          fetch(window.Shopify.routes.root + 'cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items: items })
+          })
+            .then(function(r) { if (!r.ok) throw new Error('Could not add bundle'); return r.json(); })
+            .then(function() { window.location.href = '/cart'; })
+            .catch(function(e) {
+              addBtn.disabled = false;
+              if (errEl) { errEl.textContent = e.message; errEl.hidden = false; }
+            });
+        });
+      }
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "GA Frequently Bought",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently bought together" }
+  ],
+  "presets": [{ "name": "GA Frequently Bought" }]
+}
+{% endschema %}

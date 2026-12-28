@@ -1,0 +1,99 @@
+{%- comment -%}
+  GA: Clean JSON-LD Structured Data (WebSite, Organization, BreadcrumbList, Product).
+  Uses real product/review data only (never invents AggregateRating).
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Ghar Aangan",
+  "alternateName": ["GharAangan", "Ghar Aangan Uttarakhand", "Official Ghar Aangan"],
+  "url": "{{ shop.url }}",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "{{ shop.url }}/search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Ghar Aangan",
+  "url": "{{ shop.url }}",
+  "email": "gharaanganmani@gmail.com",
+  "telephone": "+91 90272 48335",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rajeev Nagar-1, Bindukhatta, Lalkuan",
+    "addressLocality": "Nainital",
+    "addressRegion": "Uttarakhand",
+    "postalCode": "262402",
+    "addressCountry": "IN"
+  },
+  "identifier": [
+    { "@type": "PropertyValue", "name": "GSTIN", "value": "05BTTPL1718D1ZQ" },
+    { "@type": "PropertyValue", "name": "UDYAM", "value": "UDYAM-UK-07-0048388" },
+    { "@type": "PropertyValue", "name": "FSSAI", "value": "22626041000048" }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/officialgharaangan/",
+    "https://www.youtube.com/@OfficialGharAangan"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" }
+    {%- if template.name == 'product' -%},
+    { "@type": "ListItem", "position": 2, "name": {{ product.title | json }}, "item": "{{ shop.url }}{{ product.url }}" }
+    {%- elsif template.name == 'collection' and collection.handle -%},
+    { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": "{{ shop.url }}{{ collection.url }}" }
+    {%- elsif template.name == 'page' -%},
+    { "@type": "ListItem", "position": 2, "name": {{ page.title | json }}, "item": "{{ shop.url }}{{ page.url }}" }
+    {%- endif -%}
+  ]
+}
+</script>
+
+{%- if template.name == 'product' -%}
+  {%- assign gv = product.selected_or_first_available_variant -%}
+  {%- assign g_rating = product.metafields.reviews.rating.value.rating -%}
+  {%- assign g_count = product.metafields.reviews.rating_count.value -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": "{{ shop.url }}{{ product.url }}",
+    "description": {{ product.description | strip_html | truncatewords: 50 | json }},
+    "brand": { "@type": "Brand", "name": "Ghar Aangan" }
+    {%- if product.featured_image != blank -%},
+    "image": ["https:{{ product.featured_image | image_url: width: 1200 }}"]
+    {%- endif -%}
+    {%- if g_rating != blank and g_count != blank and g_count > 0 -%},
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": {{ g_rating | json }},
+      "reviewCount": {{ g_count | json }}
+    }
+    {%- endif -%},
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "price": {{ gv.price | divided_by: 100.0 | json }},
+      "availability": "{% if gv.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+      "url": "{{ shop.url }}{{ product.url }}"
+    }
+  }
+  </script>
+{%- endif -%}

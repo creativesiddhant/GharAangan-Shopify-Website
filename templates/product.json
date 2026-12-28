@@ -4,6 +4,12 @@
       "type": "ga-main-product",
       "settings": {}
     },
+    "ga_bundle": {
+      "type": "ga-bundle",
+      "settings": {
+        "heading": "Frequently bought together"
+      }
+    },
     "ga_proof": {
       "type": "ga-proof",
       "settings": {
@@ -66,6 +72,7 @@
   },
   "order": [
     "main",
+    "ga_bundle",
     "ga_proof",
     "ga_process",
     "ga_video_reviews",
