@@ -1,0 +1,110 @@
+{% comment %} GA: Proof / Lab Report section — never hardcode unverified lab values {% endcomment %}
+<section class="ga-section ga-proof">
+  <div class="ga-container">
+    {%- render 'ga-heading', heading: section.settings.heading -%}
+
+    {%- assign figures = section.blocks | where: 'type', 'figure' -%}
+    {%- if figures.size > 0 -%}
+      <div class="ga-proof__figures">
+        {%- for block in figures -%}
+          <div class="ga-card ga-proof__fig" {{ block.shopify_attributes }}>
+            <span class="ga-proof__val">{{ block.settings.value | escape }}</span>
+            <span class="ga-proof__lbl">{{ block.settings.label | escape }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.batch != blank or section.settings.test_date != blank -%}
+      <p class="ga-proof__meta">
+        {%- if section.settings.batch != blank -%}Batch: <strong>{{ section.settings.batch | escape }}</strong>{%- endif -%}
+        {%- if section.settings.batch != blank and section.settings.test_date != blank -%} · {%- endif -%}
+        {%- if section.settings.test_date != blank -%}Tested: <strong>{{ section.settings.test_date | escape }}</strong>{%- endif -%}
+      </p>
+    {%- endif -%}
+
+    {%- if section.settings.report_url != blank -%}
+      <div class="ga-proof__cta">
+        <a href="{{ section.settings.report_url }}" class="ga-btn ga-btn--auto" target="_blank" rel="noopener noreferrer">View lab report (PDF)</a>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.honesty_text != blank -%}
+      <div class="ga-card ga-proof__honesty">
+        <h3 class="ga-card-title">{{ section.settings.honesty_heading | default: 'Honest sourcing note' | escape }}</h3>
+        <p>{{ section.settings.honesty_text | escape }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .ga-proof__figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .ga-proof__fig {
+    padding: 20px 14px;
+    text-align: center;
+  }
+  .ga-proof__val {
+    display: block;
+    font-family: var(--ga-font-heading);
+    font-size: var(--ga-price-pdp);
+    font-weight: 800;
+    color: var(--ga-deodar);
+    line-height: 1;
+  }
+  .ga-proof__lbl {
+    display: block;
+    margin-top: 6px;
+    font-size: var(--ga-small);
+    color: var(--ga-ink);
+  }
+  .ga-proof__meta {
+    text-align: center;
+    font-size: var(--ga-small);
+    margin: 0 0 18px;
+  }
+  .ga-proof__cta {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .ga-proof__honesty {
+    padding: 20px;
+    max-width: 68ch;
+    margin-inline: auto;
+  }
+  .ga-proof__honesty p {
+    margin: 8px 0 0;
+    font-size: var(--ga-body);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Proof & Lab Report",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Tested, and here is the report" },
+    { "type": "text", "id": "batch", "label": "Batch number (enter real value)" },
+    { "type": "text", "id": "test_date", "label": "Test date (enter real value)" },
+    { "type": "url", "id": "report_url", "label": "Lab report PDF URL" },
+    { "type": "text", "id": "honesty_heading", "label": "Sourcing note heading", "default": "Honest sourcing note" },
+    { "type": "textarea", "id": "honesty_text", "label": "Sourcing note (edit to match current batches)" }
+  ],
+  "blocks": [
+    {
+      "type": "figure",
+      "name": "Lab figure",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value (from real report)" },
+        { "type": "text", "id": "label", "label": "Label" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "GA Proof & Lab Report" }]
+}
+{% endschema %}

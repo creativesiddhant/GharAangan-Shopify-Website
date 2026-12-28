@@ -1,0 +1,116 @@
+{% comment %} GA: Accessible FAQ accordion (native <details>) with matching FAQPage JSON-LD {% endcomment %}
+<section class="ga-section ga-faq">
+  <div class="ga-container ga-faq__inner">
+    {%- render 'ga-heading', heading: section.settings.heading -%}
+
+    <div class="ga-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="ga-faq__item" {{ block.shopify_attributes }}>
+          <summary class="ga-faq__q">
+            <span>{{ block.settings.question | escape }}</span>
+            <span class="ga-faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="ga-faq__a">
+            <p>{{ block.settings.answer | escape }}</p>
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.output_schema and section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- for block in section.blocks -%}
+      {
+        "@type": "Question",
+        "name": {{ block.settings.question | json }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ block.settings.answer | json }}
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+  </script>
+{%- endif -%}
+
+<style>
+  .ga-faq__inner {
+    max-width: 780px;
+  }
+  .ga-faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ga-faq__item {
+    background: var(--ga-chuna);
+    border: 1px solid var(--ga-border);
+    border-radius: var(--ga-radius-card);
+    padding-inline: 18px;
+  }
+  .ga-faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 56px;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--ga-deodar);
+    cursor: pointer;
+    list-style: none;
+  }
+  .ga-faq__q::-webkit-details-marker { display: none; }
+  .ga-faq__icon::before {
+    content: "+";
+    font-size: 24px;
+    color: var(--ga-geru);
+    font-weight: 700;
+  }
+  .ga-faq__item[open] .ga-faq__icon::before {
+    content: "−";
+  }
+  .ga-faq__a {
+    padding-bottom: 16px;
+    color: var(--ga-ink);
+    font-size: var(--ga-body);
+  }
+  .ga-faq__a p { margin: 0; }
+</style>
+
+{% schema %}
+{
+  "name": "GA FAQ Accordion",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Ask before you buy" },
+    { "type": "checkbox", "id": "output_schema", "label": "Output FAQPage JSON-LD", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GA FAQ Accordion",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "Why does pure bilona ghee have a grainy (danedar) texture?", "answer": "Traditional slow-simmered bilona ghee naturally crystallizes into fine grains at normal room temperature." } },
+        { "type": "faq", "settings": { "question": "Should I keep ghee in the fridge?", "answer": "No. Store tightly sealed in a cool, dry place away from sunlight and always use a dry spoon." } },
+        { "type": "faq", "settings": { "question": "What if a glass jar arrives damaged?", "answer": "Share photos or an unboxing video on WhatsApp (+91 90272 48335) or email as per our refund policy for a replacement." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

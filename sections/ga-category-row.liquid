@@ -1,0 +1,123 @@
+{% comment %} GA: Horizontal scrollable category row on mobile, centred row on desktop {% endcomment %}
+<section class="ga-catrow" aria-label="{{ section.settings.heading | default: 'Categories' | escape }}">
+  <div class="ga-catrow__track">
+    {%- for block in section.blocks -%}
+      <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="ga-catrow__item" {{ block.shopify_attributes }}>
+        <span class="ga-catrow__img-wrap">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 240 | image_tag:
+              width: 120,
+              height: 120,
+              loading: 'lazy',
+              decoding: 'async',
+              alt: block.settings.label | escape
+            }}
+          {%- else -%}
+            <span class="ga-catrow__dot" aria-hidden="true"></span>
+          {%- endif -%}
+        </span>
+        <span class="ga-catrow__label">{{ block.settings.label | escape }}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+<style>
+  .ga-catrow {
+    padding-block: 24px 12px;
+  }
+  .ga-catrow__track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-inline: var(--ga-gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .ga-catrow__track::-webkit-scrollbar {
+    display: none;
+  }
+  .ga-catrow__item {
+    flex: 0 0 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--ga-deodar);
+    scroll-snap-align: start;
+  }
+  .ga-catrow__img-wrap {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background-color: var(--ga-chuna);
+    border: 1px solid var(--ga-border);
+    border-bottom: 4px dotted var(--ga-geru);
+    overflow: hidden;
+  }
+  .ga-catrow__img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 6px;
+  }
+  .ga-catrow__dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ga-ghee);
+  }
+  .ga-catrow__label {
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.15;
+  }
+  @media screen and (min-width: 990px) {
+    .ga-catrow__track {
+      justify-content: center;
+      gap: 28px;
+    }
+    .ga-catrow__item {
+      flex: 0 0 112px;
+    }
+    .ga-catrow__img-wrap {
+      width: 112px;
+      height: 112px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Category Row",
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Cut-out image (PNG)" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Ghee" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GA Category Row",
+      "blocks": [
+        { "type": "category", "settings": { "label": "Shop all" } },
+        { "type": "category", "settings": { "label": "Ghee" } },
+        { "type": "category", "settings": { "label": "Honey" } },
+        { "type": "category", "settings": { "label": "Dals" } },
+        { "type": "category", "settings": { "label": "Loon" } },
+        { "type": "category", "settings": { "label": "Atta" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

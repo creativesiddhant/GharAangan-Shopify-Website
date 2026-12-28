@@ -1,0 +1,138 @@
+{% comment %} GA: Five steps of bilona (vertical trail mobile, horizontal desktop, static) {% endcomment %}
+<section class="ga-section ga-process">
+  <div class="ga-container">
+    {%- render 'ga-heading', heading: section.settings.heading -%}
+
+    <ol class="ga-process__list">
+      {%- for block in section.blocks -%}
+        <li class="ga-process__step" {{ block.shopify_attributes }}>
+          <div class="ga-process__num" aria-hidden="true">{{ forloop.index }}</div>
+          {%- if block.settings.image != blank -%}
+            <div class="ga-process__img-wrap">
+              {{ block.settings.image | image_url: width: 480 | image_tag: width: 240, height: 240, loading: 'lazy', decoding: 'async', alt: block.settings.title | escape }}
+            </div>
+          {%- endif -%}
+          <div class="ga-process__copy">
+            <h3 class="ga-card-title">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.text != blank -%}
+              <p class="ga-process__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="ga-process__cta">
+        <a href="{{ section.settings.button_link | default: '/pages/the-bilona-method' }}" class="ga-btn ga-btn--secondary ga-btn--auto">
+          {{ section.settings.button_label | escape }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .ga-process__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 20px;
+  }
+  .ga-process__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 16px;
+    background: var(--ga-chuna);
+    border: 1px solid var(--ga-border);
+    border-radius: var(--ga-radius-card);
+  }
+  .ga-process__num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ga-geru);
+    color: var(--ga-white);
+    font-family: var(--ga-font-heading);
+    font-size: 20px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ga-process__img-wrap {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ga-process__img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ga-process__text {
+    font-size: var(--ga-small);
+    margin: 4px 0 0;
+    color: var(--ga-ink);
+  }
+  .ga-process__cta {
+    margin-top: 28px;
+    text-align: center;
+  }
+  @media screen and (min-width: 990px) {
+    .ga-process__list {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .ga-process__step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .ga-process__img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Five Steps of Bilona",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Five steps, no shortcuts" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "See the full method" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "title", "label": "Step name", "default": "Milk sourcing" },
+        { "type": "text", "id": "text", "label": "One-sentence description" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GA Five Steps of Bilona",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Milk sourcing", "text": "Fresh milk collected in small batches." } },
+        { "type": "step", "settings": { "title": "Firewood boiling", "text": "Slowly boiled over gentle firewood." } },
+        { "type": "step", "settings": { "title": "Earthen curd setting", "text": "Set overnight into thick curd in clay pots." } },
+        { "type": "step", "settings": { "title": "Bilona churn", "text": "Hand-churned bi-directionally to gather makkhan." } },
+        { "type": "step", "settings": { "title": "Slow melting", "text": "Clarified slowly into golden, granular ghee." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

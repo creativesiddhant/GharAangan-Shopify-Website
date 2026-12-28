@@ -1,75 +1,138 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "ga_hero": {
+      "type": "ga-hero",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "slide_1": {
+          "type": "slide",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
-          }
-        },
-        "button": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "heading": "Ghee, churned the Pahadi way",
+            "subtext": "Traditional bilona foods from Uttarakhand, delivered across India.",
+            "button_label": "Shop ghee",
+            "link": "shopify://collections/all"
           }
         }
       },
-      "block_order": [
-        "heading",
-        "button"
-      ],
+      "block_order": ["slide_1"]
+    },
+    "ga_category_row": {
+      "type": "ga-category-row",
+      "blocks": {
+        "c_all": { "type": "category", "settings": { "label": "Shop all", "link": "shopify://collections/all" } },
+        "c_ghee": { "type": "category", "settings": { "label": "Ghee", "link": "shopify://collections/all" } },
+        "c_honey": { "type": "category", "settings": { "label": "Honey", "link": "shopify://collections/all" } },
+        "c_dals": { "type": "category", "settings": { "label": "Dals", "link": "shopify://collections/all" } },
+        "c_loon": { "type": "category", "settings": { "label": "Loon", "link": "shopify://collections/all" } },
+        "c_atta": { "type": "category", "settings": { "label": "Atta", "link": "shopify://collections/all" } }
+      },
+      "block_order": ["c_all", "c_ghee", "c_honey", "c_dals", "c_loon", "c_atta"]
+    },
+    "ga_product_tabs": {
+      "type": "ga-product-tabs",
+      "blocks": {
+        "t_all": { "type": "tab", "settings": { "label": "All", "collection": "all" } }
+      },
+      "block_order": ["t_all"],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "heading": "From our Pahadi kitchen",
+        "mobile_limit": 6,
+        "desktop_limit": 8
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "ga_story": {
+      "type": "ga-story",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
+        "heading": "Back to the soil",
+        "text": "Ghar Aangan started with a simple promise: bring honest, traditionally made Uttarakhand kitchen staples straight to your home courtyard.",
+        "button_label": "Read our story",
+        "video_id": "jLSVeNXRaRs"
+      }
+    },
+    "ga_bestsellers": {
+      "type": "ga-bestsellers",
+      "settings": {
+        "heading": "Bestsellers",
         "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "limit": 8
+      }
+    },
+    "ga_process": {
+      "type": "ga-process",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Milk sourcing", "text": "Fresh milk collected in small batches." } },
+        "s2": { "type": "step", "settings": { "title": "Firewood boiling", "text": "Slowly boiled over gentle firewood." } },
+        "s3": { "type": "step", "settings": { "title": "Earthen curd setting", "text": "Set overnight into thick curd in clay pots." } },
+        "s4": { "type": "step", "settings": { "title": "Bilona churn", "text": "Hand-churned bi-directionally to gather makkhan." } },
+        "s5": { "type": "step", "settings": { "title": "Slow melting", "text": "Clarified slowly into golden, granular ghee." } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5"],
+      "settings": {
+        "heading": "Five steps, no shortcuts",
+        "button_label": "See the full method"
+      }
+    },
+    "ga_proof": {
+      "type": "ga-proof",
+      "settings": {
+        "heading": "Tested, and here is the report"
+      }
+    },
+    "ga_video_reviews": {
+      "type": "ga-video-reviews",
+      "settings": {
+        "heading": "Stories from your aangans"
+      }
+    },
+    "ga_community": {
+      "type": "ga-community",
+      "settings": {
+        "heading": "From our courtyard",
+        "handle": "@officialgharaangan",
+        "profile_url": "https://www.instagram.com/officialgharaangan/"
+      }
+    },
+    "ga_faq": {
+      "type": "ga-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "Why does pure bilona ghee have a grainy (danedar) texture?",
+            "answer": "Traditional slow-simmered bilona ghee naturally crystallizes into fine grains at normal room temperature."
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "Should I keep ghee in the fridge?",
+            "answer": "No. Store tightly sealed in a cool, dry place away from sunlight and always use a dry spoon."
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "What if a glass jar arrives damaged?",
+            "answer": "Share photos or an unboxing video on WhatsApp (+91 90272 48335) or email as per our refund policy for a replacement."
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3"],
+      "settings": {
+        "heading": "Ask before you buy",
+        "output_schema": true
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "ga_hero",
+    "ga_category_row",
+    "ga_product_tabs",
+    "ga_story",
+    "ga_bestsellers",
+    "ga_process",
+    "ga_proof",
+    "ga_video_reviews",
+    "ga_community",
+    "ga_faq"
   ]
 }

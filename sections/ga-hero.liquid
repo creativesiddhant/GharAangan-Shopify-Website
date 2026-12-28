@@ -1,0 +1,166 @@
+{% comment %} GA: Hero slider with <picture> art direction, real HTML text, scroll-snap & ridge overlap {% endcomment %}
+<section class="ga-hero" aria-label="Featured highlights">
+  <div class="ga-hero__track">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign m_img = block.settings.image_mobile
+        assign d_img = block.settings.image_desktop | default: m_img
+        assign is_first = forloop.first
+      -%}
+      <div class="ga-hero__slide" {{ block.shopify_attributes }}>
+        {%- if m_img != blank -%}
+          <picture class="ga-hero__media">
+            <source
+              media="(min-width: 750px)"
+              srcset="{{ d_img | image_url: width: 1200 }} 1200w, {{ d_img | image_url: width: 1800 }} 1800w, {{ d_img | image_url: width: 2400 }} 2400w"
+              sizes="100vw"
+              width="{{ d_img.width }}"
+              height="{{ d_img.height }}"
+            >
+            <img
+              src="{{ m_img | image_url: width: 750 }}"
+              srcset="{{ m_img | image_url: width: 420 }} 420w, {{ m_img | image_url: width: 750 }} 750w, {{ m_img | image_url: width: 1080 }} 1080w"
+              sizes="100vw"
+              width="{{ m_img.width }}"
+              height="{{ m_img.height }}"
+              alt="{{ m_img.alt | default: block.settings.heading | escape }}"
+              class="ga-hero__img"
+              {% if is_first %}fetchpriority="high" loading="eager"{% else %}loading="lazy" decoding="async"{% endif %}
+            >
+          </picture>
+        {%- else -%}
+          <div class="ga-hero__placeholder"></div>
+        {%- endif -%}
+
+        <div class="ga-hero__scrim" aria-hidden="true"></div>
+        <div class="ga-container ga-hero__content">
+          {%- if block.settings.heading != blank -%}
+            {%- if is_first -%}
+              <h1 class="ga-display ga-hero__title">{{ block.settings.heading | escape }}</h1>
+            {%- else -%}
+              <h2 class="ga-display ga-hero__title">{{ block.settings.heading | escape }}</h2>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if block.settings.subtext != blank -%}
+            <p class="ga-hero__sub">{{ block.settings.subtext | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.button_label != blank -%}
+            <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="ga-btn ga-btn--auto ga-hero__btn">
+              {{ block.settings.button_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div class="ga-hero__ridge-wrap">
+    {%- render 'ga-ridge', next_color: 'var(--ga-biswar)' -%}
+  </div>
+</section>
+
+<style>
+  .ga-hero {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--ga-deodar);
+  }
+  .ga-hero__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .ga-hero__track::-webkit-scrollbar {
+    display: none;
+  }
+  .ga-hero__slide {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(460px, 68svh, 580px);
+    scroll-snap-align: start;
+    overflow: hidden;
+  }
+  .ga-hero__media,
+  .ga-hero__img,
+  .ga-hero__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ga-hero__placeholder {
+    background: linear-gradient(180deg, var(--ga-neela) 0%, var(--ga-deodar) 100%);
+  }
+  .ga-hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(31, 61, 43, 0.1) 0%, rgba(31, 61, 43, 0.72) 100%);
+    pointer-events: none;
+  }
+  .ga-hero__content {
+    position: relative;
+    z-index: 2;
+    padding-block: 40px 64px;
+    color: var(--ga-white);
+  }
+  .ga-hero__title {
+    color: var(--ga-white);
+    max-width: 14ch;
+  }
+  .ga-hero__sub {
+    font-size: var(--ga-body);
+    color: var(--ga-biswar);
+    margin: 12px 0 20px;
+    max-width: 42ch;
+  }
+  .ga-hero__ridge-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  @media screen and (min-width: 750px) {
+    .ga-hero__slide {
+      align-items: center;
+      min-height: clamp(500px, 56vw, 620px);
+    }
+    .ga-hero__content {
+      padding-block: 56px 96px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Hero Slider",
+  "class": "ga-hero-section",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (1080×1350)" },
+        { "type": "image_picker", "id": "image_desktop", "label": "Desktop image (2400×1000)" },
+        { "type": "text", "id": "heading", "label": "Headline (max 6 words)", "default": "Ghee, churned the Pahadi way" },
+        { "type": "text", "id": "subtext", "label": "Support line", "default": "Traditional bilona foods from Uttarakhand, delivered across India." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop ghee" },
+        { "type": "url", "id": "link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GA Hero Slider",
+      "blocks": [{ "type": "slide" }]
+    }
+  ]
+}
+{% endschema %}

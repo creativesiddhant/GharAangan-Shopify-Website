@@ -1,0 +1,122 @@
+{% comment %} GA: Deodar story band with click-to-load YouTube facade (no eager iframe) {% endcomment %}
+{%- render 'ga-ridge', next_color: 'var(--ga-deodar)' -%}
+<section class="ga-story">
+  <div class="ga-container ga-story__grid">
+    <div class="ga-story__media">
+      {%- if section.settings.video_id != blank -%}
+        <button
+          type="button"
+          class="ga-story__poster"
+          aria-label="Play story video: {{ section.settings.heading | escape }}"
+          onclick="var id='{{ section.settings.video_id | escape }}';this.outerHTML='<iframe class=\'ga-story__iframe\' src=\'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0\' title=\'{{ section.settings.heading | escape }}\' allow=\'autoplay; encrypted-media; picture-in-picture\' allowfullscreen></iframe>';"
+        >
+          {%- if section.settings.poster != blank -%}
+            {{ section.settings.poster | image_url: width: 900 | image_tag: width: 720, height: 900, loading: 'lazy', decoding: 'async', alt: section.settings.heading | escape }}
+          {%- else -%}
+            <img src="https://i.ytimg.com/vi/{{ section.settings.video_id | escape }}/hqdefault.jpg" width="480" height="360" loading="lazy" alt="{{ section.settings.heading | escape }}">
+          {%- endif -%}
+          <span class="ga-story__play" aria-hidden="true">▶</span>
+        </button>
+      {%- elsif section.settings.poster != blank -%}
+        {{ section.settings.poster | image_url: width: 900 | image_tag: class: 'ga-story__static', width: 720, height: 900, loading: 'lazy', decoding: 'async', alt: section.settings.heading | escape }}
+      {%- endif -%}
+    </div>
+
+    <div class="ga-story__content">
+      <h2 class="ga-h2 ga-story__title">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="ga-story__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: '/pages/our-story' }}" class="ga-btn ga-btn--auto">
+          {{ section.settings.button_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+<div class="ga-vasudhara" role="presentation"></div>
+
+<style>
+  .ga-story {
+    background-color: var(--ga-deodar);
+    color: var(--ga-white);
+    padding-block: 48px 56px;
+  }
+  .ga-story__grid {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+  }
+  .ga-story__poster,
+  .ga-story__static,
+  .ga-story__iframe {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--ga-radius-card);
+    overflow: hidden;
+    border: 0;
+    padding: 0;
+    background: var(--ga-ink);
+    cursor: pointer;
+  }
+  .ga-story__poster img,
+  .ga-story__static {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ga-story__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--ga-geru);
+    color: var(--ga-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: var(--ga-shadow-float);
+  }
+  .ga-story__title {
+    color: var(--ga-ghee);
+    margin-bottom: 12px;
+  }
+  .ga-story__text {
+    font-size: var(--ga-body);
+    line-height: 1.65;
+    color: var(--ga-biswar);
+    margin: 0 0 24px;
+    max-width: 52ch;
+  }
+  @media screen and (min-width: 990px) {
+    .ga-story {
+      padding-block: 72px;
+    }
+    .ga-story__grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 56px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Story Band",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Back to the soil" },
+    { "type": "textarea", "id": "text", "label": "Story text", "default": "Ghar Aangan started with a simple promise: bring honest, traditionally made Uttarakhand kitchen staples straight to your home courtyard." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Read our story" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "video_id", "label": "YouTube video ID", "default": "jLSVeNXRaRs" },
+    { "type": "image_picker", "id": "poster", "label": "Video poster image" }
+  ],
+  "presets": [{ "name": "GA Story Band" }]
+}
+{% endschema %}

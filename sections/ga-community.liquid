@@ -1,0 +1,77 @@
+{% comment %} GA: Community grid (2x2 mobile / 4 across desktop, no Instagram embed script) {% endcomment %}
+<section class="ga-section">
+  <div class="ga-container">
+    {%- render 'ga-heading', heading: section.settings.heading -%}
+    <div class="ga-comm__grid">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link | default: section.settings.profile_url }}" target="_blank" rel="noopener noreferrer" class="ga-comm__tile" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 600 | image_tag: width: 400, height: 500, loading: 'lazy', decoding: 'async', alt: block.settings.alt | default: section.settings.handle | escape }}
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.profile_url != blank -%}
+      <div class="ga-comm__cta">
+        <a href="{{ section.settings.profile_url }}" target="_blank" rel="noopener noreferrer" class="ga-btn ga-btn--secondary ga-btn--auto">
+          Follow {{ section.settings.handle | default: '@officialgharaangan' | escape }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .ga-comm__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .ga-comm__tile {
+    display: block;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--ga-radius-card);
+    overflow: hidden;
+    background: var(--ga-chuna);
+    border: 1px solid var(--ga-border);
+  }
+  .ga-comm__tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ga-comm__cta {
+    margin-top: 24px;
+    text-align: center;
+  }
+  @media screen and (min-width: 990px) {
+    .ga-comm__grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Community Grid",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From our courtyard" },
+    { "type": "text", "id": "handle", "label": "Instagram handle", "default": "@officialgharaangan" },
+    { "type": "url", "id": "profile_url", "label": "Instagram profile URL" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Post tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Post link" },
+        { "type": "text", "id": "alt", "label": "Alt text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "GA Community Grid" }]
+}
+{% endschema %}
