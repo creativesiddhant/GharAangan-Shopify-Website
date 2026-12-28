@@ -69,10 +69,28 @@
   display: none !important;
 }
 
-/* Global 3px focus ring (WCAG 2.1 AA) */
+/* Override Dawn base.css div:empty { display: none; } on intentional empty GA elements */
+.ga-hero__scrim,
+.ga-hero__placeholder,
+.ga-aipan,
+.ga-vasudhara,
+#GaCartStatus,
+.ga-drawer-backdrop:not([hidden]) {
+  display: block;
+}
+
+/* Sticky header wrapper + stacking context above bottom-nav/whatsapp/sticky-atc (below cart-drawer 1000) */
+.ga-header-section.shopify-section-group-header-group {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+}
+
+/* Global 3px focus ring (WCAG 2.1 AA, overrides Dawn stacked box-shadow ring) */
 .ga-theme :focus-visible {
   outline: 3px solid var(--ga-neela);
   outline-offset: 2px;
+  box-shadow: none;
 }
 
 .ga-footer :focus-visible,

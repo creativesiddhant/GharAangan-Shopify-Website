@@ -77,26 +77,35 @@ class CartDrawer extends HTMLElement {
   }
 
   renderContents(parsedState) {
-    this.querySelector('.drawer__inner').classList.contains('is-empty') &&
-      this.querySelector('.drawer__inner').classList.remove('is-empty');
+    this.classList.remove('is-empty');
+    const drawerItems = this.querySelector('cart-drawer-items');
+    if (drawerItems) drawerItems.classList.remove('is-empty');
+    const inner = this.querySelector('.drawer__inner');
+    if (inner && inner.classList.contains('is-empty')) {
+      inner.classList.remove('is-empty');
+    }
     this.productId = parsedState.id;
     this.getSectionsToRender().forEach((section) => {
       const sectionElement = section.selector
         ? document.querySelector(section.selector)
         : document.getElementById(section.id);
 
-      if (!sectionElement) return;
-      sectionElement.innerHTML = this.getSectionInnerHTML(parsedState.sections[section.id], section.selector);
+      if (!sectionElement || !parsedState.sections || !parsedState.sections[section.id]) return;
+      const html = this.getSectionInnerHTML(parsedState.sections[section.id], section.selector);
+      if (html !== null) sectionElement.innerHTML = html;
     });
 
     setTimeout(() => {
-      this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));
+      const overlay = this.querySelector('#CartDrawer-Overlay');
+      if (overlay) overlay.addEventListener('click', this.close.bind(this));
       this.open();
     });
   }
 
   getSectionInnerHTML(html, selector = '.shopify-section') {
-    return new DOMParser().parseFromString(html, 'text/html').querySelector(selector).innerHTML;
+    if (!html) return null;
+    const el = new DOMParser().parseFromString(html, 'text/html').querySelector(selector);
+    return el ? el.innerHTML : null;
   }
 
   getSectionsToRender() {

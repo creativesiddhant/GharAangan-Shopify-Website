@@ -16,7 +16,11 @@
     <div class="ga-card ga-contact__form-card">
       {%- form 'contact', class: 'ga-contact__form' -%}
         {%- if form.posted_successfully? -%}
-          <p class="ga-contact__success">Thank you! We received your message and will reply soon.</p>
+          <p class="ga-contact__success" role="status">Thank you! We received your message and will reply soon.</p>
+        {%- elsif form.errors -%}
+          <div class="ga-contact__error" role="alert">
+            {{ form.errors | default_errors }}
+          </div>
         {%- endif -%}
         <label class="ga-contact__label" for="GaContactName">Name</label>
         <input id="GaContactName" type="text" name="contact[name]" class="ga-contact__input" required>
@@ -60,6 +64,14 @@
     border-radius: var(--ga-radius-btn);
     background: var(--ga-leaf);
     color: var(--ga-white);
+    font-weight: 700;
+  }
+  .ga-contact__error {
+    padding: 12px;
+    border-radius: var(--ga-radius-btn);
+    background: #fdecea;
+    border: 1px solid var(--ga-geru);
+    color: var(--ga-geru-dark);
     font-weight: 700;
   }
   .ga-contact__addr {

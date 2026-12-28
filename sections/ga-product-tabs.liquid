@@ -42,8 +42,13 @@
             {%- endif -%}
           </div>
           <div class="ga-ptabs__more">
+            {%- assign tab_lbl_down = block.settings.label | downcase -%}
             <a href="{{ col.url | default: routes.all_products_collection_url }}" class="ga-btn ga-btn--secondary ga-btn--auto">
-              See all {{ block.settings.label | downcase | escape }}
+              {%- if tab_lbl_down contains 'all' -%}
+                See {{ tab_lbl_down | escape }}
+              {%- else -%}
+                See all {{ tab_lbl_down | escape }}
+              {%- endif -%}
             </a>
           </div>
         </div>

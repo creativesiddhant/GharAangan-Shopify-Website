@@ -1,4 +1,4 @@
-/* GA: Lightweight vanilla AJAX Add-to-Cart, Variant Chip & aria-live handler */
+/* GA: Lightweight vanilla AJAX Add-to-Cart, Variant Chip, Drawer Upsells & aria-live handler */
 (function () {
   function announce(msg) {
     var region = document.getElementById('GaCartStatus');
@@ -19,25 +19,51 @@
     if (bubble) bubble.setAttribute('aria-label', 'Cart, ' + count + ' items');
   }
 
-  async function syncCartAndDrawer(sectionsData) {
+  async function syncCartAndDrawer(sectionsData, openDrawer) {
     var drawer = document.querySelector('cart-drawer');
     if (drawer && sectionsData && sectionsData['cart-drawer']) {
-      if (typeof drawer.renderContents === 'function') {
-        drawer.renderContents({ sections: sectionsData });
-      } else {
+      try {
         var doc = new DOMParser().parseFromString(sectionsData['cart-drawer'], 'text/html');
-        var next = doc.querySelector('cart-drawer');
-        if (next) drawer.innerHTML = next.innerHTML;
-        drawer.classList.remove('is-empty');
+        var nextDrawer = doc.querySelector('#CartDrawer');
+        var curDrawer = drawer.querySelector('#CartDrawer');
+        if (nextDrawer && curDrawer) {
+          curDrawer.innerHTML = nextDrawer.innerHTML;
+        }
+        var nextOuter = doc.querySelector('cart-drawer');
+        if (nextOuter) {
+          drawer.classList.toggle('is-empty', nextOuter.classList.contains('is-empty'));
+        } else {
+          drawer.classList.remove('is-empty');
+        }
         var overlay = drawer.querySelector('#CartDrawer-Overlay');
         if (overlay && typeof drawer.close === 'function') {
           overlay.addEventListener('click', drawer.close.bind(drawer));
         }
-        if (typeof drawer.open === 'function') drawer.open();
+        if (openDrawer && typeof drawer.open === 'function') {
+          drawer.open();
+        }
+      } catch (e) {
+        console.error('GA drawer update failed:', e);
       }
     }
+
+    if (sectionsData && sectionsData['cart-icon-bubble']) {
+      try {
+        var bDoc = new DOMParser().parseFromString(sectionsData['cart-icon-bubble'], 'text/html');
+        var nextBubble = bDoc.querySelector('.shopify-section');
+        var curBubble = document.getElementById('cart-icon-bubble');
+        if (nextBubble && curBubble) {
+          curBubble.innerHTML = nextBubble.innerHTML;
+        }
+      } catch (e) {
+        console.error('GA bubble update failed:', e);
+      }
+    }
+
     try {
-      var res = await fetch(window.Shopify.routes.root + 'cart.js', { headers: { Accept: 'application/json' } });
+      var res = await fetch((window.Shopify && window.Shopify.routes ? window.Shopify.routes.root : '/') + 'cart.js', {
+        headers: { Accept: 'application/json' }
+      });
       if (res.ok) {
         var cart = await res.json();
         applyCartCount(cart.item_count);
@@ -45,6 +71,66 @@
       }
     } catch (_) {}
     return null;
+  }
+
+  /* Keep GA bottom-nav badge & drawer state in sync whenever Dawn CartItems updates qty/remove */
+  if (typeof subscribe === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
+    try {
+      subscribe(PUB_SUB_EVENTS.cartUpdate, function (event) {
+        if (event && event.cartData && typeof event.cartData.item_count === 'number') {
+          applyCartCount(event.cartData.item_count);
+        }
+      });
+    } catch (_) {}
+  }
+
+  function addVariantToCart(variantId, btn, errEl, openDrawer) {
+    var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) ? window.Shopify.routes.root : '/';
+    var prevLabel = btn.dataset.defaultLabel || btn.textContent.trim() || 'Add to cart';
+    if (errEl) errEl.hidden = true;
+
+    btn.disabled = true;
+    btn.textContent = btn.classList.contains('ga-cd-upsell__btn') ? 'Adding…' : 'Adding…';
+
+    fetch(root + 'cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        items: [{ id: variantId, quantity: 1 }],
+        sections: 'cart-drawer,cart-icon-bubble'
+      })
+    })
+      .then(async function (res) {
+        var body = await res.json();
+        if (!res.ok) {
+          throw new Error(body.description || body.message || 'Could not add to cart');
+        }
+        return body;
+      })
+      .then(async function (body) {
+        btn.textContent = 'Added ✓';
+        btn.classList.add('is-added');
+        var count = await syncCartAndDrawer(body.sections, openDrawer);
+        announce('Added to cart.' + (count !== null ? ' ' + count + ' items in cart.' : ''));
+        var targetVid = btn.dataset.variantId;
+        setTimeout(function () {
+          btn.classList.remove('is-added');
+          if (btn.isConnected && btn.dataset.variantId === targetVid) {
+            var stillAvail = btn.dataset.available !== 'false';
+            btn.disabled = !stillAvail;
+            btn.textContent = stillAvail ? prevLabel : 'Sold out';
+          }
+        }, 1400);
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = prevLabel;
+        if (errEl) {
+          errEl.textContent = err.message || 'Could not add to cart';
+          errEl.hidden = false;
+        }
+        announce(err.message || 'Could not add to cart');
+      });
   }
 
   document.addEventListener('click', function (e) {
@@ -103,53 +189,63 @@
 
     /* Card AJAX Add to Cart */
     var atc = e.target.closest('.ga-ajax-atc');
-    if (!atc || atc.disabled) return;
-    var pcard = atc.closest('[data-ga-card]');
-    var errEl = pcard ? pcard.querySelector('[data-ga-card-err]') : null;
-    if (errEl) errEl.hidden = true;
-    var variantId = parseInt(atc.dataset.variantId, 10);
-    if (!variantId) return;
+    if (atc && !atc.disabled) {
+      var pcard = atc.closest('[data-ga-card]');
+      var errEl = pcard ? pcard.querySelector('[data-ga-card-err]') : null;
+      var variantId = parseInt(atc.dataset.variantId, 10);
+      if (variantId) addVariantToCart(variantId, atc, errEl, true);
+      return;
+    }
 
-    atc.disabled = true;
-    atc.textContent = 'Adding…';
-
-    fetch(window.Shopify.routes.root + 'cart/add.js', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        items: [{ id: variantId, quantity: 1 }],
-        sections: 'cart-drawer'
-      })
-    })
-      .then(async function (res) {
-        var body = await res.json();
-        if (!res.ok) throw new Error(body.description || 'Could not add to cart');
-        return body;
-      })
-      .then(async function (body) {
-        atc.textContent = 'Added';
-        atc.classList.add('is-added');
-        var count = await syncCartAndDrawer(body.sections);
-        announce('Added to cart.' + (count !== null ? ' ' + count + ' items in cart.' : ''));
-        var targetVid = atc.dataset.variantId;
-        setTimeout(function () {
-          atc.classList.remove('is-added');
-          if (atc.dataset.variantId === targetVid) {
-            var stillAvail = atc.dataset.available !== 'false';
-            atc.disabled = !stillAvail;
-            atc.textContent = stillAvail ? (atc.dataset.defaultLabel || 'Add to cart') : 'Sold out';
-          }
-        }, 1500);
-      })
-      .catch(function (err) {
-        atc.disabled = false;
-        atc.textContent = atc.dataset.defaultLabel || 'Add to cart';
-        if (errEl) {
-          errEl.textContent = err.message;
-          errEl.hidden = false;
+    /* Cart Drawer Upsell + Add */
+    var upsellBtn = e.target.closest('[data-ga-drawer-add]');
+    if (upsellBtn && !upsellBtn.disabled) {
+      var uvId = parseInt(upsellBtn.dataset.variantId, 10);
+      if (uvId) {
+        var onCartPage = document.body.classList.contains('template-cart');
+        if (onCartPage) {
+          upsellBtn.disabled = true;
+          upsellBtn.textContent = 'Adding…';
+          var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) ? window.Shopify.routes.root : '/';
+          fetch(root + 'cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items: [{ id: uvId, quantity: 1 }] })
+          }).then(function (r) {
+            if (r.ok) window.location.reload();
+            else { upsellBtn.disabled = false; upsellBtn.textContent = '+ Add'; }
+          }).catch(function () {
+            upsellBtn.disabled = false; upsellBtn.textContent = '+ Add';
+          });
+        } else {
+          addVariantToCart(uvId, upsellBtn, null, true);
         }
-        announce(err.message);
-      });
+      }
+      return;
+    }
+
+    /* Cart Drawer Upsell Prev/Next scroll buttons */
+    var navBtn = e.target.closest('[data-ga-upsell-nav]');
+    if (navBtn) {
+      var wrap = navBtn.closest('[data-ga-upsell]');
+      var track = wrap ? wrap.querySelector('[data-ga-upsell-track]') : null;
+      if (track) {
+        var dir = navBtn.dataset.gaUpsellNav === 'prev' ? -1 : 1;
+        track.scrollBy({ left: dir * 260, behavior: 'smooth' });
+      }
+      return;
+    }
+  });
+
+  /* Mobile bottom-nav Cart opens Cart Drawer when available */
+  document.addEventListener('click', function (e) {
+    var bottomCart = e.target.closest('[data-ga-bottom-cart]');
+    if (!bottomCart) return;
+    var drawer = document.querySelector('cart-drawer');
+    if (drawer && typeof drawer.open === 'function' && !document.body.classList.contains('template-cart')) {
+      e.preventDefault();
+      drawer.open(bottomCart);
+    }
   });
 
   /* Delegated click-to-load YouTube facade (no inline onclick XSS/quoting bugs) */

@@ -155,7 +155,7 @@
           class="ga-btn ga-btn--buy"
           style="margin-top: 10px;"
           {% unless v.available %}disabled{% endunless %}
-          onclick="var f=document.getElementById('GaMainProductForm');var id=f.querySelector('input[name=id]').value;var q=f.querySelector('input[name=quantity]').value||1;fetch('{{ routes.cart_add_url }}.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:parseInt(id,10),quantity:parseInt(q,10)}]})}).then(function(r){if(!r.ok)throw new Error();window.location.href='/checkout';}).catch(function(){f.submit();});"
+          onclick="var f=document.getElementById('GaMainProductForm');var id=f.querySelector('input[name=id]').value;var q=Math.max(1,parseInt(f.querySelector('input[name=quantity]').value,10)||1);fetch('{{ routes.cart_add_url }}.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:parseInt(id,10),quantity:q}]})}).then(function(r){if(!r.ok)throw new Error();window.location.href='/checkout';}).catch(function(){f.submit();});"
         >Buy now</button>
       {%- endform -%}
 
@@ -223,6 +223,50 @@
 
 <script>
   (function() {
+    var form = document.getElementById('GaMainProductForm');
+    if (form && document.querySelector('cart-drawer')) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var btn = document.getElementById('GaMainAtcBtn');
+        var idEl = form.querySelector('input[name="id"]');
+        var qtyEl = form.querySelector('input[name="quantity"]');
+        var id = idEl ? parseInt(idEl.value, 10) : 0;
+        var qty = qtyEl ? Math.max(1, parseInt(qtyEl.value, 10) || 1) : 1;
+        if (!id) return;
+        if (btn) { btn.disabled = true; btn.textContent = 'Adding…'; }
+        fetch('{{ routes.cart_add_url }}.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ items: [{ id: id, quantity: qty }], sections: 'cart-drawer,cart-icon-bubble' })
+        }).then(function(r) {
+          return r.json().then(function(b) { if (!r.ok) throw new Error(b.description || 'Could not add'); return b; });
+        }).then(function(b) {
+          if (btn) { btn.textContent = 'Added ✓'; }
+          var drawer = document.querySelector('cart-drawer');
+          if (drawer && b.sections && b.sections['cart-drawer']) {
+            var doc = new DOMParser().parseFromString(b.sections['cart-drawer'], 'text/html');
+            var next = doc.querySelector('#CartDrawer');
+            var cur = drawer.querySelector('#CartDrawer');
+            if (next && cur) cur.innerHTML = next.innerHTML;
+            drawer.classList.remove('is-empty');
+            var ov = drawer.querySelector('#CartDrawer-Overlay');
+            if (ov && typeof drawer.close === 'function') ov.addEventListener('click', drawer.close.bind(drawer));
+            if (typeof drawer.open === 'function') drawer.open();
+          }
+          if (b.sections && b.sections['cart-icon-bubble']) {
+            var bd = new DOMParser().parseFromString(b.sections['cart-icon-bubble'], 'text/html');
+            var nb = bd.querySelector('.shopify-section');
+            var cb = document.getElementById('cart-icon-bubble');
+            if (nb && cb) cb.innerHTML = nb.innerHTML;
+          }
+          setTimeout(function() { if (btn) { btn.disabled = false; btn.textContent = 'Add to cart'; } }, 1400);
+        }).catch(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = 'Add to cart'; }
+          var live = document.getElementById('GaCartStatus');
+          if (live) live.textContent = err.message || 'Could not add to cart';
+        });
+      });
+    }
     var gallery = document.getElementById('GaGallery-{{ section.id }}');
     var counter = document.getElementById('GaGalleryCounter-{{ section.id }}');
     var thumbs = document.querySelectorAll('#GaMainProduct-{{ section.id }} [data-ga-thumb]');

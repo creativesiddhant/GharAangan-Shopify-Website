@@ -1,15 +1,16 @@
 {%- comment -%}
   GA: Lightweight floating WhatsApp link (desktop only; mobile lives in ga-bottom-nav).
-  Zero third-party chat scripts.
+  Stays strictly below drawers (z-index: 45) and auto-hides when any drawer is open.
 {%- endcomment -%}
 {%- liquid
   assign ga_wa_num = '919027248335'
   if product != blank
     assign ga_wa_msg = 'Hello Ghar Aangan Team, I have a question about ' | append: product.title
   else
-    assign ga_wa_msg = "Hello Ghar Aangan Team, I'm interested in your products."
+    assign ga_wa_msg = "Hello Ghar Aangan Team, I'm interested in your products. Could you please share the available options and prices?"
   endif
-  assign ga_wa_url = 'https://wa.me/' | append: ga_wa_num | append: '?text=' | append: ga_wa_msg | url_encode
+  assign ga_wa_msg_enc = ga_wa_msg | url_encode
+  assign ga_wa_url = 'https://wa.me/' | append: ga_wa_num | append: '?text=' | append: ga_wa_msg_enc
 -%}
 <a
   href="{{ ga_wa_url }}"
@@ -33,7 +34,7 @@
       position: fixed;
       right: 24px;
       bottom: 24px;
-      z-index: 55;
+      z-index: 45;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -46,10 +47,23 @@
       font-size: 16px;
       text-decoration: none;
       box-shadow: var(--ga-shadow-float);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .ga-whatsapp:hover {
+      transform: translateY(-2px);
     }
     .ga-whatsapp:focus-visible {
       outline: 3px solid var(--ga-neela);
       outline-offset: 2px;
+    }
+    body.overflow-hidden .ga-whatsapp,
+    body.ga-menu-open .ga-whatsapp {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+    }
+    body.template-product .ga-whatsapp {
+      bottom: 92px;
     }
   }
 </style>

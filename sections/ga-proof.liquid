@@ -1,9 +1,9 @@
-{% comment %} GA: Proof / Lab Report section — never hardcode unverified lab values {% endcomment %}
+{% comment %} GA: Proof / Lab Report section — never hardcode unverified lab values; auto-hides when empty {% endcomment %}
+{%- assign figures = section.blocks | where: 'type', 'figure' -%}
+{%- if figures.size > 0 or section.settings.batch != blank or section.settings.test_date != blank or section.settings.report_url != blank or section.settings.honesty_text != blank -%}
 <section class="ga-section ga-proof">
   <div class="ga-container">
     {%- render 'ga-heading', heading: section.settings.heading -%}
-
-    {%- assign figures = section.blocks | where: 'type', 'figure' -%}
     {%- if figures.size > 0 -%}
       <div class="ga-proof__figures">
         {%- for block in figures -%}
@@ -37,6 +37,7 @@
     {%- endif -%}
   </div>
 </section>
+{%- endif -%}
 
 <style>
   .ga-proof__figures {

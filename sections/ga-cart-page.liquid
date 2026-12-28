@@ -1,0 +1,278 @@
+{% comment %} GA: Custom Full Cart Page matching Ghar Aangan Pahadi editorial design {% endcomment %}
+{{ 'ga-cart-drawer.css' | asset_url | stylesheet_tag }}
+{{ 'component-totals.css' | asset_url | stylesheet_tag }}
+{{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+{{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
+
+{%- unless settings.cart_type == 'drawer' -%}
+  <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}
+<script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign ga_total_savings = 0
+  assign ga_in_cart_ids = ','
+  for item in cart.items
+    assign ga_in_cart_ids = ga_in_cart_ids | append: item.product_id | append: ','
+    if item.variant.compare_at_price > item.final_price
+      assign item_saving = item.variant.compare_at_price | minus: item.final_price | times: item.quantity
+      assign ga_total_savings = ga_total_savings | plus: item_saving
+    endif
+  endfor
+  assign ga_compare_subtotal = cart.total_price | plus: ga_total_savings
+-%}
+
+<section class="ga-cart-page">
+  <div class="ga-container">
+    <cart-items
+      class="{% if cart == empty %}is-empty{% endif %}"
+      view-event-payload="{{ cart | standard_event_data: 'view', context: 'page' | escape }}"
+    >
+      <!-- Empty Cart State -->
+      <div class="ga-cart-empty-page">
+        <div class="ga-cd-empty__icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+          </svg>
+        </div>
+        <h1>{{ 'sections.cart.empty' | t }}</h1>
+        <p>Looks like you haven&apos;t added anything from our Pahadi kitchen yet. Start with our pure A2 bilona ghee or forest honey.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="ga-btn ga-btn--auto">
+          {{ 'general.continue_shopping' | t }}
+        </a>
+      </div>
+
+      <!-- Filled Cart Layout -->
+      <div class="ga-cart-page__filled">
+        <div class="ga-cart-page__head">
+          <h1 class="ga-cart-page__title">{{ 'sections.cart.title' | t }}</h1>
+          <a href="{{ routes.all_products_collection_url }}" class="ga-cart-page__continue">
+            ← {{ 'general.continue_shopping' | t }}
+          </a>
+        </div>
+
+        <form action="{{ routes.cart_url }}" method="post" id="cart">
+          <div class="ga-cart-page__grid">
+            <!-- Left: Line Items + Note -->
+            <div>
+              <div id="main-cart-items" data-id="{{ section.id }}">
+                <div class="js-contents">
+                  {%- if cart != empty -%}
+                    <div class="ga-cart-page__items">
+                      {%- for item in cart.items -%}
+                        {%- assign line_compare = 0 -%}
+                        {%- assign line_saving = 0 -%}
+                        {%- if item.variant.compare_at_price > item.final_price -%}
+                          {%- assign line_compare = item.variant.compare_at_price | times: item.quantity -%}
+                          {%- assign line_saving = line_compare | minus: item.final_line_price -%}
+                        {%- endif -%}
+                        <div class="cart-item ga-cart-row" id="CartItem-{{ item.index | plus: 1 }}">
+                          <a href="{{ item.url }}" class="ga-cart-row__media" aria-hidden="true" tabindex="-1">
+                            {%- if item.image -%}
+                              <img
+                                src="{{ item.image | image_url: width: 320 }}"
+                                class="ga-cart-row__img"
+                                alt="{{ item.image.alt | default: item.product.title | escape }}"
+                                loading="lazy"
+                                width="112"
+                                height="124"
+                              >
+                            {%- endif -%}
+                          </a>
+
+                          <div class="ga-cart-row__info">
+                            {%- render 'loading-spinner' -%}
+                            <a href="{{ item.url }}" class="ga-cart-row__title cart-item__name">
+                              {{- item.product.title | escape -}}
+                            </a>
+                            <div class="ga-cart-row__unit">
+                              {{ item.final_price | money }}
+                              {%- if item.variant.compare_at_price > item.final_price -%}
+                                <s>{{ item.variant.compare_at_price | money }}</s>
+                              {%- endif -%}
+                            </div>
+                            <div class="ga-cd-item__meta">
+                              {%- if item.product.has_only_default_variant == false -%}
+                                <span class="ga-cd-item__variant">{{ item.variant.title | escape }}</span>
+                              {%- endif -%}
+                              {%- if line_saving > 0 -%}
+                                <span class="ga-cd-item__save">Save {{ line_saving | money }}</span>
+                              {%- endif -%}
+                            </div>
+
+                            <div class="ga-cart-row__actions">
+                              <quantity-input class="quantity ga-qty-pill">
+                                <button class="quantity__button" name="minus" type="button">
+                                  <span class="visually-hidden">{{ 'products.product.quantity.decrease' | t: product: item.product.title | escape }}</span>
+                                  <span class="svg-wrapper">{{- 'icon-minus.svg' | inline_asset_content -}}</span>
+                                </button>
+                                <input
+                                  class="quantity__input"
+                                  data-quantity-variant-id="{{ item.variant.id }}"
+                                  data-quantity-line-key="{{ item.key }}"
+                                  type="number"
+                                  name="updates[]"
+                                  value="{{ item.quantity }}"
+                                  data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
+                                  min="0"
+                                  data-min="{{ item.variant.quantity_rule.min }}"
+                                  {% if item.variant.quantity_rule.max != null %}max="{{ item.variant.quantity_rule.max }}"{% endif %}
+                                  step="{{ item.variant.quantity_rule.increment }}"
+                                  aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                                  id="Quantity-{{ item.index | plus: 1 }}"
+                                  data-index="{{ item.index | plus: 1 }}"
+                                >
+                                <button class="quantity__button" name="plus" type="button">
+                                  <span class="visually-hidden">{{ 'products.product.quantity.increase' | t: product: item.product.title | escape }}</span>
+                                  <span class="svg-wrapper">{{- 'icon-plus.svg' | inline_asset_content -}}</span>
+                                </button>
+                              </quantity-input>
+
+                              <cart-remove-button id="Remove-{{ item.index | plus: 1 }}" data-index="{{ item.index | plus: 1 }}">
+                                <a href="{{ item.url_to_remove }}" class="ga-remove-btn" aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}">
+                                  <span class="svg-wrapper">{{- 'icon-remove.svg' | inline_asset_content -}}</span>
+                                </a>
+                              </cart-remove-button>
+                            </div>
+
+                            <div class="cart-item__error" id="Line-item-error-{{ item.index | plus: 1 }}" role="alert">
+                              <small class="cart-item__error-text"></small>
+                            </div>
+                          </div>
+
+                          <div class="ga-cart-row__total">
+                            {%- if line_compare > item.final_line_price -%}
+                              <s>{{ line_compare | money }}</s>
+                            {%- endif -%}
+                            <span>{{ item.final_line_price | money }}</span>
+                          </div>
+                        </div>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+
+              {%- if settings.show_cart_note -%}
+                <cart-note class="ga-cart-note-box">
+                  <label for="Cart-note">Order note / delivery instructions (optional)</label>
+                  <textarea
+                    name="note"
+                    form="cart"
+                    id="Cart-note"
+                    placeholder="Add gift message or landmark instructions..."
+                  >{{ cart.note }}</textarea>
+                </cart-note>
+              {%- endif -%}
+            </div>
+
+            <!-- Right: Sticky Order Summary -->
+            <div class="ga-cart-summary" id="main-cart-footer" data-id="{{ section.id }}">
+              <h2 class="ga-cart-summary__title">Order summary</h2>
+              <div class="js-contents">
+                <div class="ga-cart-summary__row">
+                  <span>Items ({{ cart.item_count }})</span>
+                  <span>{% if ga_total_savings > 0 %}{{ ga_compare_subtotal | money }}{% else %}{{ cart.original_total_price | money }}{% endif %}</span>
+                </div>
+
+                {%- if ga_total_savings > 0 -%}
+                  <div class="ga-cart-summary__row" style="color: var(--ga-leaf); font-weight: 700;">
+                    <span>Product savings</span>
+                    <span>−{{ ga_total_savings | money }}</span>
+                  </div>
+                {%- endif -%}
+
+                {%- if cart.cart_level_discount_applications.size > 0 -%}
+                  {%- for discount in cart.cart_level_discount_applications -%}
+                    <div class="ga-cart-summary__row" style="color: var(--ga-leaf); font-weight: 700;">
+                      <span>{{ discount.title | escape }}</span>
+                      <span>−{{ discount.total_allocated_amount | money }}</span>
+                    </div>
+                  {%- endfor -%}
+                {%- endif -%}
+
+                <div class="ga-cart-summary__row">
+                  <span>Delivery</span>
+                  <span>Calculated at checkout</span>
+                </div>
+
+                <div class="ga-cart-summary__total">
+                  <strong>Estimated total</strong>
+                  <span>{{ cart.total_price | money }}</span>
+                </div>
+              </div>
+
+              <p class="ga-cart-summary__note">
+                Taxes included. Discounts and shipping calculated at checkout.
+              </p>
+
+              <button
+                type="submit"
+                id="checkout"
+                class="ga-btn ga-cd-checkout"
+                name="checkout"
+                form="cart"
+                {% if cart == empty %}disabled{% endif %}
+              >
+                {{ 'sections.cart.checkout' | t }}
+              </button>
+
+              {%- if additional_checkout_buttons -%}
+                <div class="cart__dynamic-checkout-buttons additional-checkout-buttons" style="margin-top: 12px;">
+                  {{ content_for_additional_checkout_buttons }}
+                </div>
+              {%- endif -%}
+
+              <div class="ga-cart-summary__trust">
+                <div><span aria-hidden="true">✓</span> Made in Uttarakhand</div>
+                <div><span aria-hidden="true">✓</span> Cash on Delivery Available</div>
+                <div><span aria-hidden="true">✓</span> Pan-India Secure Delivery</div>
+              </div>
+
+              <div id="cart-errors" role="alert"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <p class="visually-hidden" id="cart-live-region-text" aria-live="polite" role="status"></p>
+      <p class="visually-hidden" id="shopping-cart-line-item-status" aria-live="polite" aria-hidden="true" role="status">
+        {{ 'accessibility.loading' | t }}
+      </p>
+    </cart-items>
+
+    {%- assign upsell_col = section.settings.upsell_collection | default: collections.all -%}
+    {%- if upsell_col != blank and upsell_col.products.size > 0 -%}
+      <div class="ga-cart-upsell-section">
+        {%- render 'ga-heading', heading: 'Complete your Pahadi pantry', subtext: 'Add pure mountain essentials to your order' -%}
+        <div class="ga-cart-upsell-grid">
+          {%- assign up_count = 0 -%}
+          {%- for p in upsell_col.products limit: 12 -%}
+            {%- assign needle = ',' | append: p.id | append: ',' -%}
+            {%- if p.available and up_count < 4 -%}
+              {%- unless ga_in_cart_ids contains needle -%}
+                {%- assign up_count = up_count | plus: 1 -%}
+                {%- render 'ga-card-product', product: p, lazy: true -%}
+              {%- endunless -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GA Cart Page",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "upsell_collection",
+      "label": "Recommended products collection"
+    }
+  ]
+}
+{% endschema %}

@@ -8,6 +8,7 @@
           "settings": {
             "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_10.51.29_PM.jpg",
             "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_10.45.05_PM.jpg",
+            "show_text_overlay": false,
             "heading": "Ghee, churned the Pahadi way",
             "subtext": "Traditional bilona ghee and handcrafted Himalayan foods from Uttarakhand.",
             "button_label": "Shop ghee",
@@ -19,6 +20,7 @@
           "settings": {
             "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_10.20.00_AM.jpg",
             "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_2.10.36_PM.jpg",
+            "show_text_overlay": false,
             "heading": "From the Pahad, with Parampara",
             "subtext": "Explore our authentic Pahadi foods crafted with tradition and care.",
             "button_label": "Shop family pack",
@@ -30,6 +32,7 @@
           "settings": {
             "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_11.55.10_AM.jpg",
             "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_2.10.41_PM.jpg",
+            "show_text_overlay": false,
             "heading": "Ghar Jaisa Shuddh",
             "subtext": "Pure mountain honey, heirloom dals, pisyu loon, and mandua atta.",
             "button_label": "Shop honey",

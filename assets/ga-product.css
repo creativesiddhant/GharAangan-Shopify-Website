@@ -267,6 +267,12 @@
   -moz-appearance: textfield;
 }
 
+.ga-pdp__qty input::-webkit-outer-spin-button,
+.ga-pdp__qty input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 .ga-pdp__delivery {
   margin: 0;
   font-size: var(--ga-small);

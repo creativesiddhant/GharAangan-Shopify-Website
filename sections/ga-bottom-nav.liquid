@@ -31,7 +31,7 @@
       </svg>
       <span>Chat</span>
     </a>
-    <a href="{{ routes.cart_url }}" class="ga-bottom-nav__item{% if template.name == 'cart' %} is-active{% endif %}"{% if template.name == 'cart' %} aria-current="page"{% endif %}>
+    <a href="{{ routes.cart_url }}" class="ga-bottom-nav__item{% if template.name == 'cart' %} is-active{% endif %}"{% if template.name == 'cart' %} aria-current="page"{% endif %} data-ga-bottom-cart>
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
         <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -84,8 +84,8 @@
     }
     .ga-bottom-nav__badge {
       position: absolute;
-      top: 6px;
-      right: 18%;
+      top: 5px;
+      left: calc(50% + 4px);
       min-width: 18px;
       height: 18px;
       padding-inline: 4px;

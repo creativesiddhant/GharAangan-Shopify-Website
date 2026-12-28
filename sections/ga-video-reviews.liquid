@@ -1,4 +1,5 @@
-{% comment %} GA: 9:16 click-to-load YouTube Shorts testimonials (zero eager iframes) {% endcomment %}
+{% comment %} GA: 9:16 click-to-load YouTube Shorts testimonials (zero eager iframes; auto-hides when empty) {% endcomment %}
+{%- if section.blocks.size > 0 -%}
 <section class="ga-section">
   <div class="ga-container">
     {%- render 'ga-heading', heading: section.settings.heading -%}
@@ -31,6 +32,7 @@
     {%- endfor -%}
   </div>
 </section>
+{%- endif -%}
 
 <style>
   .ga-vrev__track {

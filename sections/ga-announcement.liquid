@@ -1,4 +1,4 @@
-{% comment %} GA: Running offer bar (marquee, pause control, seasonal dates, reduced-motion safe) {% endcomment %}
+{% comment %} GA: Running offer bar (seamless marquee on desktop & mobile, always-visible pause control) {% endcomment %}
 {%- assign now_ts = 'now' | date: '%s' | plus: 0 -%}
 {%- capture active_items -%}
   {%- for block in section.blocks -%}
@@ -32,12 +32,12 @@
     class="ga-ann"
     role="region"
     aria-label="Store announcements"
-    style="--ga-ann-duration: {{ section.settings.speed | default: 28 }}s;"
+    style="--ga-ann-duration: {{ section.settings.speed | default: 32 }}s;"
   >
     <div class="ga-ann__viewport">
       <div class="ga-ann__track">
-        <div class="ga-ann__group">{{ active_items }}</div>
-        <div class="ga-ann__group" aria-hidden="true">{{ active_items }}</div>
+        <div class="ga-ann__group">{{ active_items }}{{ active_items }}</div>
+        <div class="ga-ann__group" aria-hidden="true">{{ active_items }}{{ active_items }}</div>
       </div>
     </div>
     {%- if section.settings.show_pause -%}
@@ -46,7 +46,7 @@
         class="ga-ann__pause"
         aria-pressed="false"
         aria-label="Pause announcements"
-        onclick="var r=this.closest('.ga-ann');var p=r.classList.toggle('is-paused');this.setAttribute('aria-pressed',p);this.setAttribute('aria-label',p?'Play announcements':'Pause announcements');this.textContent=p?'▸':'❚❚';"
+        data-ga-ann-pause
       >❚❚</button>
     {%- endif -%}
   </div>
@@ -67,16 +67,18 @@
   }
   .ga-ann__viewport {
     flex: 1 1 auto;
+    min-width: 0;
     overflow: hidden;
   }
   .ga-ann__track {
     display: flex;
     width: max-content;
-    animation: gaAnnScroll var(--ga-ann-duration, 28s) linear infinite;
+    animation: gaAnnScroll var(--ga-ann-duration, 32s) linear infinite;
     will-change: transform;
   }
   .ga-ann__group {
     display: flex;
+    flex: 0 0 auto;
     align-items: center;
     white-space: nowrap;
   }
@@ -84,7 +86,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding-inline: 14px;
+    padding-inline: 16px;
   }
   .ga-ann__link {
     color: inherit;
@@ -109,7 +111,7 @@
     height: 6px;
     background-color: var(--ga-ghee);
     transform: rotate(45deg);
-    margin-left: 8px;
+    margin-left: 10px;
   }
   .ga-ann:hover .ga-ann__track,
   .ga-ann:focus-within .ga-ann__track,
@@ -118,37 +120,49 @@
   }
   .ga-ann__pause {
     flex: 0 0 auto;
-    width: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
     height: 40px;
     border: 0;
     background: var(--ga-geru-dark);
     color: var(--ga-white);
     font-size: 12px;
+    line-height: 1;
     cursor: pointer;
+    z-index: 2;
+  }
+  .ga-ann__pause:hover {
+    background: #5a1f13;
   }
   .ga-ann__pause:focus-visible {
     outline: 3px solid var(--ga-ghee);
     outline-offset: -3px;
   }
   @keyframes gaAnnScroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ga-ann__track {
-      animation: none;
-    }
-    .ga-ann__group[aria-hidden="true"] {
-      display: none;
-    }
-    .ga-ann__viewport {
-      overflow-x: auto;
-    }
-    .ga-ann__pause {
-      display: none;
-    }
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
   }
 </style>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll('[data-ga-ann-pause]');
+    btns.forEach(function (btn) {
+      if (btn.dataset.gaBound) return;
+      btn.dataset.gaBound = '1';
+      btn.addEventListener('click', function () {
+        var bar = btn.closest('.ga-ann');
+        if (!bar) return;
+        var paused = bar.classList.toggle('is-paused');
+        btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        btn.setAttribute('aria-label', paused ? 'Play announcements' : 'Pause announcements');
+        btn.textContent = paused ? '▸' : '❚❚';
+      });
+    });
+  })();
+</script>
 
 {% schema %}
 {
@@ -162,7 +176,7 @@
       "min": 14,
       "max": 60,
       "step": 2,
-      "default": 28
+      "default": 32
     },
     {
       "type": "checkbox",
