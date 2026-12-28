@@ -1,103 +1,75 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "ga-main-product",
+      "settings": {}
+    },
+    "ga_proof": {
+      "type": "ga-proof",
+      "settings": {
+        "heading": "Tested, and here is the report"
+      }
+    },
+    "ga_process": {
+      "type": "ga-process",
       "blocks": {
-        "vendor": {
-          "type": "text",
+        "s1": { "type": "step", "settings": { "title": "Milk sourcing", "text": "Fresh milk collected in small batches." } },
+        "s2": { "type": "step", "settings": { "title": "Firewood boiling", "text": "Slowly boiled over gentle firewood." } },
+        "s3": { "type": "step", "settings": { "title": "Earthen curd setting", "text": "Set overnight into thick curd in clay pots." } },
+        "s4": { "type": "step", "settings": { "title": "Bilona churn", "text": "Hand-churned bi-directionally to gather makkhan." } },
+        "s5": { "type": "step", "settings": { "title": "Slow melting", "text": "Clarified slowly into golden, granular ghee." } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5"],
+      "settings": {
+        "heading": "Five steps, no shortcuts",
+        "button_label": "See the full method"
+      }
+    },
+    "ga_video_reviews": {
+      "type": "ga-video-reviews",
+      "settings": {
+        "heading": "Stories from your aangans"
+      }
+    },
+    "ga_faq": {
+      "type": "ga-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq",
           "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
+            "question": "Why does pure bilona ghee have a grainy (danedar) texture?",
+            "answer": "Traditional slow-simmered bilona ghee naturally crystallizes into fine grains at normal room temperature."
           }
         },
-        "title": {
-          "type": "title"
-        },
-        "price": {
-          "type": "price"
-        },
-        "variant_picker": {
-          "type": "variant_picker",
+        "q2": {
+          "type": "faq",
           "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
-          }
-        },
-        "quantity_selector": {
-          "type": "quantity_selector"
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
-          }
-        },
-        "description": {
-          "type": "description"
-        },
-        "share": {
-          "type": "share",
-          "settings": {
-            "share_label": "Share"
+            "question": "Should I keep ghee in the fridge?",
+            "answer": "No. Store tightly sealed in a cool, dry place away from sunlight and always use a dry spoon."
           }
         }
       },
-      "block_order": [
-        "vendor",
-        "title",
-        "price",
-        "variant_picker",
-        "quantity_selector",
-        "buy_buttons",
-        "description",
-        "share"
-      ],
+      "block_order": ["q1", "q2"],
       "settings": {
-        "enable_sticky_info": true,
-        "color_scheme": "scheme-1",
-        "media_position": "left",
-        "gallery_layout": "stacked",
-        "media_size": "large",
-        "constrain_to_viewport": true,
-        "media_fit": "contain",
-        "image_zoom": "lightbox",
-        "mobile_thumbnails": "hide",
-        "hide_variants": true,
-        "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 12
+        "heading": "Ask before you buy",
+        "output_schema": true
       }
     },
-    "disclosures": {
-      "type": "disclosures",
+    "ga_bestsellers": {
+      "type": "ga-bestsellers",
       "settings": {
-        "padding_top": 36,
-        "padding_bottom": 0
-      }
-    },
-    "related-products": {
-      "type": "related-products",
-      "settings": {
-        "heading": "You may also like",
-        "heading_size": "h2",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 28
+        "heading": "Goes well with",
+        "collection": "all",
+        "limit": 8
       }
     }
   },
   "order": [
     "main",
-    "disclosures",
-    "related-products"
+    "ga_proof",
+    "ga_process",
+    "ga_video_reviews",
+    "ga_faq",
+    "ga_bestsellers"
   ]
 }

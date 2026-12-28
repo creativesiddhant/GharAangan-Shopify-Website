@@ -1,0 +1,253 @@
+{% comment %} GA: Main Product Page Section (mobile-first, strict ₹300 offer check, pack tiles, sticky bar) {% endcomment %}
+{{ 'ga-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ga-sticky-atc.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign price = v.price
+  assign compare = v.compare_at_price
+  assign on_sale = false
+  assign diff = 0
+  assign pct = 0
+  if compare > price
+    assign on_sale = true
+    assign diff = compare | minus: price
+    assign pct = diff | times: 100 | divided_by: compare
+  endif
+  assign siblings = product.metafields.ga.size_siblings.value
+  assign rating_val = product.metafields.reviews.rating.value.rating
+  assign rating_cnt = product.metafields.reviews.rating_count.value
+  assign net_g = product.metafields.ga.net_weight_g.value
+  assign subtitle = product.metafields.ga.subtitle.value
+-%}
+
+<section class="ga-pdp" id="GaMainProduct-{{ section.id }}">
+  <div class="ga-container ga-pdp__grid">
+    <!-- Left: Gallery -->
+    <div class="ga-pdp__gallery-wrap">
+      <div class="ga-pdp__gallery" id="GaGallery-{{ section.id }}">
+        {%- for media in product.media -%}
+          <div class="ga-pdp__slide" data-slide-index="{{ forloop.index }}">
+            {%- if media.media_type == 'image' -%}
+              {%- assign img_loading = 'lazy' -%}
+              {%- assign img_priority = 'auto' -%}
+              {%- if forloop.first -%}
+                {%- assign img_loading = 'eager' -%}
+                {%- assign img_priority = 'high' -%}
+              {%- endif -%}
+              {{ media | image_url: width: 1200 | image_tag:
+                widths: '400, 600, 800, 1200',
+                sizes: '(min-width: 990px) 55vw, 100vw',
+                width: media.width,
+                height: media.height,
+                loading: img_loading,
+                fetchpriority: img_priority,
+                decoding: 'async',
+                alt: media.alt | default: product.title | escape
+              }}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <span class="ga-pdp__counter" id="GaGalleryCounter-{{ section.id }}">1 / {{ product.media.size }}</span>
+        <div class="ga-pdp__thumbs">
+          {%- for media in product.media -%}
+            <button type="button" class="ga-pdp__thumb{% if forloop.first %} is-active{% endif %}" data-ga-thumb="{{ forloop.index0 }}" aria-label="Show image {{ forloop.index }}">
+              {{ media.preview_image | image_url: width: 160 | image_tag: width: 64, height: 64, loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Right: Buying Decision Stack -->
+    <div class="ga-pdp__info">
+      <h1 class="ga-h1">{{ product.title | escape }}</h1>
+      {%- if subtitle != blank -%}
+        <p class="ga-pdp__subtitle">{{ subtitle | escape }}</p>
+      {%- endif -%}
+
+      {%- if rating_val != blank and rating_cnt != blank and rating_cnt > 0 -%}
+        <a href="#ga-reviews" class="ga-pdp__rating">
+          <span style="color: var(--ga-ghee);">★</span>
+          <span>{{ rating_val | round: 1 }} ({{ rating_cnt }} reviews)</span>
+        </a>
+      {%- endif -%}
+
+      <!-- Price & Strict Offer Consistency -->
+      <div class="ga-pdp__price-block" aria-live="polite">
+        {%- render 'ga-price', product: product, variant: v, show_off_chip: false -%}
+        {%- if on_sale -%}
+          {%- if diff == 30000 -%}
+            <span class="ga-pdp__offer-msg">New Year Offer — ₹300 off (Previous price: {{ compare | money }})</span>
+          {%- elsif pct > 0 -%}
+            <span class="ga-pdp__offer-msg">{{ pct }}% off (Previous price: {{ compare | money }})</span>
+          {%- endif -%}
+        {%- endif -%}
+        {%- render 'ga-unit-price', product: product, variant: v -%}
+        <p class="ga-pdp__tax">
+          {%- if net_g != blank -%}Net weight: {{ net_g }} g · {%- endif -%}
+          Inclusive of all taxes
+        </p>
+      </div>
+
+      <!-- Pack-Size Tiles (Sibling Products via ga.size_siblings) -->
+      {%- if siblings != blank and siblings.size > 1 -%}
+        <div>
+          <p class="ga-pdp__packs-label">Choose pack</p>
+          <div class="ga-pdp__packs">
+            {%- for sib in siblings -%}
+              {%- assign sv = sib.selected_or_first_available_variant -%}
+              <a
+                href="{{ sib.url }}"
+                class="ga-pdp__pack{% if sib.id == product.id %} is-selected{% endif %}{% unless sv.available %} is-soldout{% endunless %}"
+              >
+                <span class="ga-pdp__pack-name">{{ sib.metafields.ga.card_title.value | default: sib.title | escape }}</span>
+                <span class="ga-pdp__pack-price">{{ sv.price | money }}</span>
+                {%- assign sq = sib.metafields.ga.net_quantity.value -%}
+                {%- assign su = sib.metafields.ga.unit.value -%}
+                {%- if sq != blank and sq > 0 and su != blank -%}
+                  <span class="ga-pdp__pack-unit">{{ sv.price | divided_by: sq | round | money }} / {{ su }}</span>
+                {%- endif -%}
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Optional Offer / Coupon Box -->
+      {%- if section.settings.offer_text != blank and section.settings.offer_code != blank -%}
+        <div class="ga-pdp__offer-box">
+          <div>
+            <strong>{{ section.settings.offer_text | escape }}</strong>
+            <div style="font-size: var(--ga-small);">Code: <code>{{ section.settings.offer_code | escape }}</code></div>
+          </div>
+          <button
+            type="button"
+            class="ga-pdp__offer-copy-btn"
+            onclick="var b=this;var code='{{ section.settings.offer_code | escape }}';if(navigator.clipboard){navigator.clipboard.writeText(code).then(function(){b.textContent='Code copied';setTimeout(function(){b.textContent='Copy code';},1800);});}"
+          >Copy code</button>
+        </div>
+      {%- endif -%}
+
+      <!-- Product Form: Qty + Add to Cart + Buy Now -->
+      {%- form 'product', product, id: 'GaMainProductForm' -%}
+        <input type="hidden" name="id" value="{{ v.id }}">
+        <div class="ga-pdp__qty-row">
+          <div class="ga-pdp__qty">
+            <button type="button" aria-label="Decrease quantity" onclick="var i=this.nextElementSibling;i.value=Math.max(1,(parseInt(i.value,10)||1)-1);">−</button>
+            <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
+            <button type="button" aria-label="Increase quantity" onclick="var i=this.previousElementSibling;i.value=(parseInt(i.value,10)||1)+1;">+</button>
+          </div>
+          <button
+            type="submit"
+            id="GaMainAtcBtn"
+            class="ga-btn"
+            {% unless v.available %}disabled{% endunless %}
+          >{%- if v.available -%}Add to cart{%- else -%}Sold out{%- endif -%}</button>
+        </div>
+
+        <button
+          type="button"
+          class="ga-btn ga-btn--buy"
+          style="margin-top: 10px;"
+          {% unless v.available %}disabled{% endunless %}
+          onclick="var f=document.getElementById('GaMainProductForm');var id=f.querySelector('input[name=id]').value;var q=f.querySelector('input[name=quantity]').value||1;fetch('{{ routes.cart_add_url }}.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:parseInt(id,10),quantity:parseInt(q,10)}]})}).then(function(r){if(!r.ok)throw new Error();window.location.href='/checkout';}).catch(function(){f.submit();});"
+        >Buy now</button>
+      {%- endform -%}
+
+      {%- if section.settings.delivery_note != blank -%}
+        <p class="ga-pdp__delivery">{{ section.settings.delivery_note | escape }}</p>
+      {%- endif -%}
+
+      {%- render 'ga-trust-row' -%}
+
+      <!-- Information Accordions -->
+      <div class="ga-pdp__accordions">
+        {%- if product.description != blank -%}
+          <details class="ga-pdp__acc" open>
+            <summary>Description <span aria-hidden="true">+</span></summary>
+            <div class="ga-pdp__acc-body rte">{{ product.description }}</div>
+          </details>
+        {%- endif -%}
+        {%- if product.metafields.ga.nutrition != blank -%}
+          <details class="ga-pdp__acc">
+            <summary>What is inside &amp; nutrition <span aria-hidden="true">+</span></summary>
+            <div class="ga-pdp__acc-body rte">{{ product.metafields.ga.nutrition | metafield_tag }}</div>
+          </details>
+        {%- endif -%}
+        {%- if product.metafields.ga.usage != blank -%}
+          <details class="ga-pdp__acc">
+            <summary>How to use <span aria-hidden="true">+</span></summary>
+            <div class="ga-pdp__acc-body rte">{{ product.metafields.ga.usage | metafield_tag }}</div>
+          </details>
+        {%- endif -%}
+        {%- if product.metafields.ga.storage != blank -%}
+          <details class="ga-pdp__acc">
+            <summary>Storage <span aria-hidden="true">+</span></summary>
+            <div class="ga-pdp__acc-body rte">{{ product.metafields.ga.storage | metafield_tag }}</div>
+          </details>
+        {%- endif -%}
+        {%- if section.settings.shipping_returns_text != blank -%}
+          <details class="ga-pdp__acc">
+            <summary>Shipping &amp; returns <span aria-hidden="true">+</span></summary>
+            <div class="ga-pdp__acc-body"><p>{{ section.settings.shipping_returns_text | escape }}</p></div>
+          </details>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky Buy Bar (appears after main button scrolls out of view) -->
+<ga-sticky-atc data-watch="#GaMainAtcBtn" inert>
+  <div class="ga-sticky__meta">
+    {%- if product.featured_image != blank -%}
+      {{ product.featured_image | image_url: width: 100 | image_tag: width: 44, height: 44, loading: 'lazy', alt: '' }}
+    {%- endif -%}
+    <div>
+      <div class="ga-sticky__title">{{ product.metafields.ga.card_title.value | default: product.title | escape }}</div>
+      <div class="ga-sticky__price">{{ v.price | money }}</div>
+    </div>
+  </div>
+  <button
+    type="button"
+    class="ga-btn ga-sticky__btn"
+    {% unless v.available %}disabled{% endunless %}
+    onclick="var b=document.getElementById('GaMainAtcBtn');if(b)b.click();"
+  >{%- if v.available -%}Add to cart{%- else -%}Sold out{%- endif -%}</button>
+</ga-sticky-atc>
+
+<script>
+  (function() {
+    var gallery = document.getElementById('GaGallery-{{ section.id }}');
+    var counter = document.getElementById('GaGalleryCounter-{{ section.id }}');
+    var thumbs = document.querySelectorAll('#GaMainProduct-{{ section.id }} [data-ga-thumb]');
+    if (!gallery) return;
+    thumbs.forEach(function(t) {
+      t.addEventListener('click', function() {
+        var idx = parseInt(t.dataset.gaThumb, 10) || 0;
+        gallery.scrollTo({ left: gallery.clientWidth * idx, behavior: 'smooth' });
+      });
+    });
+    gallery.addEventListener('scroll', function() {
+      var idx = Math.round(gallery.scrollLeft / Math.max(1, gallery.clientWidth));
+      if (counter) counter.textContent = (idx + 1) + ' / ' + {{ product.media.size }};
+      thumbs.forEach(function(t, i) { t.classList.toggle('is-active', i === idx); });
+    }, { passive: true });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "GA Main Product",
+  "settings": [
+    { "type": "text", "id": "delivery_note", "label": "Delivery estimate (owner confirmed)" },
+    { "type": "text", "id": "shipping_returns_text", "label": "Shipping & returns summary" },
+    { "type": "text", "id": "offer_text", "label": "Offer box headline (leave blank to hide)" },
+    { "type": "text", "id": "offer_code", "label": "Offer coupon code (leave blank to hide)" }
+  ],
+  "presets": [{ "name": "GA Main Product" }]
+}
+{% endschema %}
