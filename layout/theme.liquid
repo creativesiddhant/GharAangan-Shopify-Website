@@ -328,7 +328,7 @@
   </head>
 
   {% comment %} GA {% endcomment %}
-  <body class="ga-theme gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="ga-theme template-{{ template.name }} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
@@ -350,6 +350,8 @@
     </main>
 
     {% sections 'footer-group' %}
+    {% comment %} GA {% endcomment %}
+    {% render 'ga-whatsapp' %}
 
     <ul hidden>
       <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>

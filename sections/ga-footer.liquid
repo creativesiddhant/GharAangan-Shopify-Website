@@ -1,0 +1,303 @@
+{% comment %} GA: Global footer with ridge divider, Aipan threshold, trust strip, accordions, FSSAI, signup, and bottom bar {% endcomment %}
+<footer class="ga-footer">
+  {%- render 'ga-ridge', next_color: 'var(--ga-deodar)' -%}
+  <div class="ga-aipan" role="presentation"></div>
+
+  <div class="ga-footer__main">
+    <div class="ga-container">
+      <!-- Trust Strip -->
+      <div class="ga-footer__trust">
+        <span class="ga-footer__trust-item">✓ Lab tested</span>
+        <span class="ga-footer__trust-item">✓ FSSAI licensed</span>
+        <span class="ga-footer__trust-item">✓ Cash on delivery</span>
+        <span class="ga-footer__trust-item">✓ Pan-India delivery</span>
+      </div>
+
+      <!-- Columns (Accordions on Mobile, 4-col on Desktop) -->
+      <div class="ga-footer__cols">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'menu_col' -%}
+            <details class="ga-footer__col" open {{ block.shopify_attributes }}>
+              <summary class="ga-footer__col-title">{{ block.settings.heading | escape }}</summary>
+              <ul class="ga-footer__list">
+                {%- if block.settings.menu != blank -%}
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                {%- endif -%}
+              </ul>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+
+        <!-- Contact & Newsletter -->
+        <div class="ga-footer__info">
+          <h2 class="ga-footer__col-title">Contact</h2>
+          {%- if section.settings.address != blank -%}
+            <p class="ga-footer__text">{{ section.settings.address | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.phone != blank -%}
+            <p class="ga-footer__text"><a href="tel:{{ section.settings.phone | remove: ' ' }}">{{ section.settings.phone | escape }}</a></p>
+          {%- endif -%}
+          {%- if section.settings.email != blank -%}
+            <p class="ga-footer__text"><a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a></p>
+          {%- endif -%}
+          {%- if section.settings.fssai != blank -%}
+            <p class="ga-footer__fssai">FSSAI Licence: <strong>{{ section.settings.fssai | escape }}</strong></p>
+          {%- endif -%}
+          {%- if section.settings.hours != blank -%}
+            <p class="ga-footer__text">{{ section.settings.hours | escape }}</p>
+          {%- endif -%}
+
+          <div class="ga-footer__newsletter">
+            {%- form 'customer', class: 'ga-footer__form' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <label for="GaFooterEmail" class="visually-hidden">Email address</label>
+              <input
+                id="GaFooterEmail"
+                type="email"
+                name="contact[email]"
+                class="ga-footer__input"
+                placeholder="Your email address"
+                autocomplete="email"
+                required
+              >
+              <button type="submit" class="ga-btn ga-footer__sub-btn">Subscribe</button>
+            {%- endform -%}
+          </div>
+
+          <div class="ga-footer__socials">
+            {%- if section.settings.instagram_url != blank -%}
+              <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram</a>
+            {%- endif -%}
+            {%- if section.settings.youtube_url != blank -%}
+              <a href="{{ section.settings.youtube_url }}" target="_blank" rel="noopener noreferrer">YouTube</a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      <!-- Enabled Payment Icons -->
+      {%- if shop.enabled_payment_types.size > 0 -%}
+        <div class="ga-footer__payments" aria-label="Accepted payment methods">
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag: class: 'ga-footer__pay-icon' }}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <!-- Brand Signature on Cream -->
+  <div class="ga-footer__brand">
+    <div class="ga-container">
+      <span class="ga-footer__wordmark" lang="hi">घर आँगन</span>
+    </div>
+  </div>
+
+  <!-- Geru Bottom Bar -->
+  <div class="ga-footer__bottom">
+    <div class="ga-container ga-footer__bottom-inner">
+      <p class="ga-footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. Made in Uttarakhand.</p>
+      <div class="ga-footer__policies">
+        {%- for policy in shop.policies -%}
+          {%- if policy != blank -%}
+            <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ga-footer__main {
+    background-color: var(--ga-deodar);
+    color: var(--ga-white);
+    padding-block: 36px 28px;
+  }
+  .ga-footer__trust {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: var(--ga-small);
+    font-weight: 700;
+  }
+  .ga-footer__cols {
+    display: grid;
+    gap: 16px;
+  }
+  .ga-footer__col {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 12px;
+  }
+  .ga-footer__col-title {
+    font-family: var(--ga-font-heading);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ga-ghee);
+    margin: 0 0 10px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .ga-footer__col-title::-webkit-details-marker {
+    display: none;
+  }
+  .ga-footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ga-footer__list a,
+  .ga-footer__text a,
+  .ga-footer__socials a {
+    color: var(--ga-white);
+    text-decoration: none;
+    font-size: 16px;
+  }
+  .ga-footer__list a:hover,
+  .ga-footer__text a:hover,
+  .ga-footer__socials a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ga-footer__text,
+  .ga-footer__fssai {
+    margin: 0 0 8px;
+    font-size: var(--ga-small);
+    line-height: 1.5;
+    color: var(--ga-biswar);
+  }
+  .ga-footer__form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .ga-footer__input {
+    width: 100%;
+    min-height: 52px;
+    padding-inline: 14px;
+    border-radius: var(--ga-radius-btn);
+    border: 1px solid var(--ga-border);
+    background: var(--ga-chuna);
+    color: var(--ga-ink);
+  }
+  .ga-footer__sub-btn {
+    min-height: 52px;
+  }
+  .ga-footer__socials {
+    display: flex;
+    gap: 18px;
+    margin-top: 14px;
+    font-weight: 700;
+  }
+  .ga-footer__payments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .ga-footer__pay-icon {
+    height: 28px;
+    width: auto;
+  }
+  .ga-footer__brand {
+    background-color: var(--ga-biswar);
+    padding-block: 24px;
+    text-align: center;
+  }
+  .ga-footer__wordmark {
+    font-family: var(--ga-font-heading);
+    font-size: clamp(36px, 8vw, 64px);
+    font-weight: 800;
+    color: var(--ga-deodar);
+    line-height: 1;
+  }
+  .ga-footer__bottom {
+    background-color: var(--ga-geru);
+    color: var(--ga-white);
+    padding-block: 14px;
+    font-size: var(--ga-small);
+  }
+  .ga-footer__bottom-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+  .ga-footer__copy {
+    margin: 0;
+  }
+  .ga-footer__policies {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+  }
+  .ga-footer__policies a {
+    color: var(--ga-white);
+    text-decoration: none;
+  }
+  .ga-footer__policies a:hover {
+    text-decoration: underline;
+  }
+  @media screen and (min-width: 750px) {
+    .ga-footer__trust {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .ga-footer__cols {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    .ga-footer__col {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .ga-footer__bottom-inner {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Footer",
+  "class": "ga-footer-section",
+  "settings": [
+    { "type": "text", "id": "address", "label": "Address", "default": "Rajeev Nagar-1, Bindukhatta, Lalkuan, Nainital, Uttarakhand 262402" },
+    { "type": "text", "id": "phone", "label": "Phone / WhatsApp", "default": "+91 90272 48335" },
+    { "type": "text", "id": "email", "label": "Email", "default": "gharaanganmani@gmail.com" },
+    { "type": "text", "id": "fssai", "label": "FSSAI licence number", "default": "22626041000048" },
+    { "type": "text", "id": "hours", "label": "Support hours (leave empty until confirmed)" },
+    { "type": "url", "id": "instagram_url", "label": "Instagram URL" },
+    { "type": "url", "id": "youtube_url", "label": "YouTube URL" }
+  ],
+  "blocks": [
+    {
+      "type": "menu_col",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GA Footer"
+    }
+  ]
+}
+{% endschema %}

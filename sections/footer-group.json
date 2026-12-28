@@ -2,27 +2,42 @@
   "name": "t:sections.footer.name",
   "type": "footer",
   "sections": {
-    "footer": {
-      "type": "footer",
-      "blocks": {},
-      "block_order": [],
+    "ga_footer": {
+      "type": "ga-footer",
+      "blocks": {
+        "col_shop": {
+          "type": "menu_col",
+          "settings": { "heading": "Shop", "menu": "main-menu" }
+        },
+        "col_about": {
+          "type": "menu_col",
+          "settings": { "heading": "About", "menu": "footer" }
+        },
+        "col_help": {
+          "type": "menu_col",
+          "settings": { "heading": "Help", "menu": "footer" }
+        }
+      },
+      "block_order": ["col_shop", "col_about", "col_help"],
       "settings": {
-        "color_scheme": "scheme-1",
-        "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our emails",
-        "enable_follow_on_shop": true,
-        "show_social": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
-        "payment_enable": true,
-        "show_policy": true,
-        "margin_top": 0,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "address": "Rajeev Nagar-1, Bindukhatta, Lalkuan, Nainital, Uttarakhand 262402",
+        "phone": "+91 90272 48335",
+        "email": "gharaanganmani@gmail.com",
+        "fssai": "22626041000048",
+        "instagram_url": "https://www.instagram.com/officialgharaangan/",
+        "youtube_url": "https://www.youtube.com/@OfficialGharAangan"
+      }
+    },
+    "ga_bottom_nav": {
+      "type": "ga-bottom-nav",
+      "settings": {
+        "whatsapp_number": "919027248335",
+        "whatsapp_message": "Hello Ghar Aangan Team, I'm interested in your products."
       }
     }
   },
   "order": [
-    "footer"
+    "ga_footer",
+    "ga_bottom_nav"
   ]
 }
