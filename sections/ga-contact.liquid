@@ -1,0 +1,88 @@
+{% comment %} GA: Contact page (WhatsApp, Call, Email first, then form + address) {% endcomment %}
+<section class="ga-section">
+  <div class="ga-container ga-contact">
+    {%- render 'ga-heading',
+      heading: section.settings.heading,
+      subtext: section.settings.subtext,
+      tag: 'h1'
+    -%}
+
+    <div class="ga-contact__quick">
+      <a href="https://wa.me/{{ section.settings.phone | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener noreferrer" class="ga-btn">WhatsApp us</a>
+      <a href="tel:{{ section.settings.phone | remove: ' ' }}" class="ga-btn ga-btn--buy">Call {{ section.settings.phone | escape }}</a>
+      <a href="mailto:{{ section.settings.email | escape }}" class="ga-btn ga-btn--secondary">Email us</a>
+    </div>
+
+    <div class="ga-card ga-contact__form-card">
+      {%- form 'contact', class: 'ga-contact__form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="ga-contact__success">Thank you! We received your message and will reply soon.</p>
+        {%- endif -%}
+        <label class="ga-contact__label" for="GaContactName">Name</label>
+        <input id="GaContactName" type="text" name="contact[name]" class="ga-contact__input" required>
+
+        <label class="ga-contact__label" for="GaContactEmail">Email</label>
+        <input id="GaContactEmail" type="email" name="contact[email]" class="ga-contact__input" required>
+
+        <label class="ga-contact__label" for="GaContactBody">Message</label>
+        <textarea id="GaContactBody" name="contact[body]" rows="4" class="ga-contact__input" required></textarea>
+
+        <button type="submit" class="ga-btn">Send message</button>
+      {%- endform -%}
+    </div>
+
+    {%- if section.settings.address != blank -%}
+      <p class="ga-contact__addr">{{ section.settings.address | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .ga-contact { max-width: 720px; }
+  .ga-contact__quick {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .ga-contact__form-card { padding: 20px; }
+  .ga-contact__form { display: flex; flex-direction: column; gap: 10px; }
+  .ga-contact__label { font-weight: 700; font-size: var(--ga-small); color: var(--ga-deodar); }
+  .ga-contact__input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--ga-border);
+    border-radius: var(--ga-radius-btn);
+    background: var(--ga-biswar);
+    color: var(--ga-ink);
+  }
+  .ga-contact__success {
+    padding: 12px;
+    border-radius: var(--ga-radius-btn);
+    background: var(--ga-leaf);
+    color: var(--ga-white);
+    font-weight: 700;
+  }
+  .ga-contact__addr {
+    text-align: center;
+    font-size: var(--ga-small);
+    margin: 20px 0 0;
+  }
+  @media screen and (min-width: 750px) {
+    .ga-contact__quick {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Contact Page",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Talk to us" },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Questions about your order, ghee batches, or delivery? Reach us directly." },
+    { "type": "text", "id": "phone", "label": "Phone / WhatsApp", "default": "+91 90272 48335" },
+    { "type": "text", "id": "email", "label": "Email", "default": "gharaanganmani@gmail.com" },
+    { "type": "text", "id": "address", "label": "Address", "default": "Rajeev Nagar-1, Bindukhatta, Lalkuan, Nainital, Uttarakhand 262402" }
+  ]
+}
+{% endschema %}

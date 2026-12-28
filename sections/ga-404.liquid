@@ -1,0 +1,46 @@
+{% comment %} GA: Friendly 404 mountain path page {% endcomment %}
+<section class="ga-section">
+  <div class="ga-container ga-404">
+    {%- render 'ga-heading',
+      heading: 'This path ends here.',
+      subtext: 'Head back to the shop or search for ghee, honey, dals, or pisyu loon.',
+      tag: 'h1'
+    -%}
+    <form action="{{ routes.search_url }}" method="get" class="ga-404__search">
+      <label for="Ga404Search" class="visually-hidden">Search products</label>
+      <input id="Ga404Search" type="search" name="q" placeholder="Search products..." class="ga-404__input">
+      <button type="submit" class="ga-btn ga-btn--buy ga-btn--auto">Search</button>
+    </form>
+    <a href="{{ routes.all_products_collection_url }}" class="ga-btn ga-btn--auto">Go to shop</a>
+  </div>
+</section>
+
+<style>
+  .ga-404 {
+    max-width: 560px;
+    text-align: center;
+  }
+  .ga-404__search {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .ga-404__input {
+    width: 100%;
+    min-height: 52px;
+    padding-inline: 14px;
+    border-radius: var(--ga-radius-btn);
+    border: 1.5px solid var(--ga-border);
+    background: var(--ga-chuna);
+  }
+  @media screen and (min-width: 750px) {
+    .ga-404__search {
+      flex-direction: row;
+    }
+  }
+</style>
+
+{% schema %}
+{ "name": "GA 404 Page" }
+{% endschema %}

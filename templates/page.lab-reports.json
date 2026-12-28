@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "ga-lab-reports",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

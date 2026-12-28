@@ -1,0 +1,87 @@
+{% comment %} GA: Collection grid using shared ga-card-product with pagination {% endcomment %}
+<section class="ga-section ga-col">
+  <div class="ga-container">
+    {%- render 'ga-heading',
+      heading: collection.title,
+      subtext: collection.description,
+      tag: 'h1'
+    -%}
+
+    {%- paginate collection.products by section.settings.per_page -%}
+      {%- if collection.products.size > 0 -%}
+        <p class="ga-col__count">{{ collection.products_count }} product{% unless collection.products_count == 1 %}s{% endunless %}</p>
+        <div class="ga-col__grid">
+          {%- for product in collection.products -%}
+            {%- assign is_lazy = true -%}
+            {%- if forloop.index <= 2 -%}{%- assign is_lazy = false -%}{%- endif -%}
+            {%- render 'ga-card-product', product: product, lazy: is_lazy -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="ga-col__pager" aria-label="Pagination">
+            {%- if paginate.previous -%}
+              <a href="{{ paginate.previous.url }}" class="ga-btn ga-btn--secondary ga-btn--auto">Previous</a>
+            {%- endif -%}
+            <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+            {%- if paginate.next -%}
+              <a href="{{ paginate.next.url }}" class="ga-btn ga-btn--auto">Next</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- else -%}
+        <div class="ga-card ga-col__empty">
+          <p>Nothing matches these filters.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="ga-btn ga-btn--auto">View all products</a>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+<style>
+  .ga-col__count {
+    font-size: var(--ga-small);
+    margin: 0 0 14px;
+    color: var(--ga-deodar);
+    font-weight: 700;
+  }
+  .ga-col__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .ga-col__pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+    font-weight: 700;
+  }
+  .ga-col__empty {
+    padding: 36px 20px;
+    text-align: center;
+  }
+  @media screen and (min-width: 750px) {
+    .ga-col__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+  }
+  @media screen and (min-width: 990px) {
+    .ga-col__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Collection Grid",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 24, "step": 4, "default": 12 }
+  ]
+}
+{% endschema %}
