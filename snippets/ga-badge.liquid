@@ -1,0 +1,21 @@
+{%- comment -%}
+  GA: Corner discount flag (from real compare_at_price) and optional ga.badge stamp.
+{%- endcomment -%}
+{%- liquid
+  assign v = variant | default: product.selected_or_first_available_variant
+  assign badge_label = product.metafields.ga.badge.value
+-%}
+{%- if v.compare_at_price > v.price -%}
+  {%- assign diff = v.compare_at_price | minus: v.price -%}
+  {%- if diff == 30000 -%}
+    <span class="ga-pcard__flag">₹300 off</span>
+  {%- else -%}
+    {%- assign pct = diff | times: 100 | divided_by: v.compare_at_price -%}
+    {%- if pct > 0 -%}
+      <span class="ga-pcard__flag">{{ pct }}% off</span>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if badge_label != blank -%}
+  <span class="ga-pcard__stamp">{{ badge_label | escape }}</span>
+{%- endif -%}

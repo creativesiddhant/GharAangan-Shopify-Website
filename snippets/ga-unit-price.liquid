@@ -1,0 +1,14 @@
+{%- comment -%}
+  GA: Unit price calculated from real product metafields ga.net_quantity & ga.unit.
+  Outputs nothing when metafields are blank (never invents values).
+{%- endcomment -%}
+{%- liquid
+  assign v = variant | default: product.selected_or_first_available_variant
+  assign qty = product.metafields.ga.net_quantity.value
+  assign unit = product.metafields.ga.unit.value
+-%}
+{%- if qty != blank and qty > 0 and unit != blank -%}
+  <small class="ga-unit-price">
+    {{ v.price | divided_by: qty | round | money }} per {{ unit | escape }}
+  </small>
+{%- endif -%}

@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Ghar Aangan — Shared Product Card & Price Styles (assets/ga-card.css)
+   Safe down to 156px card width (2-col on 360px phones)
+   ========================================================================== */
+
+.ga-pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--ga-chuna);
+  border: 1px solid var(--ga-border);
+  border-radius: var(--ga-radius-card);
+  overflow: hidden;
+}
+
+.ga-pcard__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  background-color: var(--ga-chuna);
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.ga-pcard__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.ga-pcard__img--alt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+@media (hover: hover) and (min-width: 990px) {
+  .ga-pcard__media:hover .ga-pcard__img--alt {
+    opacity: 1;
+  }
+  .ga-pcard__media:hover .ga-pcard__img--main {
+    transform: scale(1.03);
+  }
+}
+
+.ga-pcard__flag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  background-color: var(--ga-geru);
+  color: var(--ga-white);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.ga-pcard__stamp {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  border-radius: 50%;
+  background-color: var(--ga-ghee);
+  color: var(--ga-ink);
+  border: 2px dotted var(--ga-chuna);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.ga-pcard__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 12px;
+  gap: 6px;
+}
+
+.ga-pcard__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--ga-font-body);
+  font-size: var(--ga-card-title);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ga-ink);
+  text-decoration: none;
+  margin: 0;
+}
+
+.ga-pcard__title:hover {
+  color: var(--ga-geru);
+}
+
+.ga-pcard__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--ga-small);
+  color: var(--ga-ink);
+}
+
+.ga-pcard__stars {
+  color: var(--ga-ghee);
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.ga-pcard__variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.ga-pcard__chip {
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: var(--ga-radius-chip);
+  border: 1px solid var(--ga-border);
+  background: var(--ga-biswar);
+  color: var(--ga-ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ga-pcard__chip.is-selected {
+  border-color: var(--ga-geru);
+  background: var(--ga-geru);
+  color: var(--ga-white);
+}
+
+.ga-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.ga-price__now {
+  font-family: var(--ga-font-heading);
+  font-size: var(--ga-price-card);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ga-deodar);
+}
+
+.ga-price__mrp {
+  font-size: var(--ga-small);
+  color: var(--ga-ink);
+  opacity: 0.7;
+  text-decoration: line-through;
+}
+
+.ga-price__off {
+  display: inline-block;
+  background-color: var(--ga-leaf);
+  color: var(--ga-white);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: var(--ga-radius-chip);
+}
+
+.ga-unit-price {
+  display: block;
+  font-size: var(--ga-small);
+  color: var(--ga-ink);
+  opacity: 0.8;
+  line-height: 1.3;
+}
+
+.ga-pcard__actions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.ga-pcard__btn {
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.ga-pcard__btn.is-added {
+  background-color: var(--ga-leaf);
+  border-bottom-color: #295226;
+}
+
+.ga-pcard__err {
+  font-size: 13px;
+  color: var(--ga-geru-dark);
+  margin: 4px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ga-pcard__img {
+    transition: none;
+  }
+}

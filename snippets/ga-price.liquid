@@ -1,0 +1,34 @@
+{%- comment -%}
+  GA: Consistent price display with MRP and strict discount badge.
+  Never shows "₹300 off" unless (compare_at_price - price) == 30000 paise.
+  Parameters:
+    - product: Product object
+    - variant: Optional variant override
+    - show_off_chip: Boolean (default false on cards since flag sits on image)
+{%- endcomment -%}
+{%- liquid
+  assign v = variant | default: product.selected_or_first_available_variant
+  assign price = v.price
+  assign compare = v.compare_at_price
+  assign on_sale = false
+  assign diff = 0
+  assign pct = 0
+  if compare > price
+    assign on_sale = true
+    assign diff = compare | minus: price
+    assign pct = diff | times: 100 | divided_by: compare
+  endif
+-%}
+<div class="ga-price" data-ga-price>
+  <span class="ga-price__now">{{ price | money }}</span>
+  {%- if on_sale -%}
+    <s class="ga-price__mrp">{{ compare | money }}</s>
+    {%- if show_off_chip -%}
+      {%- if diff == 30000 -%}
+        <span class="ga-price__off">₹300 off</span>
+      {%- elsif pct > 0 -%}
+        <span class="ga-price__off">{{ pct }}% off</span>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+</div>

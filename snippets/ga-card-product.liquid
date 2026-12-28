@@ -1,0 +1,91 @@
+{%- comment -%}
+  GA: Reusable 4:5 Product Card (used on Home tabs, Bestsellers, Collections, Search).
+  Never displays fake ratings; renders stars only when real reviews metafield exists.
+  Parameters:
+    - product: Shopify product object
+    - lazy: Boolean (default true)
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign card_title = product.metafields.ga.card_title.value | default: product.title
+  assign main_img = v.featured_image | default: product.featured_image
+  assign alt_img = product.images[1]
+  assign img_loading = 'lazy'
+  if lazy == false
+    assign img_loading = 'eager'
+  endif
+  assign rating_val = product.metafields.reviews.rating.value.rating
+  assign rating_cnt = product.metafields.reviews.rating_count.value
+-%}
+<article class="ga-pcard" data-ga-card>
+  <a href="{{ product.url }}" class="ga-pcard__media" aria-label="{{ card_title | escape }}">
+    {%- render 'ga-badge', product: product, variant: v -%}
+    {%- if main_img != blank -%}
+      {{ main_img | image_url: width: 720 | image_tag:
+        class: 'ga-pcard__img ga-pcard__img--main',
+        widths: '180, 360, 540, 720',
+        sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+        width: main_img.width,
+        height: main_img.height,
+        loading: img_loading,
+        decoding: 'async',
+        alt: main_img.alt | default: card_title | escape
+      }}
+      {%- if alt_img != blank -%}
+        {{ alt_img | image_url: width: 720 | image_tag:
+          class: 'ga-pcard__img ga-pcard__img--alt',
+          widths: '360, 540, 720',
+          sizes: '(min-width: 990px) 25vw, 1px',
+          width: alt_img.width,
+          height: alt_img.height,
+          loading: 'lazy',
+          decoding: 'async',
+          alt: ''
+        }}
+      {%- endif -%}
+    {%- endif -%}
+  </a>
+
+  <div class="ga-pcard__body">
+    <a href="{{ product.url }}" class="ga-pcard__title">{{ card_title | escape }}</a>
+
+    {%- if rating_val != blank and rating_cnt != blank and rating_cnt > 0 -%}
+      <div class="ga-pcard__rating" aria-label="{{ rating_val }} out of 5 stars, {{ rating_cnt }} reviews">
+        <span class="ga-pcard__stars" aria-hidden="true">★</span>
+        <span>{{ rating_val | round: 1 }} ({{ rating_cnt }})</span>
+      </div>
+    {%- endif -%}
+
+    {%- if product.variants.size > 1 and product.variants.size <= 3 -%}
+      <div class="ga-pcard__variants" role="group" aria-label="Select variant">
+        {%- for var in product.variants -%}
+          <button
+            type="button"
+            class="ga-pcard__chip{% if var.id == v.id %} is-selected{% endif %}"
+            data-ga-variant-chip
+            data-variant-id="{{ var.id }}"
+            data-price="{{ var.price | money }}"
+            data-compare="{% if var.compare_at_price > var.price %}{{ var.compare_at_price | money }}{% endif %}"
+            data-available="{{ var.available }}"
+          >{{ var.title | escape }}</button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- render 'ga-price', product: product, variant: v -%}
+    {%- render 'ga-unit-price', product: product, variant: v -%}
+
+    <div class="ga-pcard__actions">
+      <button
+        type="button"
+        class="ga-btn ga-pcard__btn ga-ajax-atc"
+        data-variant-id="{{ v.id }}"
+        data-default-label="Add to cart"
+        {% unless v.available %}disabled{% endunless %}
+      >
+        {%- if v.available -%}Add to cart{%- else -%}Sold out{%- endif -%}
+      </button>
+      <p class="ga-pcard__err" data-ga-card-err hidden role="alert"></p>
+    </div>
+  </div>
+</article>
