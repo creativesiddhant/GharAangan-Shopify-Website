@@ -7,21 +7,24 @@
   <div class="ga-vrev__track">
     {%- for block in section.blocks -%}
       {%- if block.settings.video_id != blank -%}
+        {%- assign vid_title = block.settings.title -%}
         <button
           type="button"
           class="ga-vrev__tile"
-          aria-label="Play video review: {{ block.settings.title | escape }}"
-          onclick="var id='{{ block.settings.video_id | escape }}';this.outerHTML='<iframe class=\'ga-vrev__iframe\' src=\'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0\' title=\'{{ block.settings.title | escape }}\' allow=\'autoplay; encrypted-media; picture-in-picture\' allowfullscreen></iframe>';"
+          aria-label="Play video review: {{ vid_title | escape }}"
+          data-ga-yt-id="{{ block.settings.video_id | escape }}"
+          data-ga-yt-title="{{ vid_title | escape }}"
+          data-ga-yt-class="ga-vrev__iframe"
           {{ block.shopify_attributes }}
         >
           {%- if block.settings.thumbnail != blank -%}
-            {{ block.settings.thumbnail | image_url: width: 540 | image_tag: width: 360, height: 640, loading: 'lazy', decoding: 'async', alt: block.settings.title | escape }}
+            {{ block.settings.thumbnail | image_url: width: 540 | image_tag: width: 360, height: 640, loading: 'lazy', decoding: 'async', alt: vid_title }}
           {%- else -%}
-            <img src="https://i.ytimg.com/vi/{{ block.settings.video_id | escape }}/hqdefault.jpg" width="360" height="640" loading="lazy" alt="{{ block.settings.title | escape }}">
+            <img src="https://i.ytimg.com/vi/{{ block.settings.video_id | escape }}/hqdefault.jpg" width="480" height="360" loading="lazy" alt="{{ vid_title | escape }}">
           {%- endif -%}
           <span class="ga-vrev__play" aria-hidden="true">▶</span>
-          {%- if block.settings.title != blank -%}
-            <span class="ga-vrev__title">{{ block.settings.title | escape }}</span>
+          {%- if vid_title != blank -%}
+            <span class="ga-vrev__title">{{ vid_title | escape }}</span>
           {%- endif -%}
         </button>
       {%- endif -%}

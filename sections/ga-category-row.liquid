@@ -5,12 +5,13 @@
       <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="ga-catrow__item" {{ block.shopify_attributes }}>
         <span class="ga-catrow__img-wrap">
           {%- if block.settings.image != blank -%}
+            {%- assign cat_alt = block.settings.label -%}
             {{ block.settings.image | image_url: width: 240 | image_tag:
               width: 120,
               height: 120,
               loading: 'lazy',
               decoding: 'async',
-              alt: block.settings.label | escape
+              alt: cat_alt
             }}
           {%- else -%}
             <span class="ga-catrow__dot" aria-hidden="true"></span>
@@ -95,6 +96,9 @@
 {% schema %}
 {
   "name": "GA Category Row",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Accessible label", "default": "Categories" }
+  ],
   "blocks": [
     {
       "type": "category",

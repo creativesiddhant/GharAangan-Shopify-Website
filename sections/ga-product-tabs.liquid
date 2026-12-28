@@ -9,13 +9,13 @@
           <button
             type="button"
             role="tab"
+            id="GaTabBtn-{{ section.id }}-{{ forloop.index }}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
             class="ga-ptabs__chip{% if forloop.first %} is-active{% endif %}"
             aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
             aria-controls="GaTabPanel-{{ section.id }}-{{ forloop.index }}"
             data-ga-tab-btn
             data-ga-tab-target="GaTabPanel-{{ section.id }}-{{ forloop.index }}"
-            data-ga-tab-label="{{ block.settings.label | escape }}"
-            data-ga-tab-url="{{ block.settings.collection.url | default: routes.all_products_collection_url }}"
             {{ block.shopify_attributes }}
           >{{ block.settings.label | escape }}</button>
         {%- endfor -%}
@@ -26,6 +26,7 @@
         <div
           id="GaTabPanel-{{ section.id }}-{{ forloop.index }}"
           role="tabpanel"
+          aria-labelledby="GaTabBtn-{{ section.id }}-{{ forloop.index }}"
           class="ga-ptabs__panel"
           {% unless forloop.first %}hidden{% endunless %}
         >
@@ -129,19 +130,33 @@
   (function() {
     var root = document.getElementById('GaProductTabs-{{ section.id }}');
     if (!root) return;
-    var btns = root.querySelectorAll('[data-ga-tab-btn]');
-    btns.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        btns.forEach(function(b) {
-          b.classList.remove('is-active');
-          b.setAttribute('aria-selected', 'false');
-          var p = document.getElementById(b.dataset.gaTabTarget);
-          if (p) p.hidden = true;
-        });
-        btn.classList.add('is-active');
-        btn.setAttribute('aria-selected', 'true');
-        var panel = document.getElementById(btn.dataset.gaTabTarget);
-        if (panel) panel.hidden = false;
+    var btns = Array.prototype.slice.call(root.querySelectorAll('[data-ga-tab-btn]'));
+    var activate = function(btn) {
+      btns.forEach(function(b) {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+        b.setAttribute('tabindex', '-1');
+        var p = document.getElementById(b.dataset.gaTabTarget);
+        if (p) p.hidden = true;
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      btn.setAttribute('tabindex', '0');
+      var panel = document.getElementById(btn.dataset.gaTabTarget);
+      if (panel) panel.hidden = false;
+    };
+    btns.forEach(function(btn, idx) {
+      btn.addEventListener('click', function() { activate(btn); });
+      btn.addEventListener('keydown', function(e) {
+        var nextIdx = idx;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % btns.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + btns.length) % btns.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = btns.length - 1;
+        else return;
+        e.preventDefault();
+        btns[nextIdx].focus();
+        activate(btns[nextIdx]);
       });
     });
   })();

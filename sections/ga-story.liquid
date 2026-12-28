@@ -3,22 +3,25 @@
 <section class="ga-story">
   <div class="ga-container ga-story__grid">
     <div class="ga-story__media">
+      {%- assign story_alt = section.settings.heading -%}
       {%- if section.settings.video_id != blank -%}
         <button
           type="button"
           class="ga-story__poster"
-          aria-label="Play story video: {{ section.settings.heading | escape }}"
-          onclick="var id='{{ section.settings.video_id | escape }}';this.outerHTML='<iframe class=\'ga-story__iframe\' src=\'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0\' title=\'{{ section.settings.heading | escape }}\' allow=\'autoplay; encrypted-media; picture-in-picture\' allowfullscreen></iframe>';"
+          aria-label="Play story video: {{ story_alt | escape }}"
+          data-ga-yt-id="{{ section.settings.video_id | escape }}"
+          data-ga-yt-title="{{ story_alt | escape }}"
+          data-ga-yt-class="ga-story__iframe"
         >
           {%- if section.settings.poster != blank -%}
-            {{ section.settings.poster | image_url: width: 900 | image_tag: width: 720, height: 900, loading: 'lazy', decoding: 'async', alt: section.settings.heading | escape }}
+            {{ section.settings.poster | image_url: width: 900 | image_tag: width: 720, height: 900, loading: 'lazy', decoding: 'async', alt: story_alt }}
           {%- else -%}
-            <img src="https://i.ytimg.com/vi/{{ section.settings.video_id | escape }}/hqdefault.jpg" width="480" height="360" loading="lazy" alt="{{ section.settings.heading | escape }}">
+            <img src="https://i.ytimg.com/vi/{{ section.settings.video_id | escape }}/hqdefault.jpg" width="480" height="360" loading="lazy" alt="{{ story_alt | escape }}">
           {%- endif -%}
           <span class="ga-story__play" aria-hidden="true">▶</span>
         </button>
       {%- elsif section.settings.poster != blank -%}
-        {{ section.settings.poster | image_url: width: 900 | image_tag: class: 'ga-story__static', width: 720, height: 900, loading: 'lazy', decoding: 'async', alt: section.settings.heading | escape }}
+        {{ section.settings.poster | image_url: width: 900 | image_tag: class: 'ga-story__static', width: 720, height: 900, loading: 'lazy', decoding: 'async', alt: story_alt }}
       {%- endif -%}
     </div>
 

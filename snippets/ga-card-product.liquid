@@ -16,9 +16,10 @@
   endif
   assign rating_val = product.metafields.reviews.rating.value.rating
   assign rating_cnt = product.metafields.reviews.rating_count.value
+  assign img_alt = main_img.alt | default: card_title
 -%}
 <article class="ga-pcard" data-ga-card>
-  <a href="{{ product.url }}" class="ga-pcard__media" aria-label="{{ card_title | escape }}">
+  <a href="{{ product.url }}" class="ga-pcard__media" tabindex="-1" aria-hidden="true">
     {%- render 'ga-badge', product: product, variant: v -%}
     {%- if main_img != blank -%}
       {{ main_img | image_url: width: 720 | image_tag:
@@ -29,7 +30,7 @@
         height: main_img.height,
         loading: img_loading,
         decoding: 'async',
-        alt: main_img.alt | default: card_title | escape
+        alt: img_alt
       }}
       {%- if alt_img != blank -%}
         {{ alt_img | image_url: width: 720 | image_tag:
@@ -59,13 +60,25 @@
     {%- if product.variants.size > 1 and product.variants.size <= 3 -%}
       <div class="ga-pcard__variants" role="group" aria-label="Select variant">
         {%- for var in product.variants -%}
+          {%- assign var_flag = '' -%}
+          {%- if var.compare_at_price > var.price -%}
+            {%- assign vdiff = var.compare_at_price | minus: var.price -%}
+            {%- if vdiff == 30000 -%}
+              {%- assign var_flag = '₹300 off' -%}
+            {%- else -%}
+              {%- assign vpct = vdiff | times: 100 | divided_by: var.compare_at_price -%}
+              {%- if vpct > 0 -%}{%- assign var_flag = vpct | append: '% off' -%}{%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
           <button
             type="button"
             class="ga-pcard__chip{% if var.id == v.id %} is-selected{% endif %}"
+            aria-pressed="{% if var.id == v.id %}true{% else %}false{% endif %}"
             data-ga-variant-chip
             data-variant-id="{{ var.id }}"
             data-price="{{ var.price | money }}"
             data-compare="{% if var.compare_at_price > var.price %}{{ var.compare_at_price | money }}{% endif %}"
+            data-flag="{{ var_flag }}"
             data-available="{{ var.available }}"
           >{{ var.title | escape }}</button>
         {%- endfor -%}

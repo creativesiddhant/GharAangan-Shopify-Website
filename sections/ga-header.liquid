@@ -21,11 +21,15 @@
     <a href="{{ routes.root_url }}" class="ga-header__logo" aria-label="{{ shop.name | escape }}">
       {%- if section.settings.logo != blank -%}
         {%- assign logo_w = section.settings.logo_width | default: 120 -%}
+        {%- assign logo_h = logo_w | divided_by: section.settings.logo.aspect_ratio | round -%}
+        {%- assign logo_alt = section.settings.logo.alt | default: shop.name -%}
         {{ section.settings.logo | image_url: width: 320 | image_tag:
           class: 'ga-header__logo-img',
+          widths: '120, 220, 320',
+          sizes: '(max-width: 749px) 120px, 140px',
           width: logo_w,
-          height: 40,
-          alt: shop.name,
+          height: logo_h,
+          alt: logo_alt,
           loading: 'eager'
         }}
       {%- else -%}
@@ -209,6 +213,7 @@
   }
   .ga-header__logo-img {
     height: 40px;
+    max-width: 140px;
     width: auto;
     object-fit: contain;
   }
@@ -257,7 +262,11 @@
     text-align: center;
   }
 
-  /* Drawer */
+  /* Drawer — explicit [hidden] rules beat display:flex so drawer is NEVER stuck open */
+  .ga-drawer[hidden],
+  .ga-drawer-backdrop[hidden] {
+    display: none !important;
+  }
   .ga-drawer-backdrop {
     position: fixed;
     inset: 0;
@@ -277,6 +286,12 @@
     flex-direction: column;
     box-shadow: var(--ga-shadow-float);
   }
+  @media screen and (min-width: 990px) {
+    .ga-drawer,
+    .ga-drawer-backdrop {
+      display: none !important;
+    }
+  }
   .ga-drawer__head {
     display: flex;
     align-items: center;
@@ -293,6 +308,7 @@
   .ga-drawer__body {
     flex: 1 1 auto;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 16px;
   }
   .ga-drawer__cats {
@@ -393,6 +409,10 @@
       padding-inline: 14px 4px;
       height: 48px;
     }
+    .ga-header__search:focus-within {
+      outline: 3px solid var(--ga-neela);
+      outline-offset: 2px;
+    }
     .ga-header__search-input {
       flex: 1 1 auto;
       border: 0;
@@ -453,18 +473,29 @@
     var drawer = document.getElementById('GaMenuDrawer');
     var backdrop = document.getElementById('GaDrawerBackdrop');
     var header = document.getElementById('GaHeader');
+    var main = document.getElementById('MainContent');
+    var footer = document.querySelector('footer');
 
     if (openBtn && drawer && backdrop) {
       var lastFocus = null;
+      var getFocusable = function() {
+        return Array.prototype.slice.call(
+          drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter(function(el) { return el.offsetParent !== null; });
+      };
       var setOpen = function(open) {
         drawer.hidden = !open;
         backdrop.hidden = !open;
         openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.documentElement.style.overflow = open ? 'hidden' : '';
         document.body.style.overflow = open ? 'hidden' : '';
+        if (header) header.inert = open;
+        if (main) main.inert = open;
+        if (footer) footer.inert = open;
         if (open) {
           lastFocus = document.activeElement;
           if (closeBtn) closeBtn.focus();
-        } else if (lastFocus) {
+        } else if (lastFocus && typeof lastFocus.focus === 'function') {
           lastFocus.focus();
         }
       };
@@ -472,13 +503,37 @@
       if (closeBtn) closeBtn.addEventListener('click', function() { setOpen(false); });
       backdrop.addEventListener('click', function() { setOpen(false); });
       document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && !drawer.hidden) setOpen(false);
+        if (drawer.hidden) return;
+        if (e.key === 'Escape') {
+          setOpen(false);
+          return;
+        }
+        if (e.key === 'Tab') {
+          var focusables = getFocusable();
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       });
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(min-width: 990px)');
+        var onResize = function(ev) { if (ev.matches && !drawer.hidden) setOpen(false); };
+        if (mq.addEventListener) mq.addEventListener('change', onResize);
+      }
     }
 
     if (header && header.classList.contains('is-sticky')) {
       var lastY = window.scrollY;
       window.addEventListener('scroll', function() {
+        if (drawer && !drawer.hidden) return;
+        if (header.contains(document.activeElement)) return;
         var y = window.scrollY;
         if (window.innerWidth < 990) {
           if (y > 120 && y > lastY) header.classList.add('is-hidden');

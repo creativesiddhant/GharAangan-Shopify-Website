@@ -7,7 +7,7 @@
     <div class="ga-container">
       <!-- Trust Strip -->
       <div class="ga-footer__trust">
-        <span class="ga-footer__trust-item">✓ Lab tested</span>
+        <span class="ga-footer__trust-item">✓ Made in Uttarakhand</span>
         <span class="ga-footer__trust-item">✓ FSSAI licensed</span>
         <span class="ga-footer__trust-item">✓ Cash on delivery</span>
         <span class="ga-footer__trust-item">✓ Pan-India delivery</span>
@@ -17,8 +17,11 @@
       <div class="ga-footer__cols">
         {%- for block in section.blocks -%}
           {%- if block.type == 'menu_col' -%}
-            <details class="ga-footer__col" open {{ block.shopify_attributes }}>
-              <summary class="ga-footer__col-title">{{ block.settings.heading | escape }}</summary>
+            <details class="ga-footer__col" data-ga-footer-acc {{ block.shopify_attributes }}>
+              <summary class="ga-footer__col-title">
+                <span>{{ block.settings.heading | escape }}</span>
+                <span class="ga-footer__acc-icon" aria-hidden="true"></span>
+              </summary>
               <ul class="ga-footer__list">
                 {%- if block.settings.menu != blank -%}
                   {%- for link in block.settings.menu.links -%}
@@ -51,6 +54,11 @@
 
           <div class="ga-footer__newsletter">
             {%- form 'customer', class: 'ga-footer__form' -%}
+              {%- if form.posted_successfully? -%}
+                <p role="status" class="ga-footer__text" style="color: var(--ga-ghee); font-weight: 700;">Thank you for subscribing!</p>
+              {%- elsif form.errors -%}
+                <p role="alert" class="ga-footer__text" style="color: var(--ga-ghee);">{{ form.errors.messages.email | default: 'Please enter a valid email address.' }}</p>
+              {%- endif -%}
               <input type="hidden" name="contact[tags]" value="newsletter">
               <label for="GaFooterEmail" class="visually-hidden">Email address</label>
               <input
@@ -79,7 +87,7 @@
 
       <!-- Enabled Payment Icons -->
       {%- if shop.enabled_payment_types.size > 0 -%}
-        <div class="ga-footer__payments" aria-label="Accepted payment methods">
+        <div class="ga-footer__payments" role="group" aria-label="Accepted payment methods">
           {%- for type in shop.enabled_payment_types -%}
             {{ type | payment_type_svg_tag: class: 'ga-footer__pay-icon' }}
           {%- endfor -%}
@@ -135,13 +143,23 @@
     padding-bottom: 12px;
   }
   .ga-footer__col-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
     font-family: var(--ga-font-heading);
     font-size: 20px;
     font-weight: 800;
     color: var(--ga-ghee);
-    margin: 0 0 10px;
+    margin: 0 0 6px;
     list-style: none;
     cursor: pointer;
+  }
+  .ga-footer__acc-icon::before { content: "+"; font-size: 22px; }
+  .ga-footer__col[open] .ga-footer__acc-icon::before { content: "−"; }
+  @media screen and (min-width: 750px) {
+    .ga-footer__acc-icon { display: none; }
+    .ga-footer__col-title { cursor: default; }
   }
   .ga-footer__col-title::-webkit-details-marker {
     display: none;
@@ -270,6 +288,19 @@
     }
   }
 </style>
+
+<script>
+  (function() {
+    var accs = document.querySelectorAll('[data-ga-footer-acc]');
+    if (!accs.length || !window.matchMedia) return;
+    var mq = window.matchMedia('(min-width: 750px)');
+    var sync = function(matches) {
+      accs.forEach(function(d) { d.open = matches; });
+    };
+    sync(mq.matches);
+    if (mq.addEventListener) mq.addEventListener('change', function(e) { sync(e.matches); });
+  })();
+</script>
 
 {% schema %}
 {

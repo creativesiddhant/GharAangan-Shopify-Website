@@ -17,7 +17,8 @@
                 {% if bv.available %}checked{% else %}disabled{% endif %}
               >
               {%- if item.featured_image != blank -%}
-                {{ item.featured_image | image_url: width: 160 | image_tag: width: 72, height: 72, loading: 'lazy', class: 'ga-bundle__img', alt: item.title | escape }}
+                {%- assign b_alt = item.title -%}
+                {{ item.featured_image | image_url: width: 160 | image_tag: width: 72, height: 72, loading: 'lazy', class: 'ga-bundle__img', alt: b_alt }}
               {%- endif -%}
               <span class="ga-bundle__info">
                 <strong>{{ item.metafields.ga.card_title.value | default: item.title | escape }}</strong>
@@ -28,7 +29,7 @@
         </div>
 
         <div class="ga-bundle__foot">
-          <div class="ga-bundle__total">
+          <div class="ga-bundle__total" aria-live="polite">
             Total: <strong data-ga-bundle-total>—</strong>
           </div>
           <button type="button" class="ga-btn ga-btn--auto" data-ga-bundle-add>Add selected items</button>

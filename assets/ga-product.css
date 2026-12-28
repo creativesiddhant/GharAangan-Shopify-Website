@@ -350,6 +350,18 @@ ga-sticky-atc[data-visible] {
   transform: translateY(0);
 }
 
+@media screen and (max-width: 749px) {
+  body.ga-theme.template-product {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ga-sticky-atc {
+    transition: none;
+  }
+}
+
 .ga-sticky__meta {
   display: flex;
   align-items: center;

@@ -3,9 +3,10 @@
   <div class="ga-hero__track">
     {%- for block in section.blocks -%}
       {%- liquid
-        assign m_img = block.settings.image_mobile
+        assign m_img = block.settings.image_mobile | default: block.settings.image_desktop
         assign d_img = block.settings.image_desktop | default: m_img
         assign is_first = forloop.first
+        assign hero_alt = m_img.alt | default: block.settings.heading
       -%}
       <div class="ga-hero__slide" {{ block.shopify_attributes }}>
         {%- if m_img != blank -%}
@@ -23,7 +24,7 @@
               sizes="100vw"
               width="{{ m_img.width }}"
               height="{{ m_img.height }}"
-              alt="{{ m_img.alt | default: block.settings.heading | escape }}"
+              alt="{{ hero_alt | escape }}"
               class="ga-hero__img"
               {% if is_first %}fetchpriority="high" loading="eager"{% else %}loading="lazy" decoding="async"{% endif %}
             >
@@ -99,8 +100,13 @@
   .ga-hero__scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(31, 61, 43, 0.1) 0%, rgba(31, 61, 43, 0.72) 100%);
+    background: linear-gradient(180deg, rgba(31, 61, 43, 0.28) 0%, rgba(31, 61, 43, 0.84) 100%);
     pointer-events: none;
+  }
+  @media screen and (min-width: 750px) {
+    .ga-hero__scrim {
+      background: linear-gradient(90deg, rgba(31, 61, 43, 0.86) 0%, rgba(31, 61, 43, 0.55) 55%, rgba(31, 61, 43, 0.12) 100%);
+    }
   }
   .ga-hero__content {
     position: relative;

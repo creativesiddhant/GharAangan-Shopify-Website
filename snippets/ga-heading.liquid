@@ -9,7 +9,7 @@
 {%- assign ga_tag = tag | default: 'h2' -%}
 {%- if heading != blank -%}
   <div class="ga-heading">
-    <{{ ga_tag }} class="ga-h2"{% if lang %} lang="{{ lang }}"{% endif %}>{{ heading }}</{{ ga_tag }}>
+    <{{ ga_tag }} class="ga-h2"{% if lang %} lang="{{ lang }}"{% endif %}>{{ heading | escape }}</{{ ga_tag }}>
     <svg
       class="ga-heading__ridge"
       viewBox="0 0 96 14"
@@ -26,7 +26,7 @@
       ></path>
     </svg>
     {%- if subtext != blank -%}
-      <p class="ga-heading__sub">{{ subtext }}</p>
+      <div class="ga-heading__sub rte">{{ subtext }}</div>
     {%- endif -%}
   </div>
 {%- endif -%}

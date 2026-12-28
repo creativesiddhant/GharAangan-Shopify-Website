@@ -35,6 +35,7 @@
                 {%- assign img_loading = 'eager' -%}
                 {%- assign img_priority = 'high' -%}
               {%- endif -%}
+              {%- assign media_alt = media.alt | default: product.title -%}
               {{ media | image_url: width: 1200 | image_tag:
                 widths: '400, 600, 800, 1200',
                 sizes: '(min-width: 990px) 55vw, 100vw',
@@ -43,7 +44,7 @@
                 loading: img_loading,
                 fetchpriority: img_priority,
                 decoding: 'async',
-                alt: media.alt | default: product.title | escape
+                alt: media_alt
               }}
             {%- endif -%}
           </div>
@@ -69,14 +70,14 @@
       {%- endif -%}
 
       {%- if rating_val != blank and rating_cnt != blank and rating_cnt > 0 -%}
-        <a href="#ga-reviews" class="ga-pdp__rating">
-          <span style="color: var(--ga-ghee);">★</span>
+        <a href="#MainContent" class="ga-pdp__rating">
+          <span style="color: var(--ga-geru);" aria-hidden="true">★</span>
           <span>{{ rating_val | round: 1 }} ({{ rating_cnt }} reviews)</span>
         </a>
       {%- endif -%}
 
       <!-- Price & Strict Offer Consistency -->
-      <div class="ga-pdp__price-block" aria-live="polite">
+      <div class="ga-pdp__price-block">
         {%- render 'ga-price', product: product, variant: v, show_off_chip: false -%}
         {%- if on_sale -%}
           {%- if diff == 30000 -%}
@@ -102,6 +103,7 @@
               <a
                 href="{{ sib.url }}"
                 class="ga-pdp__pack{% if sib.id == product.id %} is-selected{% endif %}{% unless sv.available %} is-soldout{% endunless %}"
+                {% if sib.id == product.id %}aria-current="page"{% endif %}
               >
                 <span class="ga-pdp__pack-name">{{ sib.metafields.ga.card_title.value | default: sib.title | escape }}</span>
                 <span class="ga-pdp__pack-price">{{ sv.price | money }}</span>
@@ -126,7 +128,7 @@
           <button
             type="button"
             class="ga-pdp__offer-copy-btn"
-            onclick="var b=this;var code='{{ section.settings.offer_code | escape }}';if(navigator.clipboard){navigator.clipboard.writeText(code).then(function(){b.textContent='Code copied';setTimeout(function(){b.textContent='Copy code';},1800);});}"
+            data-ga-copy-code="{{ section.settings.offer_code | escape }}"
           >Copy code</button>
         </div>
       {%- endif -%}

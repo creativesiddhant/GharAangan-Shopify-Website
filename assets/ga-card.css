@@ -32,12 +32,16 @@
 }
 
 .ga-pcard__img--alt {
+  display: none;
   position: absolute;
   inset: 0;
   opacity: 0;
 }
 
 @media (hover: hover) and (min-width: 990px) {
+  .ga-pcard__img--alt {
+    display: block;
+  }
   .ga-pcard__media:hover .ga-pcard__img--alt {
     opacity: 1;
   }
@@ -129,13 +133,13 @@
 }
 
 .ga-pcard__chip {
-  min-height: 32px;
-  padding: 4px 8px;
+  min-height: 44px;
+  padding: 6px 12px;
   border-radius: var(--ga-radius-chip);
   border: 1px solid var(--ga-border);
   background: var(--ga-biswar);
   color: var(--ga-ink);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }

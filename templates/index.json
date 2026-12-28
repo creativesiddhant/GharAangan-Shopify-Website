@@ -6,31 +6,55 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_10.51.29_PM.jpg",
+            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_10.45.05_PM.jpg",
             "heading": "Ghee, churned the Pahadi way",
-            "subtext": "Traditional bilona foods from Uttarakhand, delivered across India.",
+            "subtext": "Traditional bilona ghee and handcrafted Himalayan foods from Uttarakhand.",
             "button_label": "Shop ghee",
-            "link": "shopify://collections/all"
+            "link": "shopify://products/a2-desi-pahadi-ghee-1l"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_10.20.00_AM.jpg",
+            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_2.10.36_PM.jpg",
+            "heading": "From the Pahad, with Parampara",
+            "subtext": "Explore our authentic Pahadi foods crafted with tradition and care.",
+            "button_label": "Shop family pack",
+            "link": "shopify://products/a2-desi-pahadi-ghee-5l"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_11.55.10_AM.jpg",
+            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_2.10.41_PM.jpg",
+            "heading": "Ghar Jaisa Shuddh",
+            "subtext": "Pure mountain honey, heirloom dals, pisyu loon, and mandua atta.",
+            "button_label": "Shop honey",
+            "link": "shopify://products/pahadi-honey-500g"
           }
         }
       },
-      "block_order": ["slide_1"]
+      "block_order": ["slide_1", "slide_2", "slide_3"]
     },
     "ga_category_row": {
       "type": "ga-category-row",
       "blocks": {
         "c_all": { "type": "category", "settings": { "label": "Shop all", "link": "shopify://collections/all" } },
-        "c_ghee": { "type": "category", "settings": { "label": "Ghee", "link": "shopify://collections/all" } },
-        "c_honey": { "type": "category", "settings": { "label": "Honey", "link": "shopify://collections/all" } },
-        "c_dals": { "type": "category", "settings": { "label": "Dals", "link": "shopify://collections/all" } },
-        "c_loon": { "type": "category", "settings": { "label": "Loon", "link": "shopify://collections/all" } },
-        "c_atta": { "type": "category", "settings": { "label": "Atta", "link": "shopify://collections/all" } }
+        "c_ghee": { "type": "category", "settings": { "label": "Ghee", "link": "shopify://products/a2-desi-pahadi-ghee-1l" } },
+        "c_honey": { "type": "category", "settings": { "label": "Honey", "link": "shopify://products/pahadi-honey-500g" } },
+        "c_dals": { "type": "category", "settings": { "label": "Dals", "link": "shopify://products/pahadi-rajma-kidney-beans" } },
+        "c_loon": { "type": "category", "settings": { "label": "Loon", "link": "shopify://products/pahadi-pisyu-loon-trio-combo-pack-300g" } },
+        "c_atta": { "type": "category", "settings": { "label": "Atta", "link": "shopify://products/pahadi-mandua-ka-aata-ragi" } }
       },
       "block_order": ["c_all", "c_ghee", "c_honey", "c_dals", "c_loon", "c_atta"]
     },
     "ga_product_tabs": {
       "type": "ga-product-tabs",
       "blocks": {
-        "t_all": { "type": "tab", "settings": { "label": "All", "collection": "all" } }
+        "t_all": { "type": "tab", "settings": { "label": "All products", "collection": "all" } }
       },
       "block_order": ["t_all"],
       "settings": {
@@ -43,9 +67,11 @@
       "type": "ga-story",
       "settings": {
         "heading": "Back to the soil",
-        "text": "Ghar Aangan started with a simple promise: bring honest, traditionally made Uttarakhand kitchen staples straight to your home courtyard.",
+        "text": "Ghar Aangan started with a simple promise: bring honest, traditionally made Uttarakhand kitchen staples straight from our mountain community to your home courtyard.",
         "button_label": "Read our story",
-        "video_id": "jLSVeNXRaRs"
+        "button_link": "/pages/our-story",
+        "video_id": "jLSVeNXRaRs",
+        "poster": "shopify://shop_images/WhatsApp_Image_2026-08-21_at_2.49.14_AM_3.jpg"
       }
     },
     "ga_bestsellers": {
@@ -59,32 +85,54 @@
     "ga_process": {
       "type": "ga-process",
       "blocks": {
-        "s1": { "type": "step", "settings": { "title": "Milk sourcing", "text": "Fresh milk collected in small batches." } },
-        "s2": { "type": "step", "settings": { "title": "Firewood boiling", "text": "Slowly boiled over gentle firewood." } },
-        "s3": { "type": "step", "settings": { "title": "Earthen curd setting", "text": "Set overnight into thick curd in clay pots." } },
-        "s4": { "type": "step", "settings": { "title": "Bilona churn", "text": "Hand-churned bi-directionally to gather makkhan." } },
-        "s5": { "type": "step", "settings": { "title": "Slow melting", "text": "Clarified slowly into golden, granular ghee." } }
+        "s1": { "type": "step", "settings": { "title": "A2 Milk Sourcing", "text": "Fresh raw milk sourced daily from free-grazing Himalayan cattle herds, verified for A2 beta-casein." } },
+        "s2": { "type": "step", "settings": { "title": "Firewood Boiling", "text": "Milk is boiled slowly on earthen stoves using firewood, enhancing natural smoky aroma and sanitizing." } },
+        "s3": { "type": "step", "settings": { "title": "Earthen Curd Setting", "text": "The boiled milk is cooled and naturally cultured with curd starter overnight inside earthen pots." } },
+        "s4": { "type": "step", "settings": { "title": "Bilona Wooden Churn", "text": "The curd is churned back-and-forth slowly using traditional wooden whisks to extract pure unsalted butter." } },
+        "s5": { "type": "step", "settings": { "title": "Slow Melting", "text": "The fresh butter is simmered on wood fires until the water evaporates, leaving golden granular ghee." } }
       },
       "block_order": ["s1", "s2", "s3", "s4", "s5"],
       "settings": {
         "heading": "Five steps, no shortcuts",
-        "button_label": "See the full method"
+        "button_label": "See the full method",
+        "button_link": "/pages/the-bilona-method"
       }
     },
     "ga_proof": {
       "type": "ga-proof",
       "settings": {
-        "heading": "Tested, and here is the report"
+        "heading": "Tested, and here is the report",
+        "honesty_heading": "Honest sourcing note",
+        "honesty_text": "A1 or A2 status is defined by the beta-casein protein variant in milk, not by cow breed alone. We work directly with Uttarakhand farmers who rear Badri cattle, local Pahadi cattle, and other breeds including Jersey, batch-testing for A2 beta-casein with full transparency."
       }
     },
     "ga_video_reviews": {
       "type": "ga-video-reviews",
+      "blocks": {
+        "v1": { "type": "video", "settings": { "video_id": "IKnymFl-grw", "title": "Her Words Say It All | Testimonial by Muskan" } },
+        "v2": { "type": "video", "settings": { "video_id": "b3qP2A4LTlM", "title": "From Uttarakhand to Punjab | Honest Review" } },
+        "v3": { "type": "video", "settings": { "video_id": "YdaODr29LMY", "title": "When Women Support Women | Ghar Aangan" } },
+        "v4": { "type": "video", "settings": { "video_id": "XwKeNwU-MCo", "title": "Genuine Testimonial by Mohd Daniyal" } },
+        "v5": { "type": "video", "settings": { "video_id": "2UanbLWqFSk", "title": "A Little Girl's Honest Review" } },
+        "v6": { "type": "video", "settings": { "video_id": "MIQTBn6N3pA", "title": "Ghar Aangan Ghee Unboxing" } },
+        "v7": { "type": "video", "settings": { "video_id": "R-_jiqCnIOA", "title": "Every Customer, Every Smile" } },
+        "v8": { "type": "video", "settings": { "video_id": "sagu0lGNL68", "title": "Our Dedication to Every Customer" } },
+        "v9": { "type": "video", "settings": { "video_id": "EA36pnBhptA", "title": "Tiny Little Star Unboxes Ghar Aangan Ghee" } }
+      },
+      "block_order": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9"],
       "settings": {
         "heading": "Stories from your aangans"
       }
     },
     "ga_community": {
       "type": "ga-community",
+      "blocks": {
+        "i1": { "type": "tile", "settings": { "image": "shopify://shop_images/im1_1.jpg", "alt": "Ghar Aangan on Instagram" } },
+        "i2": { "type": "tile", "settings": { "image": "shopify://shop_images/im2.jpg", "alt": "Ghar Aangan Pahadi harvest" } },
+        "i3": { "type": "tile", "settings": { "image": "shopify://shop_images/im3.jpg", "alt": "Ghar Aangan bilona ghee" } },
+        "i4": { "type": "tile", "settings": { "image": "shopify://shop_images/im4.jpg", "alt": "Ghar Aangan Uttarakhand kitchen" } }
+      },
+      "block_order": ["i1", "i2", "i3", "i4"],
       "settings": {
         "heading": "From our courtyard",
         "handle": "@officialgharaangan",
@@ -97,18 +145,39 @@
         "q1": {
           "type": "faq",
           "settings": {
-            "question": "Why does pure bilona ghee have a grainy (danedar) texture?",
-            "answer": "Traditional slow-simmered bilona ghee naturally crystallizes into fine grains at normal room temperature."
+            "question": "What is the shelf life of Ghar Aangan Ghee?",
+            "answer": "Pure, hand-churned ghee is highly stable and can last up to 12-18 months at room temperature. Keep it in a dry, dark place and always use a clean, dry spoon."
           }
         },
         "q2": {
           "type": "faq",
           "settings": {
-            "question": "Should I keep ghee in the fridge?",
-            "answer": "No. Store tightly sealed in a cool, dry place away from sunlight and always use a dry spoon."
+            "question": "Why is Badri cow ghee considered premium?",
+            "answer": "Badri cattle are a recognised indigenous breed associated with the hilly terrain and livestock heritage of Uttarakhand. They free-graze on mountain pastures and clean flora, yielding limited, nutrient-rich milk."
           }
         },
         "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "Why do we see Jersey or different cow breeds in your videos? Does breed define A1 or A2?",
+            "answer": "A1 or A2 status is defined by the beta-casein protein variant in milk, not by cow breed alone. We work directly with Uttarakhand farmers rearing Badri cattle, local Pahadi cattle, and other breeds including Jersey, batch-testing for verified A2 beta-casein."
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "question": "Does it need refrigeration?",
+            "answer": "No, pure ghee does not require refrigeration. Storing it in the fridge alters its granular texture. Keep it tightly sealed in its original glass jar in your pantry."
+          }
+        },
+        "q5": {
+          "type": "faq",
+          "settings": {
+            "question": "What is Pisyu Loon (Salts) and Mandua Flour?",
+            "answer": "Pisyu Loon is Uttarakhand's heritage salt, hand-crushed on traditional stone (Sil-Batta) with native mountain herbs, seeds (like Bhaang), and chilis. Mandua Ka Aata (Ragi) is stone-ground finger millet flour."
+          }
+        },
+        "q6": {
           "type": "faq",
           "settings": {
             "question": "What if a glass jar arrives damaged?",
@@ -116,7 +185,7 @@
           }
         }
       },
-      "block_order": ["q1", "q2", "q3"],
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6"],
       "settings": {
         "heading": "Ask before you buy",
         "output_schema": true

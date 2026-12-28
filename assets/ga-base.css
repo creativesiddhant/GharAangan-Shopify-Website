@@ -64,6 +64,22 @@
   }
 }
 
+/* Global [hidden] safeguard so display:flex/grid never leaves drawers stuck open */
+.ga-theme [hidden] {
+  display: none !important;
+}
+
+/* Global 3px focus ring (WCAG 2.1 AA) */
+.ga-theme :focus-visible {
+  outline: 3px solid var(--ga-neela);
+  outline-offset: 2px;
+}
+
+.ga-footer :focus-visible,
+.ga-story :focus-visible {
+  outline-color: var(--ga-ghee);
+}
+
 /* Base Body Defaults */
 body.ga-theme {
   background-color: var(--ga-biswar);
@@ -208,7 +224,7 @@ body.ga-theme {
 .ga-btn--buy {
   background-color: var(--ga-deodar);
   color: var(--ga-white);
-  border-bottom-color: #12261A;
+  border-bottom-color: var(--ga-ink);
 }
 
 @media screen and (min-width: 750px) {

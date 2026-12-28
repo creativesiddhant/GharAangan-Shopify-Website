@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#1F3D2B">
     {% comment %} GA: Google Search Console verification & robots governance {% endcomment %}
     <meta name="google-site-verification" content="ET4-s8UrAJutAWqNI6prchFDCAXM0N5uOWzM2p9JsJM">
     {%- if current_tags or current_page != 1 or request.page_type == 'search' or request.page_type == 'cart' or template == '404' or template == 'customers/login' or template == 'customers/register' -%}
@@ -360,6 +360,7 @@
 
     {% sections 'footer-group' %}
     {% comment %} GA {% endcomment %}
+    <div id="GaCartStatus" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
     {% render 'ga-whatsapp' %}
     {% render 'ga-structured-data' %}
 

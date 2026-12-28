@@ -6,7 +6,8 @@
       {%- for block in section.blocks -%}
         <a href="{{ block.settings.link | default: section.settings.profile_url }}" target="_blank" rel="noopener noreferrer" class="ga-comm__tile" {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}
-            {{ block.settings.image | image_url: width: 600 | image_tag: width: 400, height: 500, loading: 'lazy', decoding: 'async', alt: block.settings.alt | default: section.settings.handle | escape }}
+            {%- assign comm_alt = block.settings.alt | default: section.settings.handle -%}
+            {{ block.settings.image | image_url: width: 600 | image_tag: width: 400, height: 500, loading: 'lazy', decoding: 'async', alt: comm_alt }}
           {%- endif -%}
         </a>
       {%- endfor -%}

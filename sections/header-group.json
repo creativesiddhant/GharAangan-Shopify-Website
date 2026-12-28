@@ -7,24 +7,22 @@
       "blocks": {
         "msg_1": {
           "type": "message",
-          "settings": {
-            "text": "Cash on delivery available"
-          }
+          "settings": { "text": "Proudly Made in Uttarakhand" }
         },
         "msg_2": {
           "type": "message",
-          "settings": {
-            "text": "Pan-India delivery"
-          }
+          "settings": { "text": "Cash on Delivery Available" }
         },
         "msg_3": {
           "type": "message",
-          "settings": {
-            "text": "Made in Uttarakhand"
-          }
+          "settings": { "text": "Pan-India Delivery" }
+        },
+        "msg_4": {
+          "type": "message",
+          "settings": { "text": "No Chemicals · No Preservatives" }
         }
       },
-      "block_order": ["msg_1", "msg_2", "msg_3"],
+      "block_order": ["msg_1", "msg_2", "msg_3", "msg_4"],
       "settings": {
         "speed": 28,
         "show_pause": true
@@ -33,7 +31,9 @@
     "ga_header": {
       "type": "ga-header",
       "settings": {
-        "logo_width": 120,
+        "logo": "shopify://shop_images/logo_shopify.svg",
+        "logo_width": 130,
+        "menu": "main-menu",
         "sticky": true,
         "search_placeholder": "Search ghee, honey, dals, loon...",
         "whatsapp_number": "+91 90272 48335",

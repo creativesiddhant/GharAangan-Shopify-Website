@@ -8,8 +8,9 @@
         <li class="ga-process__step" {{ block.shopify_attributes }}>
           <div class="ga-process__num" aria-hidden="true">{{ forloop.index }}</div>
           {%- if block.settings.image != blank -%}
+            {%- assign step_alt = block.settings.title -%}
             <div class="ga-process__img-wrap">
-              {{ block.settings.image | image_url: width: 480 | image_tag: width: 240, height: 240, loading: 'lazy', decoding: 'async', alt: block.settings.title | escape }}
+              {{ block.settings.image | image_url: width: 480 | image_tag: width: 240, height: 240, loading: 'lazy', decoding: 'async', alt: step_alt }}
             </div>
           {%- endif -%}
           <div class="ga-process__copy">
