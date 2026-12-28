@@ -1,0 +1,19 @@
+{%- comment -%}
+  GA: Layered mountain ridge SVG divider.
+  Parameters:
+    - next_color: CSS colour of the following section (defaults to var(--ga-deodar))
+    - class: Optional extra CSS class
+{%- endcomment -%}
+{%- assign ga_next = next_color | default: 'var(--ga-deodar)' -%}
+<svg
+  class="ga-ridge{% if class %} {{ class }}{% endif %}"
+  style="--ga-next: {{ ga_next }};"
+  viewBox="0 0 390 60"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path fill="var(--ga-neela)" opacity="0.35" d="M0 38 55 14 92 30 150 4 214 34 262 16 318 36 356 20 390 30V60H0Z"></path>
+  <path fill="var(--ga-neela)" opacity="0.65" d="M0 48 40 34 96 46 148 24 205 47 270 30 330 48 390 36V60H0Z"></path>
+  <path fill="var(--ga-next)" d="M0 55 70 42 130 54 196 40 258 55 320 44 390 53V60H0Z"></path>
+</svg>

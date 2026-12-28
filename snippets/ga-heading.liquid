@@ -1,0 +1,32 @@
+{%- comment -%}
+  GA: Standard centred section heading with mountain ridge line beneath.
+  Parameters:
+    - heading: Heading text (required)
+    - subtext: Optional one-line supporting text
+    - tag: HTML tag (defaults to 'h2')
+    - lang: Optional language attribute (e.g., 'hi')
+{%- endcomment -%}
+{%- assign ga_tag = tag | default: 'h2' -%}
+{%- if heading != blank -%}
+  <div class="ga-heading">
+    <{{ ga_tag }} class="ga-h2"{% if lang %} lang="{{ lang }}"{% endif %}>{{ heading }}</{{ ga_tag }}>
+    <svg
+      class="ga-heading__ridge"
+      viewBox="0 0 96 14"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M2 12L18 6L30 10L48 2L66 10L78 6L94 12"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    {%- if subtext != blank -%}
+      <p class="ga-heading__sub">{{ subtext }}</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

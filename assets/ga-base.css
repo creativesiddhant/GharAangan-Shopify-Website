@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Ghar Aangan — Foundation Design System (assets/ga-base.css)
+   Base: Shopify Dawn v16.2.0 (1rem = 10px at default body scale)
+   All colours, type sizes, spacing, buttons & signature Aipan/Ridge motifs
+   ========================================================================== */
+
+:root {
+  /* Core Pahadi Colour Tokens (Source of truth: brand/logo SVG) */
+  --ga-deodar: #1F3D2B;
+  --ga-geru: #9E3B26;
+  --ga-geru-dark: #6F2718;
+  --ga-ghee: #E9A81C;
+  --ga-biswar: #FFF6E3;
+  --ga-chuna: #FFFDF8;
+  --ga-neela: #2F5D7C;
+  --ga-ink: #241A10;
+  --ga-leaf: #3F7A3A;
+  --ga-border: #EADBBB;
+  --ga-white: #FFFFFF;
+
+  /* Typography */
+  --ga-font-heading: 'Anek Devanagari', 'Mukta', system-ui, -apple-system, sans-serif;
+  --ga-font-body: 'Mukta', system-ui, -apple-system, sans-serif;
+
+  /* Fluid Type Scale (px) */
+  --ga-display: clamp(44px, 34px + 2.8vw, 72px);
+  --ga-h1: clamp(34px, 26px + 2.2vw, 48px);
+  --ga-h2: clamp(32px, 24px + 2vw, 46px);
+  --ga-card-title: clamp(17px, 16px + 0.25vw, 19px);
+  --ga-price-card: clamp(24px, 22px + 0.5vw, 28px);
+  --ga-price-pdp: clamp(36px, 32px + 1vw, 44px);
+  --ga-body: clamp(17px, 16.5px + 0.15vw, 18px);
+  --ga-small: 14px;
+
+  /* Spacing Scale */
+  --ga-space-1: 4px;
+  --ga-space-2: 8px;
+  --ga-space-3: 12px;
+  --ga-space-4: 16px;
+  --ga-space-5: 24px;
+  --ga-space-6: 32px;
+  --ga-space-7: 48px;
+  --ga-space-8: 64px;
+  --ga-space-9: 96px;
+
+  /* Layout */
+  --ga-gutter: 16px;
+  --ga-max-width: 1280px;
+  --ga-section-py: 48px;
+
+  /* Shape & Radii */
+  --ga-radius-card: 14px;
+  --ga-radius-btn: 12px;
+  --ga-radius-chip: 999px;
+
+  /* Elevation (floating elements only) */
+  --ga-shadow-float: 0 8px 24px rgba(36, 26, 16, 0.14);
+}
+
+@media screen and (min-width: 750px) {
+  :root {
+    --ga-gutter: 32px;
+    --ga-section-py: 88px;
+  }
+}
+
+/* Base Body Defaults */
+body.ga-theme {
+  background-color: var(--ga-biswar);
+  color: var(--ga-ink);
+  font-family: var(--ga-font-body);
+  font-size: var(--ga-body);
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+
+.ga-container {
+  width: 100%;
+  max-width: var(--ga-max-width);
+  margin-inline: auto;
+  padding-inline: var(--ga-gutter);
+}
+
+.ga-section {
+  padding-block: var(--ga-section-py);
+}
+
+/* Prevent iOS zoom on inputs */
+.ga-theme input,
+.ga-theme select,
+.ga-theme textarea {
+  font-size: max(16px, var(--ga-body));
+}
+
+/* Headings */
+.ga-display {
+  font-family: var(--ga-font-heading);
+  font-size: var(--ga-display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.ga-h1 {
+  font-family: var(--ga-font-heading);
+  font-size: var(--ga-h1);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.ga-h2 {
+  font-family: var(--ga-font-heading);
+  font-size: var(--ga-h2);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ga-deodar);
+  margin: 0;
+}
+
+.ga-card-title {
+  font-family: var(--ga-font-body);
+  font-size: var(--ga-card-title);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ga-ink);
+  margin: 0;
+}
+
+/* Section Heading Component (snippets/ga-heading.liquid) */
+.ga-heading {
+  text-align: center;
+  margin-bottom: var(--ga-space-6);
+}
+
+.ga-heading__ridge {
+  display: block;
+  width: 96px;
+  height: 14px;
+  margin: var(--ga-space-2) auto 0;
+  color: var(--ga-geru);
+}
+
+.ga-heading__sub {
+  font-size: var(--ga-body);
+  color: var(--ga-ink);
+  margin: var(--ga-space-2) auto 0;
+  max-width: 56ch;
+}
+
+/* Buttons (56px primary, 52px secondary, 48px min tap target) */
+.ga-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ga-space-2);
+  min-height: 56px;
+  min-width: 48px;
+  padding: 0 var(--ga-space-5);
+  width: 100%;
+  border: 0;
+  border-bottom: 3px solid var(--ga-geru-dark);
+  border-radius: var(--ga-radius-btn);
+  background-color: var(--ga-geru);
+  color: var(--ga-white);
+  font-family: var(--ga-font-body);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-bottom-width 0.12s ease, opacity 0.15s ease;
+}
+
+.ga-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+.ga-btn:focus-visible {
+  outline: 3px solid var(--ga-neela);
+  outline-offset: 2px;
+}
+
+.ga-btn:disabled,
+.ga-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ga-btn--secondary {
+  min-height: 52px;
+  background-color: transparent;
+  color: var(--ga-geru);
+  border: 2px solid var(--ga-geru);
+  border-bottom-width: 2px;
+}
+
+.ga-btn--secondary:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+  background-color: rgba(158, 59, 38, 0.08);
+}
+
+.ga-btn--buy {
+  background-color: var(--ga-deodar);
+  color: var(--ga-white);
+  border-bottom-color: #12261A;
+}
+
+@media screen and (min-width: 750px) {
+  .ga-btn--auto {
+    width: auto;
+  }
+}
+
+/* Cards */
+.ga-card {
+  background-color: var(--ga-chuna);
+  border: 1px solid var(--ga-border);
+  border-radius: var(--ga-radius-card);
+}
+
+/* Signature Device 1: Layered Mountain Ridge Divider */
+.ga-ridge {
+  display: block;
+  width: 100%;
+  height: 40px;
+  line-height: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .ga-ridge {
+    height: 72px;
+  }
+}
+
+/* Signature Device 2: Aipan Dot Threshold (CSS-only) */
+.ga-aipan {
+  width: 100%;
+  height: 20px;
+  background-color: var(--ga-geru);
+  background-image:
+    radial-gradient(circle at 8px 10px, #FFFFFF 2.5px, transparent 3px),
+    radial-gradient(circle at 18px 5px, #FFFFFF 1.5px, transparent 2px),
+    radial-gradient(circle at 18px 15px, #FFFFFF 1.5px, transparent 2px),
+    linear-gradient(#FFFFFF, #FFFFFF),
+    linear-gradient(#FFFFFF, #FFFFFF);
+  background-size: 28px 20px, 28px 20px, 28px 20px, 100% 1px, 100% 1px;
+  background-position: 0 0, 0 0, 0 0, 0 1px, 0 18px;
+  background-repeat: repeat-x, repeat-x, repeat-x, no-repeat, no-repeat;
+}
+
+/* Signature Device 2b: Vasudhara Lines */
+.ga-vasudhara {
+  width: 100%;
+  height: 28px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #FFFFFF 0 2px,
+      transparent 2px 6px,
+      #FFFFFF 6px 8px,
+      transparent 8px 12px,
+      #FFFFFF 12px 14px,
+      transparent 14px 36px
+    ) 0 0 / 54px 100%,
+    var(--ga-geru);
+}
+
+/* Reusable CSS Scroll-Snap Carousel Track (no JS library) */
+.ga-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 62%;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-inline: var(--ga-gutter);
+  scroll-padding-inline: var(--ga-gutter);
+  scrollbar-width: none;
+}
+
+.ga-track::-webkit-scrollbar {
+  display: none;
+}
+
+.ga-track > * {
+  scroll-snap-align: start;
+}
+
+@media screen and (min-width: 990px) {
+  .ga-track {
+    grid-auto-columns: calc(25% - 9px);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ga-btn {
+    transition: none;
+  }
+}

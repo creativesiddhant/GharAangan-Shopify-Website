@@ -1,0 +1,121 @@
+{% comment %} GA: Phase 1 Foundation Style Guide {% endcomment %}
+<section class="ga-section" aria-labelledby="GaStyleGuideTitle">
+  <div class="ga-container">
+    {%- render 'ga-heading',
+      heading: section.settings.heading,
+      subtext: section.settings.subtext,
+      tag: 'h1'
+    -%}
+
+    <div class="ga-sg-grid">
+      <div class="ga-card ga-sg-card">
+        <h2 class="ga-card-title">Colour Tokens</h2>
+        <div class="ga-sg-swatches">
+          <div class="ga-sg-swatch" style="background: var(--ga-deodar); color: var(--ga-white);">--ga-deodar<br>#1F3D2B</div>
+          <div class="ga-sg-swatch" style="background: var(--ga-geru); color: var(--ga-white);">--ga-geru<br>#9E3B26</div>
+          <div class="ga-sg-swatch" style="background: var(--ga-ghee); color: var(--ga-ink);">--ga-ghee<br>#E9A81C (ink only)</div>
+          <div class="ga-sg-swatch" style="background: var(--ga-biswar); color: var(--ga-ink); border: 1px solid var(--ga-border);">--ga-biswar<br>#FFF6E3</div>
+          <div class="ga-sg-swatch" style="background: var(--ga-chuna); color: var(--ga-ink); border: 1px solid var(--ga-border);">--ga-chuna<br>#FFFDF8</div>
+          <div class="ga-sg-swatch" style="background: var(--ga-neela); color: var(--ga-white);">--ga-neela<br>#2F5D7C</div>
+          <div class="ga-sg-swatch" style="background: var(--ga-ink); color: var(--ga-white);">--ga-ink<br>#241A10</div>
+          <div class="ga-sg-swatch" style="background: var(--ga-leaf); color: var(--ga-white);">--ga-leaf<br>#3F7A3A</div>
+        </div>
+      </div>
+
+      <div class="ga-card ga-sg-card">
+        <h2 class="ga-card-title">Typography (Latin &amp; Devanagari)</h2>
+        <p class="ga-display">Display 44–72px</p>
+        <p class="ga-h1" lang="hi">घर आँगन — पहाड़ से आपके आँगन तक</p>
+        <p class="ga-h2">Section Heading H2</p>
+        <p class="ga-card-title">Card Title 17–19px Bold</p>
+        <p>Body text 17–18px in Mukta — crisp, warm, and effortless to read on a 360px phone.</p>
+        <p style="font-size: var(--ga-small);">Small print 14px minimum across the entire storefront.</p>
+      </div>
+
+      <div class="ga-card ga-sg-card">
+        <h2 class="ga-card-title">Buttons (48px+ Tap Targets)</h2>
+        <div class="ga-sg-buttons">
+          <button type="button" class="ga-btn ga-btn--auto">Add to cart</button>
+          <button type="button" class="ga-btn ga-btn--secondary ga-btn--auto">Read our story</button>
+          <button type="button" class="ga-btn ga-btn--buy ga-btn--auto">Buy now</button>
+          <button type="button" class="ga-btn ga-btn--auto" disabled>Sold out</button>
+        </div>
+      </div>
+
+      <div class="ga-card ga-sg-card">
+        <h2 class="ga-card-title">Signature Devices (Aipan, Vasudhara &amp; Ridge)</h2>
+        <p style="font-size: var(--ga-small); margin-bottom: var(--ga-space-2);">Aipan dot threshold:</p>
+        <div class="ga-aipan" role="presentation"></div>
+        <p style="font-size: var(--ga-small); margin: var(--ga-space-4) 0 var(--ga-space-2);">Vasudhara lines:</p>
+        <div class="ga-vasudhara" role="presentation"></div>
+        <p style="font-size: var(--ga-small); margin: var(--ga-space-4) 0 var(--ga-space-2);">Layered mountain ridge:</p>
+        {%- render 'ga-ridge', next_color: 'var(--ga-deodar)' -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ga-sg-grid {
+    display: grid;
+    gap: var(--ga-space-5);
+  }
+  .ga-sg-card {
+    padding: var(--ga-space-5);
+  }
+  .ga-sg-swatches {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--ga-space-3);
+    margin-top: var(--ga-space-4);
+  }
+  .ga-sg-swatch {
+    border-radius: var(--ga-radius-btn);
+    padding: var(--ga-space-4) var(--ga-space-3);
+    font-size: var(--ga-small);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .ga-sg-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ga-space-3);
+    margin-top: var(--ga-space-4);
+  }
+  @media screen and (min-width: 750px) {
+    .ga-sg-swatches {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .ga-sg-buttons {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Style Guide",
+  "tag": "div",
+  "class": "ga-style-guide-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ghar Aangan design system"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Phase 1 foundation tokens, typography, buttons, and signature Uttarakhand motifs."
+    }
+  ],
+  "presets": [
+    {
+      "name": "GA Style Guide"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "ga-style-guide",
+      "settings": {
+        "heading": "Ghar Aangan design system",
+        "subtext": "Phase 1 foundation tokens, typography, buttons, and signature Uttarakhand motifs."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
