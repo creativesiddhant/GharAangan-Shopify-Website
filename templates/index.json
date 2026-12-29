@@ -15,8 +15,8 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_5.56.13_AM.jpg",
-            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_5.54.27_AM.jpg",
+            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_11.10.43_PM.jpg",
+            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_11.11.34_PM.jpg",
             "show_text_overlay": false,
             "heading": "Ghee, churned the Pahadi way",
             "subtext": "Traditional bilona ghee and handcrafted Himalayan foods from Uttarakhand.",
@@ -369,7 +369,7 @@
             "instafeed_margin_sides": 0,
             "show_instagram_link": false,
             "link_alignment": "left",
-            "link_color": "#1F3D2B",
+            "link_color": "#1f3d2b",
             "background_color": "",
             "feed_id": "",
             "html_area": ""
