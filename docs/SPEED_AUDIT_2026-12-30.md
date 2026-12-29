@@ -1,7 +1,7 @@
 # Ghar Aangan — Speed Audit & Optimization Log (2026-12-30)
 
 Store: `https://www.gharaangan.com/`  
-Branch: `dawn-redesign-2027` (`1af44aa`)  
+Branch: `dawn-redesign-2027` (`1af44aa` → `ed18f09`)  
 Constraint: **Zero changes to fonts, colours, styling, layout, or visual appearance.**
 
 ---
@@ -61,6 +61,16 @@ Constraint: **Zero changes to fonts, colours, styling, layout, or visual appeara
 ### Verification
 - `shopify theme check`: **0 errors**, 32 pre-existing warnings (`251` files inspected).
 - Confirmed zero references to `--font-body-family`, `--font-heading-family`, or `scroll-trigger` in any `assets/ga-*.css` or `sections/ga-*.liquid` file.
+
+### Follow-Up Fix (`ed18f09`) — First-Load Header Flash
+- **Symptom:** On mobile and desktop, a first-time visitor briefly saw the running announcement bar pushed down for a few milliseconds on initial paint after deferring `component-cart-drawer.css`.
+- **Root Cause:** `<cart-drawer class="drawer">` renders above `header-group` in `layout/theme.liquid`. While `component-cart-drawer.css` was deferred with `media="print" onload="this.media='all'"`, the inline rule in `snippets/cart-drawer.liquid` only set `visibility: hidden` (still occupying layout height in normal document flow until `component-cart-drawer.css` loaded).
+- **Fix:** Added critical inline CSS in `<head>` of `layout/theme.liquid`:
+  ```css
+  .drawer:not(.active){position:fixed;inset:0;visibility:hidden;pointer-events:none}
+  ```
+  Keeps the closed drawer completely out of document flow from frame 0, preserves all 6 deferred cart-drawer stylesheets off the critical path, and keeps Dawn's slide-out close transition intact.
+- **Verification:** `shopify theme check` passed (`0` errors, `32` pre-existing warnings).
 
 ---
 
