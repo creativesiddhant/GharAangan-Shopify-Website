@@ -247,6 +247,13 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
 }
 
+.ga-pdp__pack--btn {
+  width: 100%;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .ga-pdp__pack:hover {
   border-color: var(--ga-deodar);
   transform: translateY(-1px);

@@ -76,6 +76,11 @@
             aria-pressed="{% if var.id == v.id %}true{% else %}false{% endif %}"
             data-ga-variant-chip
             data-variant-id="{{ var.id }}"
+            data-variant-url="{{ var.url }}"
+            {%- if var.featured_image != blank %}
+            data-img-src="{{ var.featured_image | image_url: width: 720 }}"
+            data-img-srcset="{{ var.featured_image | image_url: width: 180 }} 180w, {{ var.featured_image | image_url: width: 360 }} 360w, {{ var.featured_image | image_url: width: 540 }} 540w, {{ var.featured_image | image_url: width: 720 }} 720w"
+            {%- endif %}
             data-price="{{ var.price | money }}"
             data-compare="{% if var.compare_at_price > var.price %}{{ var.compare_at_price | money }}{% endif %}"
             data-flag="{{ var_flag }}"

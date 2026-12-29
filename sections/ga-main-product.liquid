@@ -27,7 +27,7 @@
     <div class="ga-pdp__gallery-wrap">
       <div class="ga-pdp__gallery" id="GaGallery-{{ section.id }}">
         {%- for media in product.media -%}
-          <div class="ga-pdp__slide" data-slide-index="{{ forloop.index }}">
+          <div class="ga-pdp__slide" data-slide-index="{{ forloop.index }}" data-media-id="{{ media.id }}">
             {%- if media.media_type == 'image' -%}
               {%- assign img_loading = 'lazy' -%}
               {%- assign img_priority = 'auto' -%}
@@ -189,6 +189,56 @@
                   {%- endif -%}
                 </span>
               </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- elsif product.variants.size > 1 -%}
+        <div class="ga-pdp__packs-wrap" data-ga-pdp-variants>
+          <div class="ga-pdp__packs-bar">
+            <p class="ga-pdp__packs-label">Choose Pack</p>
+          </div>
+          <div class="ga-pdp__packs">
+            {%- for var in product.variants -%}
+              {%- assign v_diff = 0 -%}
+              {%- assign v_pct = 0 -%}
+              {%- if var.compare_at_price > var.price -%}
+                {%- assign v_diff = var.compare_at_price | minus: var.price -%}
+                {%- assign v_pct = v_diff | times: 100 | divided_by: var.compare_at_price -%}
+              {%- endif -%}
+              <button
+                type="button"
+                class="ga-pdp__pack ga-pdp__pack--btn{% if var.id == v.id %} is-selected{% endif %}{% unless var.available %} is-soldout{% endunless %}"
+                aria-pressed="{% if var.id == v.id %}true{% else %}false{% endif %}"
+                data-ga-pdp-variant
+                data-variant-id="{{ var.id }}"
+                data-variant-url="{{ var.url }}"
+                data-price="{{ var.price | money }}"
+                data-compare="{% if var.compare_at_price > var.price %}{{ var.compare_at_price | money }}{% endif %}"
+                data-offer="{% if v_diff == 30000 %}New Year Offer — ₹300 off (Previous price: {{ var.compare_at_price | money }}){% elsif v_pct > 0 %}{{ v_pct }}% off (Previous price: {{ var.compare_at_price | money }}){% endif %}"
+                data-available="{% if var.available %}true{% else %}false{% endif %}"
+                data-media-id="{{ var.featured_media.id }}"
+                data-thumb-src="{% if var.featured_image != blank %}{{ var.featured_image | image_url: width: 100 }}{% endif %}"
+              >
+                <span class="ga-pdp__pack-head">
+                  <span class="ga-pdp__pack-name">{{ var.title | escape }}</span>
+                </span>
+                <span class="ga-pdp__pack-body">
+                  <span class="ga-pdp__pack-price">{{ var.price | money_without_trailing_zeros }}</span>
+                  {%- if v_diff > 0 -%}
+                    <span class="ga-pdp__pack-save">
+                      <s>{{ var.compare_at_price | money_without_trailing_zeros }}</s>
+                      {%- if v_diff == 30000 -%}
+                        <span>₹300 off</span>
+                      {%- elsif v_pct > 0 -%}
+                        <span>{{ v_pct }}% off</span>
+                      {%- endif -%}
+                    </span>
+                  {%- endif -%}
+                  {%- unless var.available -%}
+                    <span class="ga-pdp__pack-unit">Sold out</span>
+                  {%- endunless -%}
+                </span>
+              </button>
             {%- endfor -%}
           </div>
         </div>
@@ -377,6 +427,104 @@
         if (!submitPdp(stickyBtn, sImg) && form) form.submit();
       });
     }
+    function scrollToMediaId(mediaId, behavior) {
+      if (!gallery || !mediaId) return;
+      var slides = gallery.querySelectorAll('.ga-pdp__slide');
+      var targetIdx = -1;
+      slides.forEach(function(s, i) {
+        if (String(s.dataset.mediaId) === String(mediaId)) targetIdx = i;
+      });
+      if (targetIdx >= 0) {
+        gallery.scrollTo({ left: gallery.clientWidth * targetIdx, behavior: behavior || 'smooth' });
+        if (counter) counter.textContent = (targetIdx + 1) + ' / ' + slides.length;
+        thumbs.forEach(function(t, i) { t.classList.toggle('is-active', i === targetIdx); });
+      }
+    }
+
+    /* Variant selector tiles on single product pages (non-ghee multi-variant products) */
+    var rootEl = document.getElementById('GaMainProduct-{{ section.id }}');
+    var variantBtns = rootEl ? rootEl.querySelectorAll('[data-ga-pdp-variant]') : [];
+    if (variantBtns.length) {
+      variantBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          variantBtns.forEach(function(b) {
+            b.classList.remove('is-selected');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('is-selected');
+          btn.setAttribute('aria-pressed', 'true');
+
+          var vid = btn.dataset.variantId;
+          var avail = btn.dataset.available === 'true';
+          var idInput = form ? form.querySelector('input[name="id"]') : null;
+          if (idInput && vid) idInput.value = vid;
+
+          var priceNow = rootEl.querySelector('.ga-pdp__price-block .ga-price__now');
+          if (priceNow && btn.dataset.price) priceNow.textContent = btn.dataset.price;
+
+          var priceWrap = rootEl.querySelector('.ga-pdp__price-block [data-ga-price]');
+          var mrp = rootEl.querySelector('.ga-pdp__price-block .ga-price__mrp');
+          if (btn.dataset.compare && priceWrap) {
+            if (!mrp) {
+              mrp = document.createElement('s');
+              mrp.className = 'ga-price__mrp';
+              priceWrap.appendChild(mrp);
+            }
+            mrp.textContent = btn.dataset.compare;
+          } else if (mrp) {
+            mrp.remove();
+          }
+
+          var offerEl = rootEl.querySelector('.ga-pdp__offer-msg');
+          if (btn.dataset.offer) {
+            if (!offerEl && priceWrap) {
+              offerEl = document.createElement('span');
+              offerEl.className = 'ga-pdp__offer-msg';
+              priceWrap.insertAdjacentElement('afterend', offerEl);
+            }
+            if (offerEl) offerEl.textContent = btn.dataset.offer;
+          } else if (offerEl) {
+            offerEl.remove();
+          }
+
+          if (mainBtn) {
+            mainBtn.dataset.available = avail ? 'true' : 'false';
+            mainBtn.disabled = !avail;
+            mainBtn.textContent = avail ? (mainBtn.dataset.defaultLabel || 'Add to cart') : 'Sold out';
+          }
+          var buyNowBtn = form ? form.querySelector('.ga-btn--buy') : null;
+          if (buyNowBtn) buyNowBtn.disabled = !avail;
+
+          if (stickyBtn) {
+            stickyBtn.dataset.available = avail ? 'true' : 'false';
+            stickyBtn.disabled = !avail;
+            stickyBtn.textContent = avail ? (stickyBtn.dataset.defaultLabel || 'Add to cart') : 'Sold out';
+            var stickyBar = stickyBtn.closest('ga-sticky-atc');
+            if (stickyBar) {
+              var sPrice = stickyBar.querySelector('.ga-sticky__price');
+              if (sPrice && btn.dataset.price) sPrice.textContent = btn.dataset.price;
+              var sImg = stickyBar.querySelector('img');
+              if (sImg && btn.dataset.thumbSrc) {
+                sImg.src = btn.dataset.thumbSrc;
+                sImg.removeAttribute('srcset');
+              }
+            }
+          }
+
+          if (btn.dataset.mediaId) {
+            scrollToMediaId(btn.dataset.mediaId, 'smooth');
+          }
+          if (btn.dataset.variantUrl && window.history && window.history.replaceState) {
+            window.history.replaceState({}, '', btn.dataset.variantUrl);
+          }
+        });
+      });
+    }
+
+    {%- if v.featured_media != blank -%}
+      scrollToMediaId({{ v.featured_media.id | json }}, 'auto');
+    {%- endif -%}
+
     var counter = document.getElementById('GaGalleryCounter-{{ section.id }}');
     var thumbs = document.querySelectorAll('#GaMainProduct-{{ section.id }} [data-ga-thumb]');
     if (!gallery) return;

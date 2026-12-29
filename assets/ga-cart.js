@@ -180,6 +180,18 @@
         btn.disabled = !avail;
         btn.textContent = avail ? (btn.dataset.defaultLabel || 'Add to cart') : 'Sold out';
       }
+      if (chip.dataset.variantUrl) {
+        card.querySelectorAll('.ga-pcard__media, .ga-pcard__title').forEach(function (link) {
+          link.setAttribute('href', chip.dataset.variantUrl);
+        });
+      }
+      if (chip.dataset.imgSrc) {
+        var mainImg = card.querySelector('.ga-pcard__img--main');
+        if (mainImg) {
+          mainImg.src = chip.dataset.imgSrc;
+          if (chip.dataset.imgSrcset) mainImg.srcset = chip.dataset.imgSrcset;
+        }
+      }
       announce('Selected ' + chip.textContent.trim() + ', ' + chip.dataset.price);
       return;
     }
