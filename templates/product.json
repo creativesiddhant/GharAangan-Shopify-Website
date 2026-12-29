@@ -1,34 +1,27 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "ga-main-product",
-      "settings": {}
+      "settings": {
+        "delivery_note": "",
+        "shipping_returns_text": "",
+        "offer_text": "",
+        "offer_code": ""
+      }
     },
     "ga_bundle": {
       "type": "ga-bundle",
       "settings": {
         "heading": "Frequently bought together"
-      }
-    },
-    "ga_proof": {
-      "type": "ga-proof",
-      "settings": {
-        "heading": "Tested, and here is the report"
-      }
-    },
-    "ga_process": {
-      "type": "ga-process",
-      "blocks": {
-        "s1": { "type": "step", "settings": { "title": "Milk sourcing", "text": "Fresh milk collected in small batches." } },
-        "s2": { "type": "step", "settings": { "title": "Firewood boiling", "text": "Slowly boiled over gentle firewood." } },
-        "s3": { "type": "step", "settings": { "title": "Earthen curd setting", "text": "Set overnight into thick curd in clay pots." } },
-        "s4": { "type": "step", "settings": { "title": "Bilona churn", "text": "Hand-churned bi-directionally to gather makkhan." } },
-        "s5": { "type": "step", "settings": { "title": "Slow melting", "text": "Clarified slowly into golden, granular ghee." } }
-      },
-      "block_order": ["s1", "s2", "s3", "s4", "s5"],
-      "settings": {
-        "heading": "Five steps, no shortcuts",
-        "button_label": "See the full method"
       }
     },
     "ga_video_reviews": {
@@ -90,6 +83,74 @@
         "subtext": "Real homes, real kitchens — tap to watch"
       }
     },
+    "ga_proof": {
+      "type": "ga-proof",
+      "settings": {
+        "heading": "Tested, and here is the report",
+        "subtext": "Every jar of Ghar Aangan ghee is pure, unadulterated Himalayan cow milk fat crafted in Uttarakhand, verified for A2 beta-casein. Below is our lab testing analysis and production standards.",
+        "badge_label": "NABL Accredited Lab Verified",
+        "batch": "GA/BG-2026/06",
+        "test_date": "",
+        "card_title": "Laboratory Certificate of Analysis",
+        "card_subtext": "Conducted under standard food safety methods. Zero trace of adulterants, vegetable fats, starch, or chemical preservatives.",
+        "footnote": "* Testing performed by certified third-party analytical laboratory in accordance with FSSAI regulations. 100% single ingredient: Pahadi Cow Milk Fat (Tested A2).",
+        "report_url": "",
+        "honesty_heading": "Honest sourcing note",
+        "honesty_text": ""
+      }
+    },
+    "ga_process": {
+      "type": "ga-process",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Milk sourcing",
+            "text": "Fresh milk collected in small batches."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Firewood boiling",
+            "text": "Slowly boiled over gentle firewood."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Earthen curd setting",
+            "text": "Set overnight into thick curd in clay pots."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Bilona churn",
+            "text": "Hand-churned bi-directionally to gather makkhan."
+          }
+        },
+        "s5": {
+          "type": "step",
+          "settings": {
+            "title": "Slow melting",
+            "text": "Clarified slowly into golden, granular ghee."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "settings": {
+        "heading": "Five steps, no shortcuts",
+        "button_label": "See the full method",
+        "button_link": ""
+      }
+    },
     "ga_reviews": {
       "type": "ga-judgeme-reviews",
       "settings": {
@@ -115,7 +176,10 @@
           }
         }
       },
-      "block_order": ["q1", "q2"],
+      "block_order": [
+        "q1",
+        "q2"
+      ],
       "settings": {
         "heading": "Ask before you buy",
         "output_schema": true
@@ -128,6 +192,35 @@
         "collection": "all",
         "limit": 8
       }
+    },
+    "179856046320b3e968": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_gdEUUE": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_gdEUUE"
+      ],
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
@@ -138,6 +231,7 @@
     "ga_process",
     "ga_reviews",
     "ga_faq",
-    "ga_bestsellers"
+    "ga_bestsellers",
+    "179856046320b3e968"
   ]
 }
