@@ -113,8 +113,8 @@
     transform: rotate(45deg);
     margin-left: 10px;
   }
-  .ga-ann:hover .ga-ann__track,
-  .ga-ann:focus-within .ga-ann__track,
+  .ga-ann__viewport:hover .ga-ann__track,
+  .ga-ann__viewport:focus-within .ga-ann__track,
   .ga-ann.is-paused .ga-ann__track {
     animation-play-state: paused;
   }
@@ -134,7 +134,7 @@
     z-index: 2;
   }
   .ga-ann__pause:hover {
-    background: #5a1f13;
+    background: var(--ga-ink);
   }
   .ga-ann__pause:focus-visible {
     outline: 3px solid var(--ga-ghee);
@@ -156,6 +156,8 @@
         var bar = btn.closest('.ga-ann');
         if (!bar) return;
         var paused = bar.classList.toggle('is-paused');
+        var track = bar.querySelector('.ga-ann__track');
+        if (track) track.style.animationPlayState = paused ? 'paused' : 'running';
         btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
         btn.setAttribute('aria-label', paused ? 'Play announcements' : 'Pause announcements');
         btn.textContent = paused ? '▸' : '❚❚';
