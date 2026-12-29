@@ -132,6 +132,9 @@
           {%- endif -%}
         {%- endfor -%}
       </div>
+      <p class="ga-footer__credit">
+        Designed by <a href="https://bysiddhant.in/" target="_blank" rel="noopener noreferrer">bysiddhant.in</a>
+      </p>
     </div>
   </div>
 </footer>
@@ -286,6 +289,24 @@
   }
   .ga-footer__policies a:hover {
     text-decoration: underline;
+  }
+  .ga-footer__credit {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ga-biswar);
+    white-space: nowrap;
+  }
+  .ga-footer__credit a {
+    color: var(--ga-white);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--ga-ghee);
+    padding-bottom: 1px;
+    transition: color 0.16s ease, border-color 0.16s ease;
+  }
+  .ga-footer__credit a:hover,
+  .ga-footer__credit a:focus-visible {
+    color: var(--ga-ghee);
   }
   @media screen and (min-width: 750px) {
     .ga-footer__trust {
