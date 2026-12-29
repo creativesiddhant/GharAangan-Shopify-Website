@@ -24,18 +24,7 @@
           class="ga-svid__yt-host"
           data-ga-svid-yt="{{ vid }}"
           data-ga-svid-title="{{ section.settings.heading | default: 'Ghar Aangan story video' | escape }}"
-        >
-          {%- if section.settings.poster != blank -%}
-            {{ section.settings.poster | image_url: width: 1200 | image_tag:
-              class: 'ga-svid__poster',
-              width: section.settings.poster.width,
-              height: section.settings.poster.height,
-              loading: 'lazy',
-              decoding: 'async',
-              alt: section.settings.heading | default: 'Ghar Aangan story video'
-            }}
-          {%- endif -%}
-        </div>
+        ></div>
       {%- endif -%}
 
       <button
@@ -72,12 +61,12 @@
   }
   .ga-svid__frame {
     position: relative;
-    max-width: 960px;
+    max-width: 420px;
     margin-inline: auto;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 9 / 16;
     border-radius: var(--ga-radius-card);
     overflow: hidden;
-    background: var(--ga-ink);
+    background: var(--ga-deodar);
     border: 2px solid var(--ga-border);
     box-shadow: var(--ga-shadow-float);
   }
@@ -133,8 +122,7 @@
   }
   @media screen and (max-width: 749px) {
     .ga-svid__frame {
-      aspect-ratio: 4 / 5;
-      max-width: 420px;
+      max-width: 360px;
     }
   }
   @media screen and (min-width: 990px) {
@@ -217,17 +205,7 @@
       });
 
       if (ytHost) {
-        if ('IntersectionObserver' in window) {
-          var io = new IntersectionObserver(function (entries) {
-            if (entries.some(function (e) { return e.isIntersecting; })) {
-              mountYouTube(!reduced);
-              io.disconnect();
-            }
-          }, { rootMargin: '250px' });
-          io.observe(root);
-        } else {
-          mountYouTube(!reduced);
-        }
+        mountYouTube(!reduced);
       }
 
       if (nativeVid) {
