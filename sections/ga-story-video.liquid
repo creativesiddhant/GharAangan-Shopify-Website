@@ -1,0 +1,261 @@
+{% comment %} GA: Standalone Story Video Band — muted by default with accessible Mute/Unmute toggle (YouTube or Shopify video) {% endcomment %}
+{%- if section.settings.shopify_video != blank or section.settings.video_id != blank -%}
+<section class="ga-section ga-svid" data-ga-svid>
+  <div class="ga-container">
+    {%- if section.settings.heading != blank -%}
+      {%- render 'ga-heading', heading: section.settings.heading, subtext: section.settings.subtext -%}
+    {%- endif -%}
+
+    <div class="ga-svid__frame">
+      {%- if section.settings.shopify_video != blank -%}
+        {{ section.settings.shopify_video | video_tag:
+          class: 'ga-svid__media',
+          autoplay: true,
+          loop: true,
+          muted: true,
+          playsinline: true,
+          controls: false,
+          preload: 'metadata',
+          image_size: '1200x'
+        }}
+      {%- else -%}
+        {%- assign vid = section.settings.video_id | escape -%}
+        <div
+          class="ga-svid__yt-host"
+          data-ga-svid-yt="{{ vid }}"
+          data-ga-svid-title="{{ section.settings.heading | default: 'Ghar Aangan story video' | escape }}"
+        >
+          {%- if section.settings.poster != blank -%}
+            {{ section.settings.poster | image_url: width: 1200 | image_tag:
+              class: 'ga-svid__poster',
+              width: section.settings.poster.width,
+              height: section.settings.poster.height,
+              loading: 'lazy',
+              decoding: 'async',
+              alt: section.settings.heading | default: 'Ghar Aangan story video'
+            }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <button
+        type="button"
+        class="ga-svid__sound"
+        aria-pressed="false"
+        aria-label="Unmute video"
+        data-ga-svid-sound
+      >
+        <svg class="ga-svid__icon ga-svid__icon--muted" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg class="ga-svid__icon ga-svid__icon--on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span data-ga-svid-label>Unmute</span>
+      </button>
+    </div>
+
+    {%- if section.settings.caption != blank -%}
+      <p class="ga-svid__caption">{{ section.settings.caption | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .ga-svid {
+    background-color: var(--ga-biswar);
+    padding-block: 48px;
+  }
+  .ga-svid__frame {
+    position: relative;
+    max-width: 960px;
+    margin-inline: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--ga-radius-card);
+    overflow: hidden;
+    background: var(--ga-ink);
+    border: 2px solid var(--ga-border);
+    box-shadow: var(--ga-shadow-float);
+  }
+  .ga-svid__media,
+  .ga-svid__yt-host,
+  .ga-svid__poster,
+  .ga-svid__iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+  .ga-svid__sound {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1.5px solid var(--ga-border);
+    border-radius: var(--ga-radius-chip);
+    background: var(--ga-deodar);
+    color: var(--ga-white);
+    font-family: var(--ga-font-body);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--ga-shadow-float);
+    transition: background-color 0.16s ease, transform 0.16s ease;
+  }
+  .ga-svid__sound:hover {
+    background: var(--ga-geru);
+    border-color: var(--ga-geru);
+  }
+  .ga-svid__sound:focus-visible {
+    outline: 2px solid var(--ga-ghee);
+    outline-offset: 2px;
+  }
+  .ga-svid__icon--on { display: none; }
+  .ga-svid__sound[aria-pressed="true"] .ga-svid__icon--muted { display: none; }
+  .ga-svid__sound[aria-pressed="true"] .ga-svid__icon--on { display: block; }
+  .ga-svid__caption {
+    text-align: center;
+    font-size: var(--ga-small);
+    color: var(--ga-ink);
+    margin: 14px auto 0;
+    max-width: 56ch;
+    opacity: 0.82;
+  }
+  @media screen and (max-width: 749px) {
+    .ga-svid__frame {
+      aspect-ratio: 4 / 5;
+      max-width: 420px;
+    }
+  }
+  @media screen and (min-width: 990px) {
+    .ga-svid {
+      padding-block: 68px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    function initStoryVideo(root) {
+      if (!root || root.dataset.gaSvidInit === 'true') return;
+      root.dataset.gaSvidInit = 'true';
+
+      var btn = root.querySelector('[data-ga-svid-sound]');
+      var label = root.querySelector('[data-ga-svid-label]');
+      var nativeVid = root.querySelector('video');
+      var ytHost = root.querySelector('[data-ga-svid-yt]');
+      var muted = true;
+      var ytIframe = null;
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function setUi() {
+        if (!btn) return;
+        btn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+        btn.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
+        if (label) label.textContent = muted ? 'Unmute' : 'Mute';
+      }
+
+      function mountYouTube(autoplay) {
+        if (!ytHost || ytIframe) return ytIframe;
+        var id = ytHost.dataset.gaSvidYt;
+        if (!id) return null;
+        var iframe = document.createElement('iframe');
+        iframe.className = 'ga-svid__iframe';
+        iframe.title = ytHost.dataset.gaSvidTitle || 'Story video';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.setAttribute('playsinline', '1');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
+          '?enablejsapi=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=' + encodeURIComponent(id) +
+          '&mute=' + (muted ? '1' : '0') +
+          '&autoplay=' + (autoplay ? '1' : '0');
+        ytHost.innerHTML = '';
+        ytHost.appendChild(iframe);
+        ytIframe = iframe;
+        return iframe;
+      }
+
+      function ytCommand(func) {
+        if (!ytIframe || !ytIframe.contentWindow) return;
+        ytIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: '' }), '*');
+      }
+
+      if (ytHost) {
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            if (entries.some(function (e) { return e.isIntersecting; })) {
+              mountYouTube(!reduced);
+              io.disconnect();
+            }
+          }, { rootMargin: '250px' });
+          io.observe(root);
+        } else {
+          mountYouTube(!reduced);
+        }
+      }
+
+      if (nativeVid && reduced) {
+        nativeVid.removeAttribute('autoplay');
+        nativeVid.pause();
+      }
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          muted = !muted;
+          if (nativeVid) {
+            nativeVid.muted = muted;
+            if (!muted) nativeVid.play().catch(function () {});
+          } else if (ytHost) {
+            if (!ytIframe) {
+              mountYouTube(true);
+            } else {
+              ytCommand(muted ? 'mute' : 'unMute');
+              if (!muted) ytCommand('playVideo');
+            }
+          }
+          setUi();
+        });
+      }
+      setUi();
+    }
+
+    function initAll() {
+      document.querySelectorAll('[data-ga-svid]').forEach(initStoryVideo);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll);
+    } else {
+      initAll();
+    }
+    document.addEventListener('shopify:section:load', function (e) {
+      var el = e.target && e.target.querySelector ? e.target.querySelector('[data-ga-svid]') : null;
+      if (el) initStoryVideo(el);
+    });
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "GA Story Video",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See how it is made" },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Muted by default — tap Unmute anytime for sound." },
+    { "type": "video", "id": "shopify_video", "label": "Shopify-hosted video (preferred for instant sound toggle)" },
+    { "type": "text", "id": "video_id", "label": "Or YouTube video ID", "default": "jLSVeNXRaRs" },
+    { "type": "image_picker", "id": "poster", "label": "Poster image (shown before video loads)" },
+    { "type": "text", "id": "caption", "label": "Caption (optional)" }
+  ],
+  "presets": [{ "name": "GA Story Video" }]
+}
+{% endschema %}

@@ -1,27 +1,78 @@
-{% comment %} GA: Deodar story band with click-to-load YouTube facade (no eager iframe) {% endcomment %}
+{% comment %} GA: Deodar story band with scrollable image bar (CSS scroll-snap, desktop arrows & dots) {% endcomment %}
 {%- render 'ga-ridge', next_color: 'var(--ga-deodar)' -%}
-<section class="ga-story">
+<section class="ga-story" data-ga-story-gallery>
   <div class="ga-container ga-story__grid">
     <div class="ga-story__media">
       {%- assign story_alt = section.settings.heading -%}
-      {%- if section.settings.video_id != blank -%}
+      {%- assign slide_count = section.blocks.size -%}
+
+      {%- if slide_count > 1 -%}
         <button
           type="button"
-          class="ga-story__poster"
-          aria-label="Play story video: {{ story_alt | escape }}"
-          data-ga-yt-id="{{ section.settings.video_id | escape }}"
-          data-ga-yt-title="{{ story_alt | escape }}"
-          data-ga-yt-class="ga-story__iframe"
+          class="ga-story__arrow ga-story__arrow--prev"
+          aria-label="Previous image"
+          data-ga-story-prev
+          disabled
         >
-          {%- if section.settings.poster != blank -%}
-            {{ section.settings.poster | image_url: width: 900 | image_tag: width: 720, height: 900, loading: 'lazy', decoding: 'async', alt: story_alt }}
-          {%- else -%}
-            <img src="https://i.ytimg.com/vi/{{ section.settings.video_id | escape }}/hqdefault.jpg" width="480" height="360" loading="lazy" alt="{{ story_alt | escape }}">
-          {%- endif -%}
-          <span class="ga-story__play" aria-hidden="true">▶</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
         </button>
-      {%- elsif section.settings.poster != blank -%}
-        {{ section.settings.poster | image_url: width: 900 | image_tag: class: 'ga-story__static', width: 720, height: 900, loading: 'lazy', decoding: 'async', alt: story_alt }}
+      {%- endif -%}
+
+      <div class="ga-story__track" data-ga-story-track role="region" aria-label="{{ story_alt | escape }} photos">
+        {%- if slide_count > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.image != blank -%}
+              {%- assign img_alt = block.settings.alt | default: story_alt -%}
+              <figure class="ga-story__slide" {{ block.shopify_attributes }}>
+                {{ block.settings.image | image_url: width: 960 | image_tag:
+                  class: 'ga-story__img',
+                  widths: '400, 640, 800, 960',
+                  sizes: '(min-width: 990px) 42vw, 100vw',
+                  width: block.settings.image.width,
+                  height: block.settings.image.height,
+                  loading: 'lazy',
+                  decoding: 'async',
+                  alt: img_alt
+                }}
+              </figure>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- elsif section.settings.poster != blank -%}
+          <figure class="ga-story__slide">
+            {{ section.settings.poster | image_url: width: 960 | image_tag:
+              class: 'ga-story__img',
+              width: section.settings.poster.width,
+              height: section.settings.poster.height,
+              loading: 'lazy',
+              decoding: 'async',
+              alt: story_alt
+            }}
+          </figure>
+        {%- endif -%}
+      </div>
+
+      {%- if slide_count > 1 -%}
+        <button
+          type="button"
+          class="ga-story__arrow ga-story__arrow--next"
+          aria-label="Next image"
+          data-ga-story-next
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+
+        <div class="ga-story__dots" role="tablist" aria-label="Story photo pagination">
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="ga-story__dot{% if forloop.first %} is-active{% endif %}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-label="View photo {{ forloop.index }}"
+              data-ga-story-dot="{{ forloop.index0 }}"
+            ></button>
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
 
@@ -51,41 +102,60 @@
     gap: 28px;
     align-items: center;
   }
-  .ga-story__poster,
-  .ga-story__static,
-  .ga-story__iframe {
+  .ga-story__media {
     position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    border-radius: var(--ga-radius-card);
-    overflow: hidden;
-    border: 0;
-    padding: 0;
-    background: var(--ga-ink);
-    cursor: pointer;
+    min-width: 0;
   }
-  .ga-story__poster img,
-  .ga-story__static {
+  .ga-story__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    border-radius: var(--ga-radius-card);
+    scrollbar-width: none;
+    background: var(--ga-ink);
+  }
+  .ga-story__track::-webkit-scrollbar { display: none; }
+  .ga-story__slide {
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    overflow: hidden;
+    scroll-snap-align: start;
+    background: var(--ga-ink);
+  }
+  .ga-story__img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .ga-story__play {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 68px;
-    height: 68px;
-    border-radius: 50%;
-    background: var(--ga-geru);
-    color: var(--ga-white);
-    display: inline-flex;
-    align-items: center;
+  .ga-story__arrow {
+    display: none;
+  }
+  .ga-story__dots {
+    display: flex;
     justify-content: center;
-    font-size: 24px;
-    box-shadow: var(--ga-shadow-float);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .ga-story__dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ga-radius-chip);
+    background: var(--ga-border);
+    opacity: 0.45;
+    cursor: pointer;
+    transition: width 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+  }
+  .ga-story__dot.is-active {
+    width: 24px;
+    opacity: 1;
+    background: var(--ga-ghee);
   }
   .ga-story__title {
     color: var(--ga-ghee);
@@ -106,8 +176,101 @@
       grid-template-columns: 0.9fr 1.1fr;
       gap: 56px;
     }
+    .ga-story__arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 1.5px solid var(--ga-border);
+      border-radius: 50%;
+      background: var(--ga-chuna);
+      color: var(--ga-deodar);
+      box-shadow: var(--ga-shadow-float);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+    }
+    .ga-story__arrow--prev { left: 12px; }
+    .ga-story__arrow--next { right: 12px; }
+    .ga-story__arrow:hover:not(:disabled) {
+      background: var(--ga-geru);
+      border-color: var(--ga-geru);
+      color: var(--ga-white);
+      transform: translateY(-50%) scale(1.05);
+    }
+    .ga-story__arrow:focus-visible {
+      outline: 2px solid var(--ga-ghee);
+      outline-offset: 2px;
+    }
+    .ga-story__arrow:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
   }
 </style>
+
+<script>
+  (function () {
+    function initStoryGallery(root) {
+      if (!root || root.dataset.gaStoryInit === 'true') return;
+      root.dataset.gaStoryInit = 'true';
+
+      var track = root.querySelector('[data-ga-story-track]');
+      var prev = root.querySelector('[data-ga-story-prev]');
+      var next = root.querySelector('[data-ga-story-next]');
+      var dots = root.querySelectorAll('[data-ga-story-dot]');
+      if (!track || dots.length < 2) return;
+
+      function update() {
+        var w = Math.max(1, track.clientWidth);
+        var idx = Math.round(track.scrollLeft / w);
+        var max = track.scrollWidth - track.clientWidth;
+        if (prev) prev.disabled = track.scrollLeft <= 2;
+        if (next) next.disabled = track.scrollLeft >= max - 2;
+        dots.forEach(function (d, i) {
+          var active = i === idx;
+          d.classList.toggle('is-active', active);
+          d.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
+
+      if (prev) prev.addEventListener('click', function () {
+        track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+      });
+      if (next) next.addEventListener('click', function () {
+        track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+      });
+      dots.forEach(function (d) {
+        d.addEventListener('click', function () {
+          var i = parseInt(d.dataset.gaStoryDot, 10) || 0;
+          track.scrollTo({ left: track.clientWidth * i, behavior: 'smooth' });
+        });
+      });
+
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update, { passive: true });
+      update();
+    }
+
+    function initAll() {
+      document.querySelectorAll('[data-ga-story-gallery]').forEach(initStoryGallery);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll);
+    } else {
+      initAll();
+    }
+    document.addEventListener('shopify:section:load', function (e) {
+      var el = e.target && e.target.querySelector ? e.target.querySelector('[data-ga-story-gallery]') : null;
+      if (el) initStoryGallery(el);
+    });
+  })();
+</script>
 
 {% schema %}
 {
@@ -117,8 +280,17 @@
     { "type": "textarea", "id": "text", "label": "Story text", "default": "Ghar Aangan started with a simple promise: bring honest, traditionally made Uttarakhand kitchen staples straight to your home courtyard." },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Read our story" },
     { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "text", "id": "video_id", "label": "YouTube video ID", "default": "jLSVeNXRaRs" },
-    { "type": "image_picker", "id": "poster", "label": "Video poster image" }
+    { "type": "image_picker", "id": "poster", "label": "Fallback image (used if no image blocks added)" }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Story image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "alt", "label": "Image description (alt text)" }
+      ]
+    }
   ],
   "presets": [{ "name": "GA Story Band" }]
 }

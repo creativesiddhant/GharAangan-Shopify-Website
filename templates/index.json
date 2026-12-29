@@ -142,11 +142,31 @@
     },
     "ga_story": {
       "type": "ga-story",
+      "blocks": {
+        "img_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-08-21_at_2.49.14_AM_3.jpg",
+            "alt": "Ghar Aangan A2 desi Pahadi ghee in Uttarakhand courtyard"
+          }
+        }
+      },
+      "block_order": [
+        "img_1"
+      ],
       "settings": {
         "heading": "Back to the soil",
         "text": "Ghar Aangan started with a simple promise: bring honest, traditionally made Uttarakhand kitchen staples straight from our mountain community to your home courtyard.",
         "button_label": "Read our story",
         "button_link": "/pages/our-story",
+        "poster": "shopify://shop_images/WhatsApp_Image_2026-08-21_at_2.49.14_AM_3.jpg"
+      }
+    },
+    "ga_story_video": {
+      "type": "ga-story-video",
+      "settings": {
+        "heading": "From our courtyard to yours",
+        "subtext": "Muted by default — tap Unmute anytime for sound.",
         "video_id": "jLSVeNXRaRs",
         "poster": "shopify://shop_images/WhatsApp_Image_2026-08-21_at_2.49.14_AM_3.jpg"
       }
@@ -413,6 +433,7 @@
     "ga_category_row",
     "ga_product_tabs",
     "ga_story",
+    "ga_story_video",
     "ga_bestsellers",
     "ga_process",
     "ga_proof",
