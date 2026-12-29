@@ -5,16 +5,20 @@
 
 .ga-pdp {
   padding-block: 16px 48px;
+  overflow-x: clip;
 }
 
 .ga-pdp__grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 
 /* Gallery */
 .ga-pdp__gallery-wrap {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .ga-pdp__gallery {
@@ -27,6 +31,7 @@
   background: var(--ga-chuna);
   border: 1px solid var(--ga-border);
   scrollbar-width: none;
+  max-width: 100%;
 }
 
 .ga-pdp__gallery::-webkit-scrollbar { display: none; }
@@ -47,19 +52,24 @@
 .ga-pdp__counter {
   position: absolute;
   right: 12px;
-  bottom: 12px;
+  bottom: 86px;
+  z-index: 2;
   background: rgba(36, 26, 16, 0.78);
   color: var(--ga-white);
   font-size: 13px;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: var(--ga-radius-chip);
+  pointer-events: none;
 }
 
 .ga-pdp__thumbs {
   display: flex;
   gap: 8px;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
   margin-top: 10px;
   padding-bottom: 4px;
   scrollbar-width: none;
@@ -76,6 +86,7 @@
   overflow: hidden;
   background: var(--ga-chuna);
   cursor: pointer;
+  scroll-snap-align: start;
 }
 
 .ga-pdp__thumb.is-active {
@@ -93,6 +104,7 @@
 .ga-pdp__info {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 14px;
 }
 
