@@ -174,11 +174,67 @@
             "question": "Should I keep ghee in the fridge?",
             "answer": "No. Store tightly sealed in a cool, dry place away from sunlight and always use a dry spoon."
           }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the shelf life of Ghar Aangan Ghee?",
+            "answer": "Pure wood-fired Bilona ghee is highly stable and lasts 12–18 months at room temperature. Always store in a cool, dry place and use a clean, dry spoon."
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "question": "Why do we see Jersey or different cow breeds in your videos? Does breed define A1 or A2?",
+            "answer": "A1 or A2 status is determined by the beta-casein protein genetics in milk, not by cattle breed alone. We work directly with Uttarakhand farmers rearing Badri cattle, local Pahadi cattle, and other breeds including Jersey, batch-testing for verified A2 beta-casein."
+          }
+        },
+        "q5": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the traditional Bilona churning process?",
+            "answer": "First, A2 milk is boiled slowly over firewood. Second, it is cultured overnight into curd in earthen pots. Third, the curd is churned back-and-forth using a wooden whisk (Bilona) to extract butter. Fourth, the butter is slowly simmered over firewood into golden granular ghee."
+          }
+        },
+        "q6": {
+          "type": "faq",
+          "settings": {
+            "question": "Why does the color or aroma vary slightly between jars?",
+            "answer": "Our ghee is made in small batches. Natural variations in color and aroma occur depending on the seasonal pasture diet of the cattle."
+          }
+        },
+        "q7": {
+          "type": "faq",
+          "settings": {
+            "question": "Can this ghee be used for high-heat cooking?",
+            "answer": "Yes. Pure ghee has a high smoke point of approximately 250°C (482°F), making it well suited for everyday Indian cooking, tadka, and roasting."
+          }
+        },
+        "q8": {
+          "type": "faq",
+          "settings": {
+            "question": "What packaging do you use and what if a glass jar arrives damaged?",
+            "answer": "Our 550 ml, 1 L, and 2 L packs use protective cushioned glass jars; our 5 L pack uses a steel Dolchi. If a jar arrives damaged, do not consume it—share clear photos or an unboxing video on WhatsApp (+91 90272 48335) for a prompt replacement or refund."
+          }
+        },
+        "q9": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Cash on Delivery (COD) available and how fast is delivery?",
+            "answer": "We dispatch orders within 24 hours. Prepaid orders ship free across India in 5–6 business days. COD is available on 550 ml and 1 L packs (7–10 business days, ₹100 handling fee); 2 L and 5 L packs are Prepaid Only."
+          }
         }
       },
       "block_order": [
         "q1",
-        "q2"
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q9"
       ],
       "settings": {
         "heading": "Ask before you buy",
