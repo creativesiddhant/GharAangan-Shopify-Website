@@ -65,6 +65,7 @@
         "c_honey": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/file_00000000f1349211a9df505334a7b4cb.png",
             "label": "Honey",
             "link": "shopify://products/pahadi-honey-500g"
           }
@@ -72,6 +73,7 @@
         "c_dals": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/file_0000000012b89208a5e1d727b99340bf.png",
             "label": "Dals",
             "link": "shopify://products/pahadi-rajma-kidney-beans"
           }
@@ -79,6 +81,7 @@
         "c_loon": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/file_00000000dbdc9208a0a64a1c92efee62.png",
             "label": "Loon",
             "link": "shopify://products/pahadi-pisyu-loon-trio-combo-pack-300g"
           }
@@ -86,6 +89,7 @@
         "c_atta": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/file_00000000baa092089f79e9c63f8f1f74.png",
             "label": "Atta",
             "link": "shopify://products/pahadi-mandua-ka-aata-ragi"
           }
