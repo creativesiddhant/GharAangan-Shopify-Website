@@ -1,0 +1,423 @@
+{% comment %} GA: Custom Search Results page using ga-card-product & Ghar Aangan design system {% endcomment %}
+{%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+
+<section class="ga-section ga-search">
+  <div class="ga-container">
+    {%- if search.performed -%}
+      {%- assign search_heading = 'Search results' -%}
+      {%- capture search_sub -%}{{ search.results_count }} {% if search.results_count == 1 %}result{% else %}results{% endif %} for "{{ search.terms | escape }}"{%- endcapture -%}
+      {%- render 'ga-heading', heading: search_heading, subtext: search_sub, tag: 'h1' -%}
+    {%- else -%}
+      {%- render 'ga-heading',
+        heading: section.settings.heading,
+        subtext: section.settings.subtext,
+        tag: 'h1'
+      -%}
+    {%- endif -%}
+
+    <!-- Custom Rounded Search Bar -->
+    <form action="{{ routes.search_url }}" method="get" role="search" class="ga-search__form">
+      <label for="GaSearchInput" class="visually-hidden">Search products</label>
+      <div class="ga-search__bar">
+        <svg class="ga-search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input
+          id="GaSearchInput"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ section.settings.placeholder | default: 'Search ghee, honey, dals, loon, atta...' | escape }}"
+          class="ga-search__input"
+        >
+        <input type="hidden" name="options[prefix]" value="last">
+        {%- if search.terms != blank -%}
+          <a href="{{ routes.search_url }}" class="ga-search__clear" aria-label="Clear search">×</a>
+        {%- endif -%}
+        <button type="submit" class="ga-search__submit">Search</button>
+      </div>
+    </form>
+
+    <!-- Quick Search Chips -->
+    <div class="ga-search__chips" aria-label="Popular searches">
+      {%- assign quick_terms = section.settings.quick_terms | default: 'Ghee, Honey, Rajma, Pisyu Loon, Mandua Atta' | split: ',' -%}
+      {%- for term in quick_terms -%}
+        {%- assign clean_term = term | strip -%}
+        {%- if clean_term != blank -%}
+          <a
+            href="{{ routes.search_url }}?q={{ clean_term | url_encode }}&options%5Bprefix%5D=last"
+            class="ga-search__chip{% if search.terms == clean_term %} is-active{% endif %}"
+          >{{ clean_term | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if search.performed -%}
+      {%- paginate search.results by section.settings.per_page -%}
+        {%- if search.results_count > 0 -%}
+          <!-- Toolbar: Count + Sort -->
+          <div class="ga-search__toolbar">
+            <p class="ga-search__count">
+              Showing <strong>{{ search.results.size }}</strong> of <strong>{{ search.results_count }}</strong> results
+            </p>
+            <div class="ga-search__sort-wrap">
+              <label for="GaSearchSort">Sort by</label>
+              <select
+                id="GaSearchSort"
+                class="ga-search__sort"
+                onchange="var u=new URL(window.location.href);u.searchParams.set('sort_by',this.value);u.searchParams.delete('page');window.location.href=u.toString();"
+              >
+                {%- for opt in search.sort_options -%}
+                  <option value="{{ opt.value }}"{% if opt.value == sort_by %} selected{% endif %}>{{ opt.name | escape }}</option>
+                {%- endfor -%}
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Results Grid (using GA Product Cards!) -->
+          {%- assign prod_results = search.results | where: 'object_type', 'product' -%}
+          {%- if prod_results.size > 0 -%}
+            <div class="ga-search__grid">
+              {%- for item in prod_results -%}
+                {%- render 'ga-card-product', product: item, lazy: false -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          <!-- Matching Pages & Articles -->
+          {%- assign other_count = 0 -%}
+          {%- capture other_items -%}
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'page' or item.object_type == 'article' -%}
+                {%- assign other_count = other_count | plus: 1 -%}
+                <a href="{{ item.url }}" class="ga-search__other-card">
+                  <span class="ga-search__other-tag">{{ item.object_type | capitalize }}</span>
+                  <h3 class="ga-search__other-title">{{ item.title | escape }}</h3>
+                  {%- if item.content != blank -%}
+                    <p class="ga-search__other-excerpt">{{ item.content | strip_html | truncate: 110 }}</p>
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+
+          {%- if other_count > 0 -%}
+            <div class="ga-search__others">
+              <h2 class="ga-search__others-heading">Related pages &amp; stories</h2>
+              <div class="ga-search__others-grid">{{ other_items }}</div>
+            </div>
+          {%- endif -%}
+
+          <!-- Pagination -->
+          {%- if paginate.pages > 1 -%}
+            <nav class="ga-search__pagination" aria-label="Search pagination">
+              {%- if paginate.previous -%}
+                <a href="{{ paginate.previous.url }}" class="ga-search__page-btn">← Previous</a>
+              {%- endif -%}
+              <span class="ga-search__page-info">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+              {%- if paginate.next -%}
+                <a href="{{ paginate.next.url }}" class="ga-search__page-btn">Next →</a>
+              {%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- else -%}
+          <!-- Empty Search State -->
+          <div class="ga-search__empty">
+            <h2>No results found for "{{ search.terms | escape }}"</h2>
+            <p>Check your spelling or try a popular search like Ghee, Honey, Rajma, Pisyu Loon, or Mandua Atta.</p>
+            <a href="{{ routes.all_products_collection_url }}" class="ga-btn ga-btn--auto">Browse all products</a>
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+
+    <!-- Popular Products Fallback when no search or 0 results -->
+    {%- if search.performed == false or search.results_count == 0 -%}
+      {%- assign rec_col = collections.all -%}
+      {%- if rec_col != blank and rec_col.products.size > 0 -%}
+        <div class="ga-search__popular">
+          {%- render 'ga-heading', heading: 'Popular from our Pahadi kitchen' -%}
+          <div class="ga-search__grid">
+            {%- for p in rec_col.products limit: 8 -%}
+              {%- render 'ga-card-product', product: p, lazy: true -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .ga-search {
+    background-color: var(--ga-biswar);
+    padding-top: 36px;
+  }
+  .ga-search__form {
+    max-width: 680px;
+    margin: 0 auto 16px;
+  }
+  .ga-search__bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 4px 4px 4px 16px;
+    border: 1.5px solid var(--ga-border);
+    border-radius: var(--ga-radius-chip);
+    background: var(--ga-chuna);
+    box-shadow: 0 4px 16px rgba(36, 26, 16, 0.05);
+    transition: border-color 0.15s ease;
+  }
+  .ga-search__bar:focus-within {
+    border-color: var(--ga-deodar);
+    outline: 3px solid var(--ga-neela);
+    outline-offset: 2px;
+  }
+  .ga-search__icon {
+    flex: 0 0 auto;
+    color: var(--ga-deodar);
+  }
+  .ga-search__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ga-ink);
+    font-family: var(--ga-font-body);
+    font-size: 16px;
+    outline: none;
+  }
+  .ga-search__clear {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--ga-biswar);
+    color: var(--ga-ink);
+    text-decoration: none;
+    font-size: 20px;
+    line-height: 1;
+  }
+  .ga-search__clear:hover {
+    background: var(--ga-border);
+  }
+  .ga-search__submit {
+    flex: 0 0 auto;
+    min-height: 46px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: var(--ga-radius-chip);
+    background: var(--ga-geru);
+    color: var(--ga-white);
+    font-family: var(--ga-font-body);
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .ga-search__submit:hover {
+    background: var(--ga-geru-dark);
+  }
+  .ga-search__chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .ga-search__chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: var(--ga-radius-chip);
+    border: 1px solid var(--ga-border);
+    background: var(--ga-chuna);
+    color: var(--ga-deodar);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .ga-search__chip:hover,
+  .ga-search__chip.is-active {
+    background: var(--ga-geru);
+    border-color: var(--ga-geru);
+    color: var(--ga-white);
+  }
+  .ga-search__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border: 1px solid var(--ga-border);
+    border-radius: 14px;
+    background: var(--ga-chuna);
+  }
+  .ga-search__count {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ga-ink);
+  }
+  .ga-search__sort-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ga-deodar);
+  }
+  .ga-search__sort {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--ga-border);
+    border-radius: var(--ga-radius-chip);
+    background: var(--ga-biswar);
+    color: var(--ga-ink);
+    font-family: var(--ga-font-body);
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ga-search__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media screen and (min-width: 750px) {
+    .ga-search__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+  @media screen and (min-width: 990px) {
+    .ga-search__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .ga-search__others {
+    margin-top: 40px;
+  }
+  .ga-search__others-heading {
+    margin: 0 0 14px;
+    font-family: var(--ga-font-heading);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ga-deodar);
+  }
+  .ga-search__others-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media screen and (min-width: 750px) {
+    .ga-search__others-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .ga-search__other-card {
+    display: block;
+    padding: 18px 20px;
+    border: 1px solid var(--ga-border);
+    border-radius: 14px;
+    background: var(--ga-chuna);
+    text-decoration: none;
+    color: var(--ga-ink);
+  }
+  .ga-search__other-card:hover {
+    border-color: var(--ga-geru);
+  }
+  .ga-search__other-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: var(--ga-radius-chip);
+    background: var(--ga-biswar);
+    border: 1px solid var(--ga-border);
+    color: var(--ga-deodar);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .ga-search__other-title {
+    margin: 0 0 6px;
+    font-family: var(--ga-font-heading);
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ga-deodar);
+  }
+  .ga-search__other-excerpt {
+    margin: 0;
+    font-size: 14.5px;
+    color: #5b4d3e;
+  }
+  .ga-search__empty {
+    text-align: center;
+    padding: 48px 20px;
+    background: var(--ga-chuna);
+    border: 1px solid var(--ga-border);
+    border-radius: 18px;
+  }
+  .ga-search__empty h2 {
+    margin: 0 0 8px;
+    font-family: var(--ga-font-heading);
+    font-size: 26px;
+    color: var(--ga-deodar);
+  }
+  .ga-search__empty p {
+    margin: 0 auto 20px;
+    max-width: 44ch;
+    color: #5b4d3e;
+  }
+  .ga-search__popular {
+    margin-top: 48px;
+  }
+  .ga-search__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .ga-search__page-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: var(--ga-radius-chip);
+    border: 1.5px solid var(--ga-geru);
+    background: var(--ga-chuna);
+    color: var(--ga-geru);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ga-search__page-btn:hover {
+    background: var(--ga-geru);
+    color: var(--ga-white);
+  }
+  .ga-search__page-info {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ga-deodar);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Search Page",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Default heading", "default": "Search our Pahadi pantry" },
+    { "type": "text", "id": "subtext", "label": "Default subtext", "default": "Find pure A2 bilona ghee, mountain honey, heirloom dals, pisyu loon, and mandua atta." },
+    { "type": "text", "id": "placeholder", "label": "Search placeholder", "default": "Search ghee, honey, dals, loon, atta..." },
+    { "type": "text", "id": "quick_terms", "label": "Quick search terms (comma separated)", "default": "Ghee, Honey, Rajma, Pisyu Loon, Mandua Atta" },
+    { "type": "range", "id": "per_page", "label": "Results per page", "min": 8, "max": 24, "step": 4, "default": 12 }
+  ]
+}
+{% endschema %}
