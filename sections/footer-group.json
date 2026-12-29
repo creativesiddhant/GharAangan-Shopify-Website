@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "t:sections.footer.name",
   "type": "footer",
@@ -7,23 +16,40 @@
       "blocks": {
         "col_help": {
           "type": "menu_col",
-          "settings": { "heading": "Help & Support", "menu": "footer-menu-help", "fallback_group": "support" }
+          "settings": {
+            "heading": "Help & Support",
+            "menu": "help-support",
+            "fallback_group": "none"
+          }
         },
         "col_useful": {
           "type": "menu_col",
-          "settings": { "heading": "Explore Ghar Aangan", "menu": "useful-links", "fallback_group": "explore" }
+          "settings": {
+            "heading": "Explore Ghar Aangan",
+            "menu": "explore-ghar-aangan",
+            "fallback_group": "none"
+          }
         },
         "col_shop": {
           "type": "menu_col",
-          "settings": { "heading": "Shop", "menu": "main-menu", "fallback_group": "shop" }
+          "settings": {
+            "heading": "Shop",
+            "menu": "shop-footer",
+            "fallback_group": "none"
+          }
         }
       },
-      "block_order": ["col_help", "col_useful", "col_shop"],
+      "block_order": [
+        "col_help",
+        "col_useful",
+        "col_shop"
+      ],
       "settings": {
         "address": "Rajeev Nagar-1, Bindukhatta, Lalkuan, Nainital, Uttarakhand 262402",
         "phone": "+91 90272 48335",
         "email": "gharaanganmani@gmail.com",
         "fssai": "22626041000048",
+        "hours": "",
         "instagram_url": "https://www.instagram.com/officialgharaangan/",
         "youtube_url": "https://www.youtube.com/@OfficialGharAangan"
       }
