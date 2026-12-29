@@ -489,14 +489,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   min-height: 44px;
   padding: 10px 4px;
   border-bottom: 1px solid var(--ga-border);
   text-decoration: none;
   color: var(--ga-ink);
-  font-size: 13.5px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 1.35;
   transition: color 0.16s ease;
 }
 
@@ -507,6 +507,9 @@
 
 .ga-pdp__intl-main {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
 .ga-pdp__intl-main strong {
@@ -515,25 +518,15 @@
 }
 
 .ga-pdp__intl-sep {
-  margin-inline: 5px;
+  display: none;
+  margin-inline: 6px;
   opacity: 0.5;
 }
 
 .ga-pdp__intl-sub {
   color: var(--ga-ink);
   opacity: 0.78;
-}
-
-.ga-pdp__intl-line {
-  display: block;
-}
-
-.ga-pdp__intl-countries {
-  display: none;
-  margin-top: 2px;
-  font-size: 13px;
-  color: var(--ga-ink);
-  opacity: 0.68;
+  white-space: nowrap;
 }
 
 .ga-pdp__intl-arrow {
@@ -547,8 +540,12 @@
   .ga-pdp__intl {
     font-size: 14px;
   }
-  .ga-pdp__intl-countries {
-    display: block;
+  .ga-pdp__intl-main {
+    flex-direction: row;
+    align-items: center;
+  }
+  .ga-pdp__intl-sep {
+    display: inline;
   }
 }
 
