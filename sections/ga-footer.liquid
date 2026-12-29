@@ -23,28 +23,31 @@
                 <span class="ga-footer__acc-icon" aria-hidden="true"></span>
               </summary>
               <ul class="ga-footer__list">
+                {%- assign ga_urls = ',' -%}
                 {%- if block.settings.menu != blank and block.settings.menu.links.size > 0 -%}
                   {%- for link in block.settings.menu.links -%}
+                    {%- assign ga_urls = ga_urls | append: link.url | append: ',' -%}
                     <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
                   {%- endfor -%}
-                {%- elsif block.settings.fallback_group == 'support' -%}
-                  <li><a href="/pages/frequently-asked-questions">Frequently Asked Questions</a></li>
-                  <li><a href="/pages/shipping-delivery">Shipping &amp; Delivery</a></li>
-                  <li><a href="/pages/refund-return-policies">Refund &amp; Return Policies</a></li>
-                  <li><a href="/pages/contact">Contact</a></li>
+                {%- endif -%}
+
+                {%- if block.settings.fallback_group == 'support' -%}
+                  {%- unless ga_urls contains '/pages/frequently-asked-questions,' -%}<li><a href="/pages/frequently-asked-questions">Frequently Asked Questions</a></li>{%- endunless -%}
+                  {%- unless ga_urls contains '/pages/shipping-delivery,' -%}<li><a href="/pages/shipping-delivery">Shipping &amp; Delivery</a></li>{%- endunless -%}
+                  {%- unless ga_urls contains '/pages/refund-return-policies,' -%}<li><a href="/pages/refund-return-policies">Refund &amp; Return Policies</a></li>{%- endunless -%}
+                  {%- unless ga_urls contains '/pages/contact,' -%}<li><a href="/pages/contact">Contact</a></li>{%- endunless -%}
                 {%- elsif block.settings.fallback_group == 'explore' -%}
-                  <li><a href="{{ routes.root_url }}">Home</a></li>
-                  <li><a href="/pages/our-story">Our Story &amp; Roots</a></li>
-                  <li><a href="/pages/the-bilona-method">The 5-Step Bilona Method</a></li>
-                  <li><a href="/pages/mountain-cooperatives">Mountain Cooperatives</a></li>
-                  <li><a href="/pages/purity-lab-reports">Purity Lab Reports</a></li>
+                  {%- unless ga_urls contains '/pages/our-story,' -%}<li><a href="/pages/our-story">Our Story &amp; Roots</a></li>{%- endunless -%}
+                  {%- unless ga_urls contains '/pages/the-bilona-method,' -%}<li><a href="/pages/the-bilona-method">The 5-Step Bilona Method</a></li>{%- endunless -%}
+                  {%- unless ga_urls contains '/pages/mountain-cooperatives,' -%}<li><a href="/pages/mountain-cooperatives">Mountain Cooperatives</a></li>{%- endunless -%}
+                  {%- unless ga_urls contains '/pages/purity-lab-reports,' -%}<li><a href="/pages/purity-lab-reports">Purity Lab Reports</a></li>{%- endunless -%}
                 {%- elsif block.settings.fallback_group == 'shop' -%}
-                  <li><a href="{{ routes.all_products_collection_url }}">Shop All Products</a></li>
-                  <li><a href="/products/a2-desi-pahadi-ghee-1l">A2 Desi Pahadi Ghee</a></li>
-                  <li><a href="/products/pahadi-honey-500g">Pahadi Honey</a></li>
-                  <li><a href="/products/pahadi-rajma-kidney-beans">Dals &amp; Pulses</a></li>
-                  <li><a href="/products/pahadi-pisyu-loon-trio-combo-pack-300g">Pisyu Loon</a></li>
-                  <li><a href="/products/pahadi-mandua-ka-aata-ragi">Mandua Atta</a></li>
+                  {%- unless ga_urls contains '/collections/all,' -%}<li><a href="{{ routes.all_products_collection_url }}">Shop All Products</a></li>{%- endunless -%}
+                  {%- unless ga_urls contains '/products/a2-desi-pahadi-ghee-1l,' -%}<li><a href="/products/a2-desi-pahadi-ghee-1l">A2 Desi Pahadi Ghee</a></li>{%- endunless -%}
+                  {%- unless ga_urls contains '/products/pahadi-honey-500g,' -%}<li><a href="/products/pahadi-honey-500g">Pahadi Honey</a></li>{%- endunless -%}
+                  {%- unless ga_urls contains '/products/pahadi-rajma-kidney-beans,' -%}<li><a href="/products/pahadi-rajma-kidney-beans">Dals &amp; Pulses</a></li>{%- endunless -%}
+                  {%- unless ga_urls contains '/products/pahadi-pisyu-loon-trio-combo-pack-300g,' -%}<li><a href="/products/pahadi-pisyu-loon-trio-combo-pack-300g">Pisyu Loon</a></li>{%- endunless -%}
+                  {%- unless ga_urls contains '/products/pahadi-mandua-ka-aata-ragi,' -%}<li><a href="/products/pahadi-mandua-ka-aata-ragi">Mandua Atta</a></li>{%- endunless -%}
                 {%- endif -%}
               </ul>
             </details>

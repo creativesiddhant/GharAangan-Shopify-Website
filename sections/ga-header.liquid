@@ -131,7 +131,7 @@
     {%- endif -%}
 
     <nav class="ga-drawer__links" aria-label="Mobile navigation">
-      {%- assign drawer_menu = section.settings.mobile_menu | default: section.settings.menu -%}
+      {%- assign drawer_menu = section.settings.mobile_menu -%}
       {%- if drawer_menu != blank and drawer_menu.links.size > 0 -%}
         {%- for link in drawer_menu.links -%}
           <a href="{{ link.url }}" class="ga-drawer__link"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
