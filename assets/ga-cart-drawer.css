@@ -35,20 +35,24 @@ cart-drawer.is-empty .drawer__header {
   display: flex;
 }
 
-.ga-cd-head {
+cart-drawer .ga-cd-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
   padding: 18px 20px;
   background: var(--ga-chuna);
   border-bottom: 1px solid var(--ga-border);
   flex: 0 0 auto;
 }
 
-.ga-cd-head__title-wrap {
+cart-drawer .ga-cd-head__title-wrap {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .ga-cd-head__title {
@@ -75,8 +79,12 @@ cart-drawer.is-empty .drawer__header {
   font-weight: 700;
 }
 
-.ga-cd-close {
-  position: static;
+cart-drawer .ga-cd-close {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  margin: 0 !important;
+  flex: 0 0 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
