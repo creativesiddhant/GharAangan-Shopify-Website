@@ -244,6 +244,26 @@
         </div>
       {%- endif -%}
 
+      <!-- Automatic Loon / Salt Offer Strip (editable in Theme Editor) -->
+      {%- liquid
+        assign p_handle_lc = product.handle | downcase
+        assign p_title_lc = product.title | downcase
+        assign p_type_lc = product.type | downcase
+        assign is_loon_product = false
+        if p_handle_lc contains 'loon' or p_title_lc contains 'loon' or p_type_lc contains 'loon' or p_type_lc contains 'salt' or p_title_lc contains 'salt'
+          assign is_loon_product = true
+        endif
+      -%}
+      {%- if is_loon_product and section.settings.loon_offer_text != blank -%}
+        <div class="ga-pdp__auto-offer" role="note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+          <span><strong>Offer:</strong> {{ section.settings.loon_offer_text | escape }}</span>
+        </div>
+      {%- endif -%}
+
       <!-- Optional Offer / Coupon Box -->
       {%- if section.settings.offer_text != blank and section.settings.offer_code != blank -%}
         <div class="ga-pdp__offer-box">
@@ -549,7 +569,8 @@
     { "type": "text", "id": "delivery_note", "label": "Delivery estimate (owner confirmed)" },
     { "type": "text", "id": "shipping_returns_text", "label": "Shipping & returns summary" },
     { "type": "text", "id": "offer_text", "label": "Offer box headline (leave blank to hide)" },
-    { "type": "text", "id": "offer_code", "label": "Offer coupon code (leave blank to hide)" }
+    { "type": "text", "id": "offer_code", "label": "Offer coupon code (leave blank to hide)" },
+    { "type": "text", "id": "loon_offer_text", "label": "Automatic Loon/Salt offer text (leave blank to hide)", "default": "Save ₹50 OFF automatically on orders of ₹300 or more (applied in cart, once per order)." }
   ],
   "presets": [{ "name": "GA Main Product" }]
 }

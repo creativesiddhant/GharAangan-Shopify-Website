@@ -254,6 +254,27 @@
   cursor: pointer;
 }
 
+/* Automatic Loon / Salt Offer Strip */
+.ga-pdp__auto-offer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(63, 122, 58, 0.1);
+  border: 1px dashed rgba(63, 122, 58, 0.45);
+  color: var(--ga-deodar);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.ga-pdp__auto-offer svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--ga-leaf);
+}
+
 .ga-pdp__pack:hover {
   border-color: var(--ga-deodar);
   transform: translateY(-1px);
