@@ -263,27 +263,16 @@
 
       {%- render 'ga-trust-row' -%}
 
-      <!-- International Delivery Callout -->
-      <div class="ga-pdp__intl" aria-label="International delivery availability">
-        <div class="ga-pdp__intl-head">
-          <span class="ga-pdp__intl-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-            </svg>
-          </span>
-          <strong class="ga-pdp__intl-title">International delivery available</strong>
-          <a href="/pages/shipping-delivery#international-shipping" class="ga-pdp__intl-link">Details →</a>
-        </div>
-        <div class="ga-pdp__intl-chips">
-          <span class="ga-pdp__intl-chip">USA</span>
-          <span class="ga-pdp__intl-chip">UAE</span>
-          <span class="ga-pdp__intl-chip">Australia</span>
-          <span class="ga-pdp__intl-chip">Saudi Arabia</span>
-          <span class="ga-pdp__intl-chip">Singapore</span>
-        </div>
-      </div>
+      <!-- Quiet Pan-India + International Delivery Link (reassures Indian buyers first) -->
+      <a href="/pages/shipping-delivery#international-shipping" class="ga-pdp__intl">
+        <span class="ga-pdp__intl-main">
+          <strong>Pan-India delivery</strong>
+          <span class="ga-pdp__intl-sep" aria-hidden="true">·</span>
+          <span class="ga-pdp__intl-sub ga-pdp__intl-sub--mb">International delivery also available</span>
+          <span class="ga-pdp__intl-sub ga-pdp__intl-sub--dk">International delivery also available (USA, UAE, Australia, Saudi Arabia &amp; Singapore)</span>
+        </span>
+        <span class="ga-pdp__intl-arrow" aria-hidden="true">→</span>
+      </a>
 
       <!-- Information Accordions -->
       <div class="ga-pdp__accordions">

@@ -484,74 +484,67 @@
   }
 }
 
-/* International Delivery Callout (below trust row, above Description) */
+/* Quiet Pan-India + International Delivery Link (below trust row, above Description) */
 .ga-pdp__intl {
-  margin-top: 12px;
-  padding: 12px 14px;
-  background: var(--ga-chuna);
-  border: 1px solid var(--ga-border);
-  border-left: 3px solid var(--ga-neela);
-  border-radius: var(--ga-radius-card);
-}
-
-.ga-pdp__intl-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.ga-pdp__intl-icon {
-  flex: 0 0 28px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(47, 93, 124, 0.12);
-  color: var(--ga-neela);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.ga-pdp__intl-title {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-family: var(--ga-font-heading);
-  font-size: 14.5px;
-  font-weight: 800;
-  color: var(--ga-deodar);
-  line-height: 1.2;
-}
-
-.ga-pdp__intl-link {
-  flex: 0 0 auto;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ga-geru);
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--ga-border);
   text-decoration: none;
-  white-space: nowrap;
-}
-
-.ga-pdp__intl-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.ga-pdp__intl-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.ga-pdp__intl-chip {
-  padding: 2px 9px;
-  border-radius: var(--ga-radius-chip);
-  background: var(--ga-biswar);
-  border: 1px solid var(--ga-border);
-  color: var(--ga-deodar);
-  font-size: 12.5px;
-  font-weight: 700;
+  color: var(--ga-ink);
+  font-size: 13.5px;
   line-height: 1.4;
+  transition: color 0.16s ease;
+}
+
+.ga-pdp__intl:hover .ga-pdp__intl-arrow {
+  transform: translateX(3px);
+  color: var(--ga-geru);
+}
+
+.ga-pdp__intl-main {
+  min-width: 0;
+}
+
+.ga-pdp__intl-main strong {
+  color: var(--ga-deodar);
+  font-weight: 700;
+}
+
+.ga-pdp__intl-sep {
+  margin-inline: 5px;
+  opacity: 0.5;
+}
+
+.ga-pdp__intl-sub {
+  color: var(--ga-ink);
+  opacity: 0.78;
+}
+
+.ga-pdp__intl-sub--dk {
+  display: none;
+}
+
+.ga-pdp__intl-arrow {
+  flex: 0 0 auto;
+  color: var(--ga-geru);
+  font-weight: 700;
+  transition: transform 0.16s ease;
+}
+
+@media screen and (min-width: 750px) {
+  .ga-pdp__intl {
+    font-size: 14px;
+  }
+  .ga-pdp__intl-sub--mb {
+    display: none;
+  }
+  .ga-pdp__intl-sub--dk {
+    display: inline;
+  }
 }
 
 /* Accordions */
