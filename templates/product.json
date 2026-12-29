@@ -193,8 +193,8 @@
         "limit": 8
       }
     },
-    "179856046320b3e968": {
-      "type": "apps",
+    "ga_community": {
+      "type": "ga-community",
       "blocks": {
         "instafeed_app_block_gdEUUE": {
           "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
@@ -208,7 +208,7 @@
             "instafeed_margin_sides": 0,
             "show_instagram_link": false,
             "link_alignment": "left",
-            "link_color": "#000000",
+            "link_color": "#1F3D2B",
             "background_color": "",
             "feed_id": "",
             "html_area": ""
@@ -219,7 +219,10 @@
         "instafeed_app_block_gdEUUE"
       ],
       "settings": {
-        "include_margins": true
+        "heading": "Inside our courtyard",
+        "subtext": "Everyday pours, harvests, and kitchen stories from Uttarakhand.",
+        "handle": "@officialgharaangan",
+        "profile_url": "https://www.instagram.com/officialgharaangan/"
       }
     }
   },
@@ -232,6 +235,6 @@
     "ga_reviews",
     "ga_faq",
     "ga_bestsellers",
-    "179856046320b3e968"
+    "ga_community"
   ]
 }

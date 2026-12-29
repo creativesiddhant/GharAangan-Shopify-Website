@@ -358,43 +358,31 @@
     "ga_community": {
       "type": "ga-community",
       "blocks": {
-        "i1": {
-          "type": "tile",
+        "instafeed_app_block_ye7zRV": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
           "settings": {
-            "link": "",
-            "alt": "Ghar Aangan on Instagram"
-          }
-        },
-        "i2": {
-          "type": "tile",
-          "settings": {
-            "link": "",
-            "alt": "Ghar Aangan Pahadi harvest"
-          }
-        },
-        "i3": {
-          "type": "tile",
-          "settings": {
-            "link": "",
-            "alt": "Ghar Aangan bilona ghee"
-          }
-        },
-        "i4": {
-          "type": "tile",
-          "settings": {
-            "link": "",
-            "alt": "Ghar Aangan Uttarakhand kitchen"
+            "title": "",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#1F3D2B",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
           }
         }
       },
       "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4"
+        "instafeed_app_block_ye7zRV"
       ],
       "settings": {
         "heading": "From our courtyard",
+        "subtext": "Fresh pours, village harvests, and daily moments from Uttarakhand.",
         "handle": "@officialgharaangan",
         "profile_url": "https://www.instagram.com/officialgharaangan/"
       }
@@ -457,35 +445,6 @@
         "heading": "Ask before you buy",
         "output_schema": true
       }
-    },
-    "17985604045879f9a1": {
-      "type": "apps",
-      "blocks": {
-        "instafeed_app_block_ye7zRV": {
-          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
-          "settings": {
-            "title": "",
-            "title_color": "",
-            "title_size_v2": 0,
-            "alignment": "center",
-            "instafeed_margin_top": 0,
-            "instafeed_margin_bottom": 0,
-            "instafeed_margin_sides": 0,
-            "show_instagram_link": false,
-            "link_alignment": "left",
-            "link_color": "#000000",
-            "background_color": "",
-            "feed_id": "",
-            "html_area": ""
-          }
-        }
-      },
-      "block_order": [
-        "instafeed_app_block_ye7zRV"
-      ],
-      "settings": {
-        "include_margins": true
-      }
     }
   },
   "order": [
@@ -499,7 +458,6 @@
     "ga_proof",
     "ga_video_reviews",
     "ga_community",
-    "ga_faq",
-    "17985604045879f9a1"
+    "ga_faq"
   ]
 }
