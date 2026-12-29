@@ -84,27 +84,31 @@
     } catch (_) {}
   }
 
-  function addVariantToCart(variantId, btn, errEl, openDrawer) {
+  function addVariantToCart(variantId, btn, errEl, openDrawer, imgEl, showToast) {
+    if (window.GaAtc) {
+      return window.GaAtc.enqueue({
+        items: [{ id: variantId, quantity: 1 }],
+        btn: btn,
+        errEl: errEl,
+        imgEl: imgEl,
+        openDrawer: !!openDrawer,
+        showToast: !!showToast,
+        variantKey: 'card:' + variantId
+      });
+    }
     var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) ? window.Shopify.routes.root : '/';
     var prevLabel = btn.dataset.defaultLabel || btn.textContent.trim() || 'Add to cart';
     if (errEl) errEl.hidden = true;
-
     btn.disabled = true;
-    btn.textContent = btn.classList.contains('ga-cd-upsell__btn') ? 'Adding…' : 'Adding…';
-
+    btn.textContent = 'Adding…';
     fetch(root + 'cart/add.js', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        items: [{ id: variantId, quantity: 1 }],
-        sections: 'cart-drawer,cart-icon-bubble'
-      })
+      body: JSON.stringify({ items: [{ id: variantId, quantity: 1 }], sections: 'cart-drawer,cart-icon-bubble' })
     })
       .then(async function (res) {
         var body = await res.json();
-        if (!res.ok) {
-          throw new Error(body.description || body.message || 'Could not add to cart');
-        }
+        if (!res.ok) throw new Error(body.description || body.message || 'Could not add to cart');
         return body;
       })
       .then(async function (body) {
@@ -112,23 +116,16 @@
         btn.classList.add('is-added');
         var count = await syncCartAndDrawer(body.sections, openDrawer);
         announce('Added to cart.' + (count !== null ? ' ' + count + ' items in cart.' : ''));
-        var targetVid = btn.dataset.variantId;
         setTimeout(function () {
           btn.classList.remove('is-added');
-          if (btn.isConnected && btn.dataset.variantId === targetVid) {
-            var stillAvail = btn.dataset.available !== 'false';
-            btn.disabled = !stillAvail;
-            btn.textContent = stillAvail ? prevLabel : 'Sold out';
-          }
+          btn.disabled = btn.dataset.available === 'false';
+          btn.textContent = btn.dataset.available === 'false' ? 'Sold out' : prevLabel;
         }, 1400);
       })
       .catch(function (err) {
         btn.disabled = false;
         btn.textContent = prevLabel;
-        if (errEl) {
-          errEl.textContent = err.message || 'Could not add to cart';
-          errEl.hidden = false;
-        }
+        if (errEl) { errEl.textContent = err.message || 'Could not add to cart'; errEl.hidden = false; }
         announce(err.message || 'Could not add to cart');
       });
   }
@@ -187,13 +184,14 @@
       return;
     }
 
-    /* Card AJAX Add to Cart */
+    /* Card AJAX Add to Cart (show "Added, view cart" toast instead of opening drawer) */
     var atc = e.target.closest('.ga-ajax-atc');
     if (atc && !atc.disabled) {
       var pcard = atc.closest('[data-ga-card]');
       var errEl = pcard ? pcard.querySelector('[data-ga-card-err]') : null;
+      var cardImg = pcard ? pcard.querySelector('.ga-pcard__img--main') : null;
       var variantId = parseInt(atc.dataset.variantId, 10);
-      if (variantId) addVariantToCart(variantId, atc, errEl, true);
+      if (variantId) addVariantToCart(variantId, atc, errEl, false, cardImg, true);
       return;
     }
 

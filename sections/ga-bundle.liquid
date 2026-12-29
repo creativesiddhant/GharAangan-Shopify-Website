@@ -32,7 +32,7 @@
           <div class="ga-bundle__total" aria-live="polite">
             Total: <strong data-ga-bundle-total>—</strong>
           </div>
-          <button type="button" class="ga-btn ga-btn--auto" data-ga-bundle-add>Add selected items</button>
+          <button type="button" class="ga-btn ga-btn--auto ga-atc-btn" data-ga-bundle-add>Add selected items</button>
           <p class="ga-pcard__err" data-ga-bundle-err hidden role="alert"></p>
         </div>
       </div>
@@ -103,25 +103,42 @@
       if (addBtn) {
         addBtn.addEventListener('click', function() {
           var items = [];
+          var firstImg = null;
           checks.forEach(function(c) {
             if (c.checked && !c.disabled) {
               items.push({ id: parseInt(c.dataset.variantId, 10), quantity: 1 });
+              if (!firstImg) {
+                var row = c.closest('.ga-bundle__row');
+                firstImg = row ? row.querySelector('.ga-bundle__img') : null;
+              }
             }
           });
           if (!items.length) return;
-          if (errEl) errEl.hidden = true;
-          addBtn.disabled = true;
-          fetch(window.Shopify.routes.root + 'cart/add.js', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ items: items })
-          })
-            .then(function(r) { if (!r.ok) throw new Error('Could not add bundle'); return r.json(); })
-            .then(function() { window.location.href = '/cart'; })
-            .catch(function(e) {
-              addBtn.disabled = false;
-              if (errEl) { errEl.textContent = e.message; errEl.hidden = false; }
+          if (window.GaAtc) {
+            window.GaAtc.enqueue({
+              items: items,
+              btn: addBtn,
+              errEl: errEl,
+              imgEl: firstImg,
+              openDrawer: true,
+              showToast: false,
+              variantKey: 'bundle:' + items.map(function(i) { return i.id; }).join(',')
             });
+          } else {
+            if (errEl) errEl.hidden = true;
+            addBtn.disabled = true;
+            fetch(window.Shopify.routes.root + 'cart/add.js', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ items: items })
+            })
+              .then(function(r) { if (!r.ok) throw new Error('Could not add bundle'); return r.json(); })
+              .then(function() { window.location.href = '/cart'; })
+              .catch(function(e) {
+                addBtn.disabled = false;
+                if (errEl) { errEl.textContent = e.message; errEl.hidden = false; }
+              });
+          }
         });
       }
     })();

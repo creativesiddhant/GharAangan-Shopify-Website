@@ -212,10 +212,13 @@
           <button
             type="submit"
             id="GaMainAtcBtn"
-            class="ga-btn"
+            class="ga-btn ga-atc-btn"
+            data-default-label="Add to cart"
+            data-available="{% if v.available %}true{% else %}false{% endif %}"
             {% unless v.available %}disabled{% endunless %}
           >{%- if v.available -%}Add to cart{%- else -%}Sold out{%- endif -%}</button>
         </div>
+        <p class="ga-pdp__err" id="GaMainAtcErr" hidden role="alert"></p>
 
         <button
           type="button"
@@ -301,59 +304,62 @@
   </div>
   <button
     type="button"
-    class="ga-btn ga-sticky__btn"
+    id="GaStickyAtcBtn"
+    class="ga-btn ga-sticky__btn ga-atc-btn"
+    data-default-label="Add to cart"
+    data-available="{% if v.available %}true{% else %}false{% endif %}"
     {% unless v.available %}disabled{% endunless %}
-    onclick="var b=document.getElementById('GaMainAtcBtn');if(b)b.click();"
   >{%- if v.available -%}Add to cart{%- else -%}Sold out{%- endif -%}</button>
 </ga-sticky-atc>
 
 <script>
   (function() {
     var form = document.getElementById('GaMainProductForm');
-    if (form && document.querySelector('cart-drawer')) {
+    var mainBtn = document.getElementById('GaMainAtcBtn');
+    var stickyBtn = document.getElementById('GaStickyAtcBtn');
+    var errEl = document.getElementById('GaMainAtcErr');
+    var gallery = document.getElementById('GaGallery-{{ section.id }}');
+
+    function getActiveImg() {
+      if (stickyBtn && stickyBtn.closest('ga-sticky-atc') && stickyBtn.closest('ga-sticky-atc').hasAttribute('data-visible')) {
+        var sImg = stickyBtn.closest('ga-sticky-atc').querySelector('img');
+        if (sImg) return sImg;
+      }
+      return gallery ? gallery.querySelector('.ga-pdp__slide img') : null;
+    }
+
+    function submitPdp(triggerBtn, imgEl) {
+      if (!form || !window.GaAtc) return false;
+      var idEl = form.querySelector('input[name="id"]');
+      var qtyEl = form.querySelector('input[name="quantity"]');
+      var id = idEl ? parseInt(idEl.value, 10) : 0;
+      var qty = qtyEl ? Math.max(1, parseInt(qtyEl.value, 10) || 1) : 1;
+      if (!id) return false;
+      window.GaAtc.enqueue({
+        items: [{ id: id, quantity: qty }],
+        btn: triggerBtn || mainBtn,
+        errEl: errEl,
+        imgEl: imgEl || getActiveImg(),
+        openDrawer: true,
+        showToast: false,
+        variantKey: 'pdp:' + id
+      });
+      return true;
+    }
+
+    if (form) {
       form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        var btn = document.getElementById('GaMainAtcBtn');
-        var idEl = form.querySelector('input[name="id"]');
-        var qtyEl = form.querySelector('input[name="quantity"]');
-        var id = idEl ? parseInt(idEl.value, 10) : 0;
-        var qty = qtyEl ? Math.max(1, parseInt(qtyEl.value, 10) || 1) : 1;
-        if (!id) return;
-        if (btn) { btn.disabled = true; btn.textContent = 'Adding…'; }
-        fetch('{{ routes.cart_add_url }}.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ items: [{ id: id, quantity: qty }], sections: 'cart-drawer,cart-icon-bubble' })
-        }).then(function(r) {
-          return r.json().then(function(b) { if (!r.ok) throw new Error(b.description || 'Could not add'); return b; });
-        }).then(function(b) {
-          if (btn) { btn.textContent = 'Added ✓'; }
-          var drawer = document.querySelector('cart-drawer');
-          if (drawer && b.sections && b.sections['cart-drawer']) {
-            var doc = new DOMParser().parseFromString(b.sections['cart-drawer'], 'text/html');
-            var next = doc.querySelector('#CartDrawer');
-            var cur = drawer.querySelector('#CartDrawer');
-            if (next && cur) cur.innerHTML = next.innerHTML;
-            drawer.classList.remove('is-empty');
-            var ov = drawer.querySelector('#CartDrawer-Overlay');
-            if (ov && typeof drawer.close === 'function') ov.addEventListener('click', drawer.close.bind(drawer));
-            if (typeof drawer.open === 'function') drawer.open();
-          }
-          if (b.sections && b.sections['cart-icon-bubble']) {
-            var bd = new DOMParser().parseFromString(b.sections['cart-icon-bubble'], 'text/html');
-            var nb = bd.querySelector('.shopify-section');
-            var cb = document.getElementById('cart-icon-bubble');
-            if (nb && cb) cb.innerHTML = nb.innerHTML;
-          }
-          setTimeout(function() { if (btn) { btn.disabled = false; btn.textContent = 'Add to cart'; } }, 1400);
-        }).catch(function(err) {
-          if (btn) { btn.disabled = false; btn.textContent = 'Add to cart'; }
-          var live = document.getElementById('GaCartStatus');
-          if (live) live.textContent = err.message || 'Could not add to cart';
-        });
+        if (window.GaAtc && submitPdp(mainBtn, gallery ? gallery.querySelector('.ga-pdp__slide img') : null)) {
+          e.preventDefault();
+        }
       });
     }
-    var gallery = document.getElementById('GaGallery-{{ section.id }}');
+    if (stickyBtn) {
+      stickyBtn.addEventListener('click', function() {
+        var sImg = stickyBtn.closest('ga-sticky-atc') ? stickyBtn.closest('ga-sticky-atc').querySelector('img') : null;
+        if (!submitPdp(stickyBtn, sImg) && form) form.submit();
+      });
+    }
     var counter = document.getElementById('GaGalleryCounter-{{ section.id }}');
     var thumbs = document.querySelectorAll('#GaMainProduct-{{ section.id }} [data-ga-thumb]');
     if (!gallery) return;
