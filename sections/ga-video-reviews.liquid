@@ -1,40 +1,71 @@
 {% comment %} GA: 9:16 click-to-load YouTube Shorts testimonials (zero eager iframes; auto-hides when empty) {% endcomment %}
 {%- if section.blocks.size > 0 -%}
-<section class="ga-section">
+<section class="ga-section" data-ga-vrev>
   <div class="ga-container">
     {%- render 'ga-heading', heading: section.settings.heading, subtext: section.settings.subtext -%}
   </div>
 
-  <div class="ga-vrev__track">
-    {%- for block in section.blocks -%}
-      {%- if block.settings.video_id != blank -%}
-        {%- assign vid_title = block.settings.title -%}
-        <button
-          type="button"
-          class="ga-vrev__tile"
-          aria-label="Play video review: {{ vid_title | escape }}"
-          data-ga-yt-id="{{ block.settings.video_id | escape }}"
-          data-ga-yt-title="{{ vid_title | escape }}"
-          data-ga-yt-class="ga-vrev__iframe"
-          {{ block.shopify_attributes }}
-        >
-          {%- if block.settings.thumbnail != blank -%}
-            {{ block.settings.thumbnail | image_url: width: 540 | image_tag: width: 360, height: 640, loading: 'lazy', decoding: 'async', alt: vid_title }}
-          {%- else -%}
-            <img src="https://i.ytimg.com/vi/{{ block.settings.video_id | escape }}/hqdefault.jpg" width="480" height="360" loading="lazy" alt="{{ vid_title | escape }}">
-          {%- endif -%}
-          <span class="ga-vrev__play" aria-hidden="true">▶</span>
-          {%- if vid_title != blank -%}
-            <span class="ga-vrev__title">{{ vid_title | escape }}</span>
-          {%- endif -%}
-        </button>
-      {%- endif -%}
-    {%- endfor -%}
+  <div class="ga-vrev__carousel">
+    {%- if section.blocks.size > 1 -%}
+      <button
+        type="button"
+        class="ga-vrev__arrow ga-vrev__arrow--prev"
+        aria-label="Scroll video reviews left"
+        data-ga-vrev-prev
+        disabled
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+    {%- endif -%}
+
+    <div class="ga-vrev__track" data-ga-vrev-track>
+      {%- for block in section.blocks -%}
+        {%- if block.settings.video_id != blank -%}
+          {%- assign vid_title = block.settings.title -%}
+          <button
+            type="button"
+            class="ga-vrev__tile"
+            aria-label="Play video review: {{ vid_title | escape }}"
+            data-ga-yt-id="{{ block.settings.video_id | escape }}"
+            data-ga-yt-title="{{ vid_title | escape }}"
+            data-ga-yt-class="ga-vrev__iframe"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.thumbnail != blank -%}
+              {{ block.settings.thumbnail | image_url: width: 540 | image_tag: width: 360, height: 640, loading: 'lazy', decoding: 'async', alt: vid_title }}
+            {%- else -%}
+              <img src="https://i.ytimg.com/vi/{{ block.settings.video_id | escape }}/hqdefault.jpg" width="480" height="360" loading="lazy" alt="{{ vid_title | escape }}">
+            {%- endif -%}
+            <span class="ga-vrev__play" aria-hidden="true">▶</span>
+            {%- if vid_title != blank -%}
+              <span class="ga-vrev__title">{{ vid_title | escape }}</span>
+            {%- endif -%}
+          </button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.blocks.size > 1 -%}
+      <button
+        type="button"
+        class="ga-vrev__arrow ga-vrev__arrow--next"
+        aria-label="Scroll video reviews right"
+        data-ga-vrev-next
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    {%- endif -%}
   </div>
 </section>
 {%- endif -%}
 
 <style>
+  .ga-vrev__carousel {
+    position: relative;
+  }
+  .ga-vrev__arrow {
+    display: none;
+  }
   .ga-vrev__track {
     display: grid;
     grid-auto-flow: column;
@@ -42,6 +73,7 @@
     gap: 12px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
     padding-inline: var(--ga-gutter);
     scrollbar-width: none;
   }
@@ -92,13 +124,118 @@
     text-align: left;
   }
   @media screen and (min-width: 990px) {
-    .ga-vrev__track {
+    .ga-vrev__carousel {
       max-width: var(--ga-max-width);
       margin-inline: auto;
+    }
+    .ga-vrev__track {
       grid-auto-columns: calc(25% - 9px);
+    }
+    .ga-vrev__arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 1.5px solid var(--ga-border);
+      border-radius: 50%;
+      background: var(--ga-chuna);
+      color: var(--ga-deodar);
+      box-shadow: 0 6px 18px rgba(36, 26, 16, 0.18);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+    }
+    .ga-vrev__arrow--prev { left: 10px; }
+    .ga-vrev__arrow--next { right: 10px; }
+    .ga-vrev__arrow:hover:not(:disabled) {
+      background: var(--ga-deodar);
+      border-color: var(--ga-deodar);
+      color: var(--ga-white);
+      transform: translateY(-50%) scale(1.05);
+    }
+    .ga-vrev__arrow:focus-visible {
+      outline: 2px solid var(--ga-geru);
+      outline-offset: 2px;
+    }
+    .ga-vrev__arrow:disabled {
+      opacity: 0.32;
+      cursor: default;
+      pointer-events: none;
+    }
+    .ga-vrev__arrow[hidden] {
+      display: none;
     }
   }
 </style>
+
+<script>
+  (function () {
+    function initVideoReviews(root) {
+      if (!root || root.dataset.gaVrevInit === 'true') return;
+      root.dataset.gaVrevInit = 'true';
+
+      var track = root.querySelector('[data-ga-vrev-track]');
+      var prevBtn = root.querySelector('[data-ga-vrev-prev]');
+      var nextBtn = root.querySelector('[data-ga-vrev-next]');
+      if (!track || (!prevBtn && !nextBtn)) return;
+
+      function getStep() {
+        var first = track.querySelector('.ga-vrev__tile, .ga-vrev__iframe');
+        if (!first) return Math.round(track.clientWidth * 0.5);
+        var styles = window.getComputedStyle(track);
+        var gap = parseFloat(styles.columnGap || styles.gap || '12') || 12;
+        return Math.round(first.getBoundingClientRect().width + gap);
+      }
+
+      function updateArrows() {
+        var maxScroll = track.scrollWidth - track.clientWidth;
+        var hasOverflow = maxScroll > 2;
+        if (prevBtn) {
+          prevBtn.hidden = !hasOverflow;
+          prevBtn.disabled = track.scrollLeft <= 2;
+        }
+        if (nextBtn) {
+          nextBtn.hidden = !hasOverflow;
+          nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          track.scrollBy({ left: getStep(), behavior: 'smooth' });
+        });
+      }
+
+      track.addEventListener('scroll', updateArrows, { passive: true });
+      window.addEventListener('resize', updateArrows, { passive: true });
+      updateArrows();
+    }
+
+    function initAll() {
+      document.querySelectorAll('[data-ga-vrev]').forEach(initVideoReviews);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll);
+    } else {
+      initAll();
+    }
+    document.addEventListener('shopify:section:load', function (e) {
+      var target = e.target && e.target.querySelector ? e.target.querySelector('[data-ga-vrev]') : null;
+      if (target) initVideoReviews(target);
+    });
+  })();
+</script>
 
 {% schema %}
 {
