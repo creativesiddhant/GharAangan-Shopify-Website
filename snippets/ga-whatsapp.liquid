@@ -27,40 +27,56 @@
 
 <style>
   .ga-whatsapp {
+    position: fixed;
+    right: 14px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: var(--ga-radius-chip);
+    background-color: var(--ga-leaf);
+    color: var(--ga-white);
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    box-shadow: var(--ga-shadow-float);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .ga-whatsapp span {
     display: none;
+  }
+  .ga-whatsapp:focus-visible {
+    outline: 3px solid var(--ga-neela);
+    outline-offset: 2px;
+  }
+  body.template-product .ga-whatsapp {
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  body.overflow-hidden .ga-whatsapp,
+  body.ga-menu-open .ga-whatsapp {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
   }
   @media screen and (min-width: 750px) {
     .ga-whatsapp {
-      position: fixed;
       right: 24px;
       bottom: 24px;
-      z-index: 45;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      width: auto;
+      height: auto;
       min-height: 52px;
+      gap: 8px;
       padding: 0 20px;
-      border-radius: var(--ga-radius-chip);
-      background-color: var(--ga-leaf);
-      color: var(--ga-white);
-      font-weight: 700;
-      font-size: 16px;
-      text-decoration: none;
-      box-shadow: var(--ga-shadow-float);
-      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .ga-whatsapp span {
+      display: inline;
     }
     .ga-whatsapp:hover {
       transform: translateY(-2px);
-    }
-    .ga-whatsapp:focus-visible {
-      outline: 3px solid var(--ga-neela);
-      outline-offset: 2px;
-    }
-    body.overflow-hidden .ga-whatsapp,
-    body.ga-menu-open .ga-whatsapp {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(12px);
     }
     body.template-product .ga-whatsapp {
       bottom: 92px;
