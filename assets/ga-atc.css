@@ -23,5 +23,6 @@ cart-drawer.active .ga-cd-aipan{animation:ga-aipan-slide .55s cubic-bezier(.22,1
 .ga-atc-toast.is-open{opacity:1;transform:translate3d(0,0,0);pointer-events:auto}
 .ga-atc-toast__link{background:var(--ga-chuna);color:var(--ga-deodar);border:0;border-radius:999px;padding:8px 14px;min-height:36px;font:700 14px var(--ga-font-body);text-decoration:none;white-space:nowrap;cursor:pointer}
 .ga-pdp__err{color:var(--ga-geru);font-size:14px;font-weight:700;margin:8px 0 0}
-@media (min-width:750px){.ga-atc-toast{left:auto;right:24px;bottom:24px;min-width:280px;max-width:360px}}
+@media (min-width:750px){.ga-atc-toast{left:50%;right:auto;bottom:28px;min-width:300px;max-width:420px;transform:translate3d(-50%,14px,0)}.ga-atc-toast.is-open{transform:translate3d(-50%,0,0)}}
 @media (prefers-reduced-motion:reduce){.ga-atc-btn,.ga-atc-btn.is-pressing,.ga-atc-btn.is-adding,.ga-atc-toast{transform:none!important;transition:none!important}.ga-atc-dots i,.ga-atc-tick path,.ga-cart-bounce,cart-drawer.active .ga-cd-aipan{animation:none!important}.ga-atc-tick path{stroke-dashoffset:0}.ga-cd-aipan{transform:none}}
+@media (min-width:750px) and (prefers-reduced-motion:reduce){.ga-atc-toast{transform:translateX(-50%)!important}}
