@@ -524,8 +524,16 @@
   opacity: 0.78;
 }
 
-.ga-pdp__intl-sub--dk {
+.ga-pdp__intl-line {
+  display: block;
+}
+
+.ga-pdp__intl-countries {
   display: none;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ga-ink);
+  opacity: 0.68;
 }
 
 .ga-pdp__intl-arrow {
@@ -539,11 +547,8 @@
   .ga-pdp__intl {
     font-size: 14px;
   }
-  .ga-pdp__intl-sub--mb {
-    display: none;
-  }
-  .ga-pdp__intl-sub--dk {
-    display: inline;
+  .ga-pdp__intl-countries {
+    display: block;
   }
 }
 
