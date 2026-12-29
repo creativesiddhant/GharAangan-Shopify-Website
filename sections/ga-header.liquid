@@ -131,12 +131,22 @@
     {%- endif -%}
 
     <nav class="ga-drawer__links" aria-label="Mobile navigation">
-      {%- if section.settings.menu != blank -%}
-        {%- for link in section.settings.menu.links -%}
-          <a href="{{ link.url }}" class="ga-drawer__link">{{ link.title | escape }}</a>
+      {%- assign drawer_menu = section.settings.mobile_menu | default: section.settings.menu -%}
+      {%- if drawer_menu != blank and drawer_menu.links.size > 0 -%}
+        {%- for link in drawer_menu.links -%}
+          <a href="{{ link.url }}" class="ga-drawer__link"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
         {%- endfor -%}
       {%- else -%}
-        <a href="{{ routes.all_products_collection_url }}" class="ga-drawer__link">Shop all</a>
+        <a href="{{ routes.root_url }}" class="ga-drawer__link">Home</a>
+        <a href="/pages/our-story" class="ga-drawer__link">Our Story &amp; Roots</a>
+        <a href="{{ routes.all_products_collection_url }}" class="ga-drawer__link">Shop All Products</a>
+        <a href="/pages/the-bilona-method" class="ga-drawer__link">The 5-Step Bilona Method</a>
+        <a href="/pages/mountain-cooperatives" class="ga-drawer__link">Mountain Cooperatives</a>
+        <a href="/pages/purity-lab-reports" class="ga-drawer__link">Purity Lab Reports</a>
+        <a href="/pages/frequently-asked-questions" class="ga-drawer__link">Frequently Asked Questions</a>
+        <a href="/pages/shipping-delivery" class="ga-drawer__link">Shipping &amp; Delivery</a>
+        <a href="/pages/refund-return-policies" class="ga-drawer__link">Refund &amp; Return Policies</a>
+        <a href="/pages/contact" class="ga-drawer__link">Contact</a>
       {%- endif -%}
     </nav>
 
@@ -577,6 +587,7 @@
     { "type": "image_picker", "id": "logo", "label": "Logo image" },
     { "type": "range", "id": "logo_width", "label": "Logo width (px)", "min": 60, "max": 220, "step": 10, "default": 130 },
     { "type": "link_list", "id": "menu", "label": "Main menu" },
+    { "type": "link_list", "id": "mobile_menu", "label": "Mobile drawer menu (optional)" },
     { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search ghee, honey, dals, loon..." },
     { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
     { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number" },

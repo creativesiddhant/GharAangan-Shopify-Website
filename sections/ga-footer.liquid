@@ -23,10 +23,28 @@
                 <span class="ga-footer__acc-icon" aria-hidden="true"></span>
               </summary>
               <ul class="ga-footer__list">
-                {%- if block.settings.menu != blank -%}
+                {%- if block.settings.menu != blank and block.settings.menu.links.size > 0 -%}
                   {%- for link in block.settings.menu.links -%}
                     <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
                   {%- endfor -%}
+                {%- elsif block.settings.fallback_group == 'support' -%}
+                  <li><a href="/pages/frequently-asked-questions">Frequently Asked Questions</a></li>
+                  <li><a href="/pages/shipping-delivery">Shipping &amp; Delivery</a></li>
+                  <li><a href="/pages/refund-return-policies">Refund &amp; Return Policies</a></li>
+                  <li><a href="/pages/contact">Contact</a></li>
+                {%- elsif block.settings.fallback_group == 'explore' -%}
+                  <li><a href="{{ routes.root_url }}">Home</a></li>
+                  <li><a href="/pages/our-story">Our Story &amp; Roots</a></li>
+                  <li><a href="/pages/the-bilona-method">The 5-Step Bilona Method</a></li>
+                  <li><a href="/pages/mountain-cooperatives">Mountain Cooperatives</a></li>
+                  <li><a href="/pages/purity-lab-reports">Purity Lab Reports</a></li>
+                {%- elsif block.settings.fallback_group == 'shop' -%}
+                  <li><a href="{{ routes.all_products_collection_url }}">Shop All Products</a></li>
+                  <li><a href="/products/a2-desi-pahadi-ghee-1l">A2 Desi Pahadi Ghee</a></li>
+                  <li><a href="/products/pahadi-honey-500g">Pahadi Honey</a></li>
+                  <li><a href="/products/pahadi-rajma-kidney-beans">Dals &amp; Pulses</a></li>
+                  <li><a href="/products/pahadi-pisyu-loon-trio-combo-pack-300g">Pisyu Loon</a></li>
+                  <li><a href="/products/pahadi-mandua-ka-aata-ragi">Mandua Atta</a></li>
                 {%- endif -%}
               </ul>
             </details>
@@ -330,7 +348,19 @@
       "name": "Menu column",
       "settings": [
         { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
-        { "type": "link_list", "id": "menu", "label": "Menu" }
+        { "type": "link_list", "id": "menu", "label": "Menu" },
+        {
+          "type": "select",
+          "id": "fallback_group",
+          "label": "Default links (if menu is empty)",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "shop", "label": "Shop products" },
+            { "value": "explore", "label": "Explore Ghar Aangan pages" },
+            { "value": "support", "label": "Help & policy pages" }
+          ]
+        }
       ]
     }
   ],

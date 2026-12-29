@@ -7,15 +7,15 @@
       "blocks": {
         "col_help": {
           "type": "menu_col",
-          "settings": { "heading": "Help & Support", "menu": "footer-menu-help" }
+          "settings": { "heading": "Help & Support", "menu": "footer-menu-help", "fallback_group": "support" }
         },
         "col_useful": {
           "type": "menu_col",
-          "settings": { "heading": "Useful Links", "menu": "useful-links" }
+          "settings": { "heading": "Explore Ghar Aangan", "menu": "useful-links", "fallback_group": "explore" }
         },
         "col_shop": {
           "type": "menu_col",
-          "settings": { "heading": "Shop", "menu": "main-menu" }
+          "settings": { "heading": "Shop", "menu": "main-menu", "fallback_group": "shop" }
         }
       },
       "block_order": ["col_help", "col_useful", "col_shop"],

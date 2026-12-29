@@ -34,6 +34,7 @@
         "logo": "shopify://shop_images/logo_shopify.svg",
         "logo_width": 200,
         "menu": "main-menu",
+        "mobile_menu": "mobile-menu",
         "sticky": true,
         "search_placeholder": "Search ghee, honey, dals, loon...",
         "whatsapp_number": "+91 90272 48335",
