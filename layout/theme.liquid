@@ -34,6 +34,7 @@
     {% endif %}
 
     {% render 'meta-tags' %}
+    {% render 'ga-structured-data' %}
 
     <script type="module">
       import * as StandardEvents from 'https://cdn.shopify.com/storefront/standard-events.js';
@@ -371,7 +372,6 @@
     {% comment %} GA {% endcomment %}
     <div id="GaCartStatus" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
     {% render 'ga-whatsapp' %}
-    {% render 'ga-structured-data' %}
 
     <ul hidden>
       <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
