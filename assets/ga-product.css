@@ -303,24 +303,43 @@
   color: var(--ga-leaf);
 }
 
-/* Verified by Razorpay Trust Strip */
+/* Verified by Razorpay Trust Strip (sleek compact inline bar) */
 .ga-pdp__razorpay {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 12px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: var(--ga-white);
+  gap: 12px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--ga-chuna);
   border: 1px solid var(--ga-border);
+}
+
+.ga-pdp__razorpay-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ga-deodar);
+  white-space: nowrap;
 }
 
 .ga-pdp__razorpay img {
   display: block;
-  max-width: 240px;
-  width: 100%;
-  height: auto;
+  height: 32px;
+  width: auto;
+  max-width: 112px;
+  border-radius: 5px;
   object-fit: contain;
+}
+
+@media screen and (min-width: 750px) {
+  .ga-pdp__razorpay img {
+    height: 36px;
+    max-width: 126px;
+  }
 }
 
 /* Offer Box */
