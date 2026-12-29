@@ -1,16 +1,159 @@
-{% comment %} GA: Bestsellers swipe carousel (CSS scroll-snap, no library) {% endcomment %}
-<section class="ga-section">
+{% comment %} GA: Bestsellers / Goes well with swipe carousel (CSS scroll-snap + desktop arrows, no library) {% endcomment %}
+<style>
+  .ga-bs__carousel {
+    position: relative;
+  }
+  .ga-bs__arrow {
+    display: none;
+  }
+  .ga-bs__carousel .ga-track {
+    scroll-behavior: smooth;
+  }
+  @media screen and (min-width: 990px) {
+    .ga-bs__carousel {
+      max-width: var(--ga-max-width);
+      margin-inline: auto;
+    }
+    .ga-bs__arrow {
+      position: absolute;
+      top: 40%;
+      transform: translateY(-50%);
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 1.5px solid var(--ga-border);
+      border-radius: 50%;
+      background: var(--ga-chuna);
+      color: var(--ga-deodar);
+      box-shadow: var(--ga-shadow-float);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+    }
+    .ga-bs__arrow--prev { left: 10px; }
+    .ga-bs__arrow--next { right: 10px; }
+    .ga-bs__arrow:hover:not(:disabled) {
+      background: var(--ga-deodar);
+      border-color: var(--ga-deodar);
+      color: var(--ga-white);
+      transform: translateY(-50%) scale(1.05);
+    }
+    .ga-bs__arrow:focus-visible {
+      outline: 2px solid var(--ga-geru);
+      outline-offset: 2px;
+    }
+    .ga-bs__arrow:disabled {
+      opacity: 0.32;
+      cursor: default;
+      pointer-events: none;
+    }
+    .ga-bs__arrow[hidden] {
+      display: none;
+    }
+  }
+</style>
+
+<section class="ga-section" data-ga-bs>
   <div class="ga-container">
     {%- render 'ga-heading', heading: section.settings.heading -%}
   </div>
-  <div class="ga-track">
-    {%- if section.settings.collection != blank -%}
-      {%- for product in section.settings.collection.products limit: section.settings.limit -%}
-        {%- render 'ga-card-product', product: product, lazy: true -%}
-      {%- endfor -%}
-    {%- endif -%}
+
+  <div class="ga-bs__carousel">
+    <button
+      type="button"
+      class="ga-bs__arrow ga-bs__arrow--prev"
+      aria-label="Scroll products left"
+      data-ga-bs-prev
+      disabled
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+
+    <div class="ga-track" data-ga-bs-track>
+      {%- if section.settings.collection != blank -%}
+        {%- for product in section.settings.collection.products limit: section.settings.limit -%}
+          {%- render 'ga-card-product', product: product, lazy: true -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <button
+      type="button"
+      class="ga-bs__arrow ga-bs__arrow--next"
+      aria-label="Scroll products right"
+      data-ga-bs-next
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
   </div>
 </section>
+
+<script>
+  (function () {
+    function initBs(root) {
+      if (!root || root.dataset.gaBsInit === 'true') return;
+      root.dataset.gaBsInit = 'true';
+
+      var track = root.querySelector('[data-ga-bs-track]');
+      var prevBtn = root.querySelector('[data-ga-bs-prev]');
+      var nextBtn = root.querySelector('[data-ga-bs-next]');
+      if (!track || (!prevBtn && !nextBtn)) return;
+
+      function getStep() {
+        var first = track.firstElementChild;
+        if (!first) return Math.round(track.clientWidth * 0.5);
+        var styles = window.getComputedStyle(track);
+        var gap = parseFloat(styles.columnGap || styles.gap || '12') || 12;
+        return Math.round(first.getBoundingClientRect().width + gap);
+      }
+
+      function updateArrows() {
+        var maxScroll = track.scrollWidth - track.clientWidth;
+        var hasOverflow = maxScroll > 2;
+        if (prevBtn) {
+          prevBtn.hidden = !hasOverflow;
+          prevBtn.disabled = track.scrollLeft <= 2;
+        }
+        if (nextBtn) {
+          nextBtn.hidden = !hasOverflow;
+          nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          track.scrollBy({ left: getStep(), behavior: 'smooth' });
+        });
+      }
+
+      track.addEventListener('scroll', updateArrows, { passive: true });
+      window.addEventListener('resize', updateArrows, { passive: true });
+      updateArrows();
+    }
+
+    function initAll() {
+      document.querySelectorAll('[data-ga-bs]').forEach(initBs);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll);
+    } else {
+      initAll();
+    }
+    document.addEventListener('shopify:section:load', function (e) {
+      var target = e.target && e.target.querySelector ? e.target.querySelector('[data-ga-bs]') : null;
+      if (target) initBs(target);
+    });
+  })();
+</script>
 
 {% schema %}
 {
