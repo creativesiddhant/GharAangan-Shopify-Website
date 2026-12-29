@@ -1,57 +1,4 @@
 {% comment %} GA: Running offer bar (seamless marquee on desktop & mobile, always-visible pause control) {% endcomment %}
-{%- assign now_ts = 'now' | date: '%s' | plus: 0 -%}
-{%- capture active_items -%}
-  {%- for block in section.blocks -%}
-    {%- assign show_msg = true -%}
-    {%- if block.settings.start_date != blank -%}
-      {%- assign start_ts = block.settings.start_date | date: '%s' | plus: 0 -%}
-      {%- if now_ts < start_ts -%}{%- assign show_msg = false -%}{%- endif -%}
-    {%- endif -%}
-    {%- if block.settings.end_date != blank -%}
-      {%- assign end_ts = block.settings.end_date | date: '%s' | plus: 0 -%}
-      {%- if now_ts > end_ts -%}{%- assign show_msg = false -%}{%- endif -%}
-    {%- endif -%}
-    {%- if show_msg and block.settings.text != blank -%}
-      <span class="ga-ann__item" {{ block.shopify_attributes }}>
-        {%- if block.settings.link != blank -%}
-          <a href="{{ block.settings.link }}" class="ga-ann__link">{{ block.settings.text | escape }}</a>
-        {%- else -%}
-          <span>{{ block.settings.text | escape }}</span>
-        {%- endif -%}
-        {%- if block.settings.coupon_code != blank -%}
-          <span class="ga-ann__code">{{ block.settings.coupon_code | escape }}</span>
-        {%- endif -%}
-        <span class="ga-ann__diamond" aria-hidden="true"></span>
-      </span>
-    {%- endif -%}
-  {%- endfor -%}
-{%- endcapture -%}
-
-{%- if active_items != blank -%}
-  <div
-    class="ga-ann"
-    role="region"
-    aria-label="Store announcements"
-    style="--ga-ann-duration: {{ section.settings.speed | default: 32 }}s;"
-  >
-    <div class="ga-ann__viewport">
-      <div class="ga-ann__track">
-        <div class="ga-ann__group">{{ active_items }}{{ active_items }}</div>
-        <div class="ga-ann__group" aria-hidden="true">{{ active_items }}{{ active_items }}</div>
-      </div>
-    </div>
-    {%- if section.settings.show_pause -%}
-      <button
-        type="button"
-        class="ga-ann__pause"
-        aria-pressed="false"
-        aria-label="Pause announcements"
-        data-ga-ann-pause
-      >❚❚</button>
-    {%- endif -%}
-  </div>
-{%- endif -%}
-
 <style>
   .ga-ann {
     position: relative;
@@ -145,6 +92,59 @@
     100% { transform: translate3d(-50%, 0, 0); }
   }
 </style>
+{%- assign now_ts = 'now' | date: '%s' | plus: 0 -%}
+{%- capture active_items -%}
+  {%- for block in section.blocks -%}
+    {%- assign show_msg = true -%}
+    {%- if block.settings.start_date != blank -%}
+      {%- assign start_ts = block.settings.start_date | date: '%s' | plus: 0 -%}
+      {%- if now_ts < start_ts -%}{%- assign show_msg = false -%}{%- endif -%}
+    {%- endif -%}
+    {%- if block.settings.end_date != blank -%}
+      {%- assign end_ts = block.settings.end_date | date: '%s' | plus: 0 -%}
+      {%- if now_ts > end_ts -%}{%- assign show_msg = false -%}{%- endif -%}
+    {%- endif -%}
+    {%- if show_msg and block.settings.text != blank -%}
+      <span class="ga-ann__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}" class="ga-ann__link">{{ block.settings.text | escape }}</a>
+        {%- else -%}
+          <span>{{ block.settings.text | escape }}</span>
+        {%- endif -%}
+        {%- if block.settings.coupon_code != blank -%}
+          <span class="ga-ann__code">{{ block.settings.coupon_code | escape }}</span>
+        {%- endif -%}
+        <span class="ga-ann__diamond" aria-hidden="true"></span>
+      </span>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if active_items != blank -%}
+  <div
+    class="ga-ann"
+    role="region"
+    aria-label="Store announcements"
+    style="--ga-ann-duration: {{ section.settings.speed | default: 32 }}s;"
+  >
+    <div class="ga-ann__viewport">
+      <div class="ga-ann__track">
+        <div class="ga-ann__group">{{ active_items }}{{ active_items }}</div>
+        <div class="ga-ann__group" aria-hidden="true">{{ active_items }}{{ active_items }}</div>
+      </div>
+    </div>
+    {%- if section.settings.show_pause -%}
+      <button
+        type="button"
+        class="ga-ann__pause"
+        aria-pressed="false"
+        aria-label="Pause announcements"
+        data-ga-ann-pause
+      >❚❚</button>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
 
 <script>
   (function () {

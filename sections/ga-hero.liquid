@@ -1,94 +1,4 @@
 {% comment %} GA: Full-image Hero Slider (zero cropping on desktop 16:9 & mobile 2:3, optional HTML overlay, arrows & dots) {% endcomment %}
-<section class="ga-hero" aria-label="Featured highlights" data-ga-hero>
-  <h1 class="visually-hidden">{{ shop.name | escape }} — Pure A2 Desi Pahadi Ghee &amp; Uttarakhand Foods</h1>
-  <div class="ga-hero__track" data-ga-hero-track>
-    {%- for block in section.blocks -%}
-      {%- liquid
-        assign m_img = block.settings.image_mobile | default: block.settings.image_desktop
-        assign d_img = block.settings.image_desktop | default: m_img
-        assign is_first = forloop.first
-        assign show_overlay = block.settings.show_text_overlay
-        assign hero_alt = m_img.alt | default: block.settings.heading | default: shop.name
-        assign slide_link = block.settings.link | default: routes.all_products_collection_url
-      -%}
-      <div class="ga-hero__slide" {{ block.shopify_attributes }}>
-        {%- if show_overlay == false and slide_link != blank -%}
-          <a href="{{ slide_link }}" class="ga-hero__link" aria-label="{{ hero_alt | escape }}">
-        {%- endif -%}
-
-        {%- if m_img != blank -%}
-          <picture class="ga-hero__media">
-            <source
-              media="(min-width: 750px)"
-              srcset="{{ d_img | image_url: width: 1200 }} 1200w, {{ d_img | image_url: width: 1600 }} 1600w, {{ d_img | image_url: width: 2400 }} 2400w"
-              sizes="100vw"
-              width="{{ d_img.width }}"
-              height="{{ d_img.height }}"
-            >
-            <img
-              src="{{ m_img | image_url: width: 1080 }}"
-              srcset="{{ m_img | image_url: width: 420 }} 420w, {{ m_img | image_url: width: 720 }} 720w, {{ m_img | image_url: width: 1080 }} 1080w"
-              sizes="100vw"
-              width="{{ m_img.width | default: 1080 }}"
-              height="{{ m_img.height | default: 1440 }}"
-              alt="{{ hero_alt | escape }}"
-              class="ga-hero__img"
-              {% if is_first %}fetchpriority="high" loading="eager"{% else %}loading="lazy" decoding="async"{% endif %}
-            >
-          </picture>
-        {%- else -%}
-          <div class="ga-hero__placeholder"></div>
-        {%- endif -%}
-
-        {%- if show_overlay -%}
-          <div class="ga-hero__scrim" aria-hidden="true"></div>
-          <div class="ga-container ga-hero__content">
-            {%- if block.settings.heading != blank -%}
-              <h2 class="ga-display ga-hero__title">{{ block.settings.heading | escape }}</h2>
-            {%- endif -%}
-            {%- if block.settings.subtext != blank -%}
-              <p class="ga-hero__sub">{{ block.settings.subtext | escape }}</p>
-            {%- endif -%}
-            {%- if block.settings.button_label != blank -%}
-              <a href="{{ slide_link }}" class="ga-btn ga-btn--auto ga-hero__btn">
-                {{ block.settings.button_label | escape }}
-              </a>
-            {%- endif -%}
-          </div>
-        {%- endif -%}
-
-        {%- if show_overlay == false and slide_link != blank -%}
-          </a>
-        {%- endif -%}
-      </div>
-    {%- endfor -%}
-  </div>
-
-  {%- if section.blocks.size > 1 -%}
-    <button type="button" class="ga-hero__arrow ga-hero__arrow--prev" aria-label="Previous slide" data-ga-hero-prev>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-    </button>
-    <button type="button" class="ga-hero__arrow ga-hero__arrow--next" aria-label="Next slide" data-ga-hero-next>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-    </button>
-    <div class="ga-hero__dots" role="tablist" aria-label="Slide pagination">
-      {%- for block in section.blocks -%}
-        <button
-          type="button"
-          class="ga-hero__dot{% if forloop.first %} is-active{% endif %}"
-          aria-label="Go to slide {{ forloop.index }}"
-          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-          data-ga-hero-dot="{{ forloop.index0 }}"
-        ></button>
-      {%- endfor -%}
-    </div>
-  {%- endif -%}
-
-  <div class="ga-hero__ridge-wrap">
-    {%- render 'ga-ridge', next_color: 'var(--ga-biswar)' -%}
-  </div>
-</section>
-
 <style>
   .ga-hero {
     position: relative;
@@ -249,6 +159,96 @@
     }
   }
 </style>
+<section class="ga-hero" aria-label="Featured highlights" data-ga-hero>
+  <h1 class="visually-hidden">{{ shop.name | escape }} — Pure A2 Desi Pahadi Ghee &amp; Uttarakhand Foods</h1>
+  <div class="ga-hero__track" data-ga-hero-track>
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign m_img = block.settings.image_mobile | default: block.settings.image_desktop
+        assign d_img = block.settings.image_desktop | default: m_img
+        assign is_first = forloop.first
+        assign show_overlay = block.settings.show_text_overlay
+        assign hero_alt = m_img.alt | default: block.settings.heading | default: shop.name
+        assign slide_link = block.settings.link | default: routes.all_products_collection_url
+      -%}
+      <div class="ga-hero__slide" {{ block.shopify_attributes }}>
+        {%- if show_overlay == false and slide_link != blank -%}
+          <a href="{{ slide_link }}" class="ga-hero__link" aria-label="{{ hero_alt | escape }}">
+        {%- endif -%}
+
+        {%- if m_img != blank -%}
+          <picture class="ga-hero__media">
+            <source
+              media="(min-width: 750px)"
+              srcset="{{ d_img | image_url: width: 1200 }} 1200w, {{ d_img | image_url: width: 1600 }} 1600w, {{ d_img | image_url: width: 2400 }} 2400w"
+              sizes="100vw"
+              width="{{ d_img.width }}"
+              height="{{ d_img.height }}"
+            >
+            <img
+              src="{{ m_img | image_url: width: 1080 }}"
+              srcset="{{ m_img | image_url: width: 420 }} 420w, {{ m_img | image_url: width: 720 }} 720w, {{ m_img | image_url: width: 1080 }} 1080w"
+              sizes="100vw"
+              width="{{ m_img.width | default: 1080 }}"
+              height="{{ m_img.height | default: 1440 }}"
+              alt="{{ hero_alt | escape }}"
+              class="ga-hero__img"
+              {% if is_first %}fetchpriority="high" loading="eager"{% else %}loading="lazy" decoding="async"{% endif %}
+            >
+          </picture>
+        {%- else -%}
+          <div class="ga-hero__placeholder"></div>
+        {%- endif -%}
+
+        {%- if show_overlay -%}
+          <div class="ga-hero__scrim" aria-hidden="true"></div>
+          <div class="ga-container ga-hero__content">
+            {%- if block.settings.heading != blank -%}
+              <h2 class="ga-display ga-hero__title">{{ block.settings.heading | escape }}</h2>
+            {%- endif -%}
+            {%- if block.settings.subtext != blank -%}
+              <p class="ga-hero__sub">{{ block.settings.subtext | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.button_label != blank -%}
+              <a href="{{ slide_link }}" class="ga-btn ga-btn--auto ga-hero__btn">
+                {{ block.settings.button_label | escape }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if show_overlay == false and slide_link != blank -%}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <button type="button" class="ga-hero__arrow ga-hero__arrow--prev" aria-label="Previous slide" data-ga-hero-prev>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button type="button" class="ga-hero__arrow ga-hero__arrow--next" aria-label="Next slide" data-ga-hero-next>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+    <div class="ga-hero__dots" role="tablist" aria-label="Slide pagination">
+      {%- for block in section.blocks -%}
+        <button
+          type="button"
+          class="ga-hero__dot{% if forloop.first %} is-active{% endif %}"
+          aria-label="Go to slide {{ forloop.index }}"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          data-ga-hero-dot="{{ forloop.index0 }}"
+        ></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <div class="ga-hero__ridge-wrap">
+    {%- render 'ga-ridge', next_color: 'var(--ga-biswar)' -%}
+  </div>
+</section>
+
 
 <script>
   (function () {

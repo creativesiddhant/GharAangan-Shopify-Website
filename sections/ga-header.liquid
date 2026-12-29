@@ -1,185 +1,4 @@
 {% comment %} GA: Global single-row header with mobile menu drawer, search pill, and live cart count {% endcomment %}
-<header class="ga-header{% if section.settings.sticky %} is-sticky{% endif %}" id="GaHeader">
-  <div class="ga-container ga-header__inner">
-    <!-- Mobile Menu Trigger -->
-    <button
-      type="button"
-      class="ga-icon-btn ga-header__menu-btn"
-      aria-label="Open menu"
-      aria-controls="GaMenuDrawer"
-      aria-expanded="false"
-      data-ga-drawer-open
-    >
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-    </button>
-
-    <!-- Brand Logo -->
-    <a href="{{ routes.root_url }}" class="ga-header__logo" aria-label="{{ shop.name | escape }}">
-      {%- if section.settings.logo != blank -%}
-        {%- assign logo_w = section.settings.logo_width | default: 130 -%}
-        {%- if section.settings.logo.aspect_ratio and section.settings.logo.aspect_ratio > 0 -%}
-          {%- assign logo_h = logo_w | divided_by: section.settings.logo.aspect_ratio | round -%}
-        {%- else -%}
-          {%- assign logo_h = logo_w -%}
-        {%- endif -%}
-        {%- assign logo_alt = section.settings.logo.alt | default: shop.name -%}
-        {{ section.settings.logo | image_url: width: 320 | image_tag:
-          class: 'ga-header__logo-img',
-          widths: '120, 220, 320',
-          sizes: '(max-width: 749px) 120px, 160px',
-          width: logo_w,
-          height: logo_h,
-          alt: logo_alt,
-          loading: 'eager'
-        }}
-      {%- else -%}
-        <span class="ga-header__wordmark" lang="hi">घर आँगन</span>
-      {%- endif -%}
-    </a>
-
-    <!-- Desktop Search Pill -->
-    <form action="{{ routes.search_url }}" method="get" role="search" class="ga-header__search">
-      <label for="GaHeaderSearch" class="visually-hidden">Search products</label>
-      <input
-        id="GaHeaderSearch"
-        type="search"
-        name="q"
-        value="{{ search.terms | escape }}"
-        placeholder="{{ section.settings.search_placeholder | default: 'Search ghee, honey, dals, loon...' | escape }}"
-        class="ga-header__search-input"
-      >
-      <button type="submit" class="ga-header__search-btn" aria-label="Search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-        </svg>
-      </button>
-    </form>
-
-    <!-- Desktop Nav -->
-    <nav class="ga-header__nav" aria-label="Primary navigation">
-      {%- if section.settings.menu != blank -%}
-        {%- for link in section.settings.menu.links -%}
-          <a href="{{ link.url }}" class="ga-header__nav-link{% if link.active %} is-active{% endif %}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
-        {%- endfor -%}
-      {%- else -%}
-        <a href="{{ routes.all_products_collection_url }}" class="ga-header__nav-link">Shop all</a>
-      {%- endif -%}
-    </nav>
-
-    <!-- Right Actions -->
-    <div class="ga-header__actions">
-      <a href="{{ routes.search_url }}" class="ga-icon-btn ga-header__mobile-search" aria-label="Search">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-        </svg>
-      </a>
-
-      {%- if shop.customer_accounts_enabled -%}
-        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="ga-icon-btn ga-header__account" aria-label="Account">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
-          </svg>
-        </a>
-      {%- endif -%}
-
-      <a href="{{ routes.cart_url }}" class="ga-header__cart" id="cart-icon-bubble" aria-label="Cart, {{ cart.item_count }} items">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <path d="M16 10a4 4 0 01-8 0"></path>
-        </svg>
-        <span class="ga-header__cart-label">Cart</span>
-        <span class="ga-header__cart-count" data-ga-cart-count>{{ cart.item_count }}</span>
-      </a>
-    </div>
-  </div>
-</header>
-
-<!-- Mobile Menu Drawer -->
-<div class="ga-drawer-backdrop" id="GaDrawerBackdrop" hidden></div>
-<aside class="ga-drawer" id="GaMenuDrawer" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
-  <div class="ga-drawer__head">
-    <span class="ga-drawer__wordmark" lang="hi">घर आँगन</span>
-    <button type="button" class="ga-icon-btn" aria-label="Close menu" data-ga-drawer-close>
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-      </svg>
-    </button>
-  </div>
-
-  <div class="ga-drawer__body">
-    {%- assign cat_blocks = section.blocks | where: 'type', 'category_tile' -%}
-    {%- if cat_blocks.size > 0 -%}
-      <div class="ga-drawer__cats">
-        {%- for block in cat_blocks -%}
-          <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="ga-drawer__cat-tile" {{ block.shopify_attributes }}>
-            {%- if block.settings.image != blank -%}
-              {{ block.settings.image | image_url: width: 160 | image_tag: width: 64, height: 64, loading: 'lazy', alt: block.settings.label }}
-            {%- endif -%}
-            <span>{{ block.settings.label | escape }}</span>
-          </a>
-        {%- endfor -%}
-      </div>
-    {%- endif -%}
-
-    <nav class="ga-drawer__links" aria-label="Mobile navigation">
-      {%- assign drawer_menu = section.settings.mobile_menu -%}
-      {%- if drawer_menu != blank and drawer_menu.links.size > 0 -%}
-        {%- for link in drawer_menu.links -%}
-          <a href="{{ link.url }}" class="ga-drawer__link"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
-        {%- endfor -%}
-      {%- else -%}
-        <a href="{{ routes.root_url }}" class="ga-drawer__link">Home</a>
-        <a href="/pages/our-story" class="ga-drawer__link">Our Story &amp; Roots</a>
-        <a href="{{ routes.all_products_collection_url }}" class="ga-drawer__link">Shop All Products</a>
-        <a href="/pages/the-bilona-method" class="ga-drawer__link">The 5-Step Bilona Method</a>
-        <a href="/pages/mountain-cooperatives" class="ga-drawer__link">Mountain Cooperatives</a>
-        <a href="/pages/purity-lab-reports" class="ga-drawer__link">Purity Lab Reports</a>
-        <a href="/pages/frequently-asked-questions" class="ga-drawer__link">Frequently Asked Questions</a>
-        <a href="/pages/shipping-delivery" class="ga-drawer__link">Shipping &amp; Delivery</a>
-        <a href="/pages/refund-return-policies" class="ga-drawer__link">Refund &amp; Return Policies</a>
-        <a href="/pages/contact" class="ga-drawer__link">Contact</a>
-      {%- endif -%}
-    </nav>
-
-    {%- assign promo_blocks = section.blocks | where: 'type', 'promo_tile' -%}
-    {%- if promo_blocks.size > 0 -%}
-      <div class="ga-drawer__promos">
-        {%- for block in promo_blocks -%}
-          <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="ga-drawer__promo" {{ block.shopify_attributes }}>
-            <strong>{{ block.settings.label | escape }}</strong>
-          </a>
-        {%- endfor -%}
-      </div>
-    {%- endif -%}
-  </div>
-
-  <div class="ga-drawer__foot">
-    {%- if section.settings.whatsapp_number != blank -%}
-      <a href="https://wa.me/{{ section.settings.whatsapp_number | remove: '+' | remove: ' ' }}" class="ga-btn">WhatsApp us</a>
-    {%- endif -%}
-    <div class="ga-drawer__socials">
-      {%- if section.settings.phone_link != blank -%}
-        <a href="tel:{{ section.settings.phone_link | remove: ' ' }}">Call</a>
-      {%- endif -%}
-      {%- if section.settings.instagram_url != blank -%}
-        <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram</a>
-      {%- endif -%}
-      {%- if section.settings.youtube_url != blank -%}
-        <a href="{{ section.settings.youtube_url }}" target="_blank" rel="noopener noreferrer">YouTube</a>
-      {%- endif -%}
-    </div>
-  </div>
-</aside>
-
 <style>
   .ga-header {
     background-color: var(--ga-chuna);
@@ -522,6 +341,187 @@
     }
   }
 </style>
+<header class="ga-header{% if section.settings.sticky %} is-sticky{% endif %}" id="GaHeader">
+  <div class="ga-container ga-header__inner">
+    <!-- Mobile Menu Trigger -->
+    <button
+      type="button"
+      class="ga-icon-btn ga-header__menu-btn"
+      aria-label="Open menu"
+      aria-controls="GaMenuDrawer"
+      aria-expanded="false"
+      data-ga-drawer-open
+    >
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Brand Logo -->
+    <a href="{{ routes.root_url }}" class="ga-header__logo" aria-label="{{ shop.name | escape }}">
+      {%- if section.settings.logo != blank -%}
+        {%- assign logo_w = section.settings.logo_width | default: 130 -%}
+        {%- if section.settings.logo.aspect_ratio and section.settings.logo.aspect_ratio > 0 -%}
+          {%- assign logo_h = logo_w | divided_by: section.settings.logo.aspect_ratio | round -%}
+        {%- else -%}
+          {%- assign logo_h = logo_w -%}
+        {%- endif -%}
+        {%- assign logo_alt = section.settings.logo.alt | default: shop.name -%}
+        {{ section.settings.logo | image_url: width: 320 | image_tag:
+          class: 'ga-header__logo-img',
+          widths: '120, 220, 320',
+          sizes: '(max-width: 749px) 120px, 160px',
+          width: logo_w,
+          height: logo_h,
+          alt: logo_alt,
+          loading: 'eager'
+        }}
+      {%- else -%}
+        <span class="ga-header__wordmark" lang="hi">घर आँगन</span>
+      {%- endif -%}
+    </a>
+
+    <!-- Desktop Search Pill -->
+    <form action="{{ routes.search_url }}" method="get" role="search" class="ga-header__search">
+      <label for="GaHeaderSearch" class="visually-hidden">Search products</label>
+      <input
+        id="GaHeaderSearch"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ section.settings.search_placeholder | default: 'Search ghee, honey, dals, loon...' | escape }}"
+        class="ga-header__search-input"
+      >
+      <button type="submit" class="ga-header__search-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+      </button>
+    </form>
+
+    <!-- Desktop Nav -->
+    <nav class="ga-header__nav" aria-label="Primary navigation">
+      {%- if section.settings.menu != blank -%}
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}" class="ga-header__nav-link{% if link.active %} is-active{% endif %}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}" class="ga-header__nav-link">Shop all</a>
+      {%- endif -%}
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="ga-header__actions">
+      <a href="{{ routes.search_url }}" class="ga-icon-btn ga-header__mobile-search" aria-label="Search">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+      </a>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="ga-icon-btn ga-header__account" aria-label="Account">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+          </svg>
+        </a>
+      {%- endif -%}
+
+      <a href="{{ routes.cart_url }}" class="ga-header__cart" id="cart-icon-bubble" aria-label="Cart, {{ cart.item_count }} items">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 01-8 0"></path>
+        </svg>
+        <span class="ga-header__cart-label">Cart</span>
+        <span class="ga-header__cart-count" data-ga-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Drawer -->
+<div class="ga-drawer-backdrop" id="GaDrawerBackdrop" hidden></div>
+<aside class="ga-drawer" id="GaMenuDrawer" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+  <div class="ga-drawer__head">
+    <span class="ga-drawer__wordmark" lang="hi">घर आँगन</span>
+    <button type="button" class="ga-icon-btn" aria-label="Close menu" data-ga-drawer-close>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="ga-drawer__body">
+    {%- assign cat_blocks = section.blocks | where: 'type', 'category_tile' -%}
+    {%- if cat_blocks.size > 0 -%}
+      <div class="ga-drawer__cats">
+        {%- for block in cat_blocks -%}
+          <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="ga-drawer__cat-tile" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 160 | image_tag: width: 64, height: 64, loading: 'lazy', alt: block.settings.label }}
+            {%- endif -%}
+            <span>{{ block.settings.label | escape }}</span>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <nav class="ga-drawer__links" aria-label="Mobile navigation">
+      {%- assign drawer_menu = section.settings.mobile_menu -%}
+      {%- if drawer_menu != blank and drawer_menu.links.size > 0 -%}
+        {%- for link in drawer_menu.links -%}
+          <a href="{{ link.url }}" class="ga-drawer__link"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ routes.root_url }}" class="ga-drawer__link">Home</a>
+        <a href="/pages/our-story" class="ga-drawer__link">Our Story &amp; Roots</a>
+        <a href="{{ routes.all_products_collection_url }}" class="ga-drawer__link">Shop All Products</a>
+        <a href="/pages/the-bilona-method" class="ga-drawer__link">The 5-Step Bilona Method</a>
+        <a href="/pages/mountain-cooperatives" class="ga-drawer__link">Mountain Cooperatives</a>
+        <a href="/pages/purity-lab-reports" class="ga-drawer__link">Purity Lab Reports</a>
+        <a href="/pages/frequently-asked-questions" class="ga-drawer__link">Frequently Asked Questions</a>
+        <a href="/pages/shipping-delivery" class="ga-drawer__link">Shipping &amp; Delivery</a>
+        <a href="/pages/refund-return-policies" class="ga-drawer__link">Refund &amp; Return Policies</a>
+        <a href="/pages/contact" class="ga-drawer__link">Contact</a>
+      {%- endif -%}
+    </nav>
+
+    {%- assign promo_blocks = section.blocks | where: 'type', 'promo_tile' -%}
+    {%- if promo_blocks.size > 0 -%}
+      <div class="ga-drawer__promos">
+        {%- for block in promo_blocks -%}
+          <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="ga-drawer__promo" {{ block.shopify_attributes }}>
+            <strong>{{ block.settings.label | escape }}</strong>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="ga-drawer__foot">
+    {%- if section.settings.whatsapp_number != blank -%}
+      <a href="https://wa.me/{{ section.settings.whatsapp_number | remove: '+' | remove: ' ' }}" class="ga-btn">WhatsApp us</a>
+    {%- endif -%}
+    <div class="ga-drawer__socials">
+      {%- if section.settings.phone_link != blank -%}
+        <a href="tel:{{ section.settings.phone_link | remove: ' ' }}">Call</a>
+      {%- endif -%}
+      {%- if section.settings.instagram_url != blank -%}
+        <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram</a>
+      {%- endif -%}
+      {%- if section.settings.youtube_url != blank -%}
+        <a href="{{ section.settings.youtube_url }}" target="_blank" rel="noopener noreferrer">YouTube</a>
+      {%- endif -%}
+    </div>
+  </div>
+</aside>
+
 
 <script>
   (function() {
