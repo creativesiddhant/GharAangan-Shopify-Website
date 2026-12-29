@@ -35,11 +35,24 @@
             "button_label": "Shop honey",
             "link": "shopify://products/pahadi-honey-500g"
           }
+        },
+        "slide_XpFnTk": {
+          "type": "slide",
+          "settings": {
+            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_8.20.06_AM.jpg",
+            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_8.20.09_AM.jpg",
+            "show_text_overlay": false,
+            "heading": "Ghee, churned the Pahadi way",
+            "subtext": "Traditional bilona ghee and handcrafted Himalayan foods from Uttarakhand.",
+            "button_label": "Shop ghee",
+            "link": "shopify://products/a2-desi-pahadi-ghee-1l"
+          }
         }
       },
       "block_order": [
         "slide_1",
-        "slide_3"
+        "slide_3",
+        "slide_XpFnTk"
       ],
       "settings": {}
     },
