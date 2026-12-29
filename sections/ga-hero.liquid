@@ -39,14 +39,14 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: var(--ga-hero-ar-m, 3 / 4);
     object-fit: cover;
     object-position: center;
   }
   .ga-hero__placeholder {
     display: block;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: var(--ga-hero-ar-m, 3 / 4);
     background: linear-gradient(180deg, var(--ga-neela) 0%, var(--ga-deodar) 100%);
   }
   .ga-hero__scrim {
@@ -137,7 +137,7 @@
       align-items: center;
     }
     .ga-hero__img {
-      aspect-ratio: auto;
+      aspect-ratio: var(--ga-hero-ar-d, 16 / 9);
     }
     .ga-hero__placeholder {
       aspect-ratio: 16 / 9;
@@ -192,8 +192,8 @@
               width="{{ m_img.width | default: 1080 }}"
               height="{{ m_img.height | default: 1440 }}"
               alt="{{ hero_alt | escape }}"
-              class="ga-hero__img"
-              {% if is_first %}fetchpriority="high" loading="eager"{% else %}loading="lazy" decoding="async"{% endif %}
+              class="ga-hero__img" style="--ga-hero-ar-m: {{ m_img.aspect_ratio | default: 0.75 }}; --ga-hero-ar-d: {{ d_img.aspect_ratio | default: 1.7778 }};"
+              {% if is_first %}fetchpriority="high" loading="eager" decoding="sync"{% else %}loading="lazy" decoding="async"{% endif %}
             >
           </picture>
         {%- else -%}

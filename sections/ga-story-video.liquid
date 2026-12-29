@@ -206,7 +206,17 @@
       });
 
       if (ytHost) {
-        mountYouTube(!reduced);
+        if ('IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function (entries) {
+            if (entries.some(function (en) { return en.isIntersecting; })) {
+              obs.disconnect();
+              mountYouTube(!reduced);
+            }
+          }, { rootMargin: '300px 0px' });
+          obs.observe(root);
+        } else {
+          mountYouTube(!reduced);
+        }
       }
 
       if (nativeVid) {
