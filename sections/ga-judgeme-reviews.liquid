@@ -1,0 +1,226 @@
+{% comment %} GA: Judge.me Product Reviews styled in Ghar Aangan Dawn 2027 design system {% endcomment %}
+<section id="ga-product-reviews" class="ga-section ga-jm-section" aria-label="Customer Reviews">
+  <div class="ga-container">
+    {%- render 'ga-heading',
+      heading: section.settings.heading,
+      subtext: section.settings.subtext
+    -%}
+
+    <div class="ga-jm-wrap">
+      {% assign has_legacy = false %}
+      {% if product.metafields.judgeme.widget.size > 20 %}
+        {% assign has_legacy = true %}
+      {% endif %}
+      <div
+        id="judgeme_product_reviews"
+        class="jdgm-widget jdgm-review-widget"
+        data-product-title="{{ product.title | escape }}"
+        data-id="{{ product.id }}"
+        data-product-id="{{ product.id }}"
+        data-widget="review"
+        data-auto-install="false"
+        data-shop-reviews-count="{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}"
+        data-entry-point="review_widget.js"
+        data-entry-key="review-widget/main.js"
+      >
+        {% if has_legacy %}
+          <div class="jdgm-legacy-widget-content" style="display: none;">{{ product.metafields.judgeme.widget }}</div>
+        {% endif %}
+      </div>
+      {% if product.metafields.judgeme.review_widget_data %}
+        <script>window.jdgm = window.jdgm || {}; jdgm.data = jdgm.data || {}; jdgm.data.reviewWidget = jdgm.data.reviewWidget || {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }};</script>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ga-jm-section {
+    background-color: var(--ga-biswar);
+    border-top: 1px solid var(--ga-border);
+    border-bottom: 1px solid var(--ga-border);
+  }
+  .ga-jm-wrap .jdgm-widget.jdgm-review-widget {
+    background: transparent !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: var(--ga-font-body) !important;
+    color: var(--ga-ink) !important;
+  }
+  .ga-jm-wrap .jdgm-rev-widg__title {
+    display: none !important;
+  }
+  .ga-jm-wrap .jdgm-star {
+    color: var(--ga-ghee) !important;
+  }
+  .ga-jm-wrap .jdgm-star.jdgm--off {
+    color: var(--ga-border) !important;
+  }
+  .ga-jm-wrap .jdgm-rev-widg__header {
+    background: var(--ga-chuna) !important;
+    border: 1.5px solid var(--ga-border) !important;
+    border-radius: 16px !important;
+    padding: 24px 28px !important;
+    margin-bottom: 24px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 18px !important;
+  }
+  .ga-jm-wrap .jdgm-rev-widg__summary-score,
+  .ga-jm-wrap .jdgm-rev-widg__summary-average {
+    font-family: var(--ga-font-heading) !important;
+    color: var(--ga-deodar) !important;
+    font-weight: 800 !important;
+  }
+  .ga-jm-wrap .jdgm-rev-widg__summary-text {
+    font-family: var(--ga-font-body) !important;
+    color: var(--ga-ink) !important;
+    font-size: 15px !important;
+  }
+  .ga-jm-wrap .jdgm-histogram__bar-content {
+    background: var(--ga-ghee) !important;
+  }
+  .ga-jm-wrap .jdgm-histogram__bar {
+    background: var(--ga-biswar) !important;
+    border-radius: var(--ga-radius-chip) !important;
+  }
+  .ga-jm-wrap .jdgm-write-rev-link,
+  .ga-jm-wrap .jdgm-submit-rev {
+    background-color: var(--ga-geru) !important;
+    color: var(--ga-white) !important;
+    border: 0 !important;
+    border-bottom: 3px solid var(--ga-geru-dark) !important;
+    border-radius: var(--ga-radius-chip) !important;
+    min-height: 48px !important;
+    padding: 0 26px !important;
+    font-family: var(--ga-font-body) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+  }
+  .ga-jm-wrap .jdgm-write-rev-link:hover,
+  .ga-jm-wrap .jdgm-submit-rev:hover {
+    background-color: var(--ga-geru-dark) !important;
+  }
+  .ga-jm-wrap .jdgm-sort-dropdown,
+  .ga-jm-wrap .jdgm-all-reviews-rating-filter {
+    border: 1.5px solid var(--ga-border) !important;
+    border-radius: var(--ga-radius-chip) !important;
+    background: var(--ga-chuna) !important;
+    color: var(--ga-deodar) !important;
+    font-family: var(--ga-font-body) !important;
+    font-weight: 700 !important;
+    padding: 8px 16px !important;
+  }
+  .ga-jm-wrap .jdgm-rev {
+    background: var(--ga-chuna) !important;
+    border: 1px solid var(--ga-border) !important;
+    border-radius: 16px !important;
+    padding: 20px 24px !important;
+    margin-bottom: 14px !important;
+  }
+  .ga-jm-wrap .jdgm-rev__icon {
+    background: var(--ga-deodar) !important;
+    color: var(--ga-white) !important;
+    border-radius: 50% !important;
+  }
+  .ga-jm-wrap .jdgm-rev__author {
+    font-family: var(--ga-font-body) !important;
+    font-weight: 700 !important;
+    color: var(--ga-deodar) !important;
+  }
+  .ga-jm-wrap .jdgm-rev__buyer-badge {
+    background: rgba(31, 61, 43, 0.1) !important;
+    color: var(--ga-deodar) !important;
+    border-radius: var(--ga-radius-chip) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 2px 10px !important;
+  }
+  .ga-jm-wrap .jdgm-rev__title {
+    font-family: var(--ga-font-heading) !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    color: var(--ga-deodar) !important;
+  }
+  .ga-jm-wrap .jdgm-rev__body p {
+    font-family: var(--ga-font-body) !important;
+    font-size: 15.5px !important;
+    line-height: 1.55 !important;
+    color: var(--ga-ink) !important;
+  }
+  .ga-jm-wrap .jdgm-rev__pic-link img,
+  .ga-jm-wrap .jdgm-all-reviews__picture {
+    border-radius: 12px !important;
+    border: 1px solid var(--ga-border) !important;
+  }
+  .ga-jm-wrap .jdgm-form {
+    background: var(--ga-chuna) !important;
+    border: 1.5px solid var(--ga-border) !important;
+    border-radius: 16px !important;
+    padding: 24px !important;
+    margin-bottom: 24px !important;
+  }
+  .ga-jm-wrap .jdgm-form__title {
+    font-family: var(--ga-font-heading) !important;
+    color: var(--ga-deodar) !important;
+    font-weight: 800 !important;
+  }
+  .ga-jm-wrap .jdgm-form input,
+  .ga-jm-wrap .jdgm-form textarea {
+    border: 1.5px solid var(--ga-border) !important;
+    border-radius: 10px !important;
+    background: var(--ga-white) !important;
+    color: var(--ga-ink) !important;
+    font-family: var(--ga-font-body) !important;
+    padding: 10px 14px !important;
+  }
+  .ga-jm-wrap .jdgm-paginate__page {
+    border: 1px solid var(--ga-border) !important;
+    border-radius: 8px !important;
+    color: var(--ga-deodar) !important;
+    font-weight: 700 !important;
+    padding: 6px 14px !important;
+    margin: 0 3px !important;
+  }
+  .ga-jm-wrap .jdgm-paginate__page.jdgm-cur-page {
+    background: var(--ga-geru) !important;
+    border-color: var(--ga-geru) !important;
+    color: var(--ga-white) !important;
+  }
+  @media screen and (max-width: 749px) {
+    .ga-jm-wrap .jdgm-rev-widg__header {
+      padding: 18px !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      text-align: center !important;
+    }
+    .ga-jm-wrap .jdgm-write-rev-link,
+    .ga-jm-wrap .jdgm-submit-rev {
+      width: 100% !important;
+    }
+    .ga-jm-wrap .jdgm-rev {
+      padding: 16px !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Judge.me Reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer reviews" },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Honest taste, aroma, and quality reviews from families across India." }
+  ],
+  "presets": [
+    { "name": "GA Judge.me Reviews" }
+  ]
+}
+{% endschema %}

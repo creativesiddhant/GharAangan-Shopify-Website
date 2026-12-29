@@ -37,6 +37,13 @@
         "heading": "Stories from your aangans"
       }
     },
+    "ga_reviews": {
+      "type": "ga-judgeme-reviews",
+      "settings": {
+        "heading": "Customer reviews",
+        "subtext": "Honest taste, aroma, and quality reviews from families across India."
+      }
+    },
     "ga_faq": {
       "type": "ga-faq",
       "blocks": {
@@ -75,6 +82,7 @@
     "ga_bundle",
     "ga_proof",
     "ga_process",
+    "ga_reviews",
     "ga_video_reviews",
     "ga_faq",
     "ga_bestsellers"

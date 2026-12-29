@@ -70,8 +70,8 @@
       {%- endif -%}
 
       {%- if rating_val != blank and rating_cnt != blank and rating_cnt > 0 -%}
-        <a href="#MainContent" class="ga-pdp__rating">
-          <span style="color: var(--ga-geru);" aria-hidden="true">★</span>
+        <a href="#ga-product-reviews" class="ga-pdp__rating">
+          <span style="color: var(--ga-ghee);" aria-hidden="true">★</span>
           <span>{{ rating_val | round: 1 }} ({{ rating_cnt }} reviews)</span>
         </a>
       {%- endif -%}
@@ -93,10 +93,73 @@
         </p>
       </div>
 
-      <!-- Pack-Size Tiles (Sibling Products via ga.size_siblings) -->
-      {%- if siblings != blank and siblings.size > 1 -%}
-        <div>
-          <p class="ga-pdp__packs-label">Choose pack</p>
+      <!-- Pack-Size Selector (Automatic for 4 Ghee packs + metafield ga.size_siblings fallback) -->
+      {%- liquid
+        assign is_ghee_pack = false
+        if product.handle == 'a2-desi-pahadi-ghee-550ml' or product.handle == 'a2-desi-pahadi-ghee-1l' or product.handle == 'a2-desi-pahadi-ghee-2l' or product.handle == 'a2-desi-pahadi-ghee-5l'
+          assign is_ghee_pack = true
+        endif
+      -%}
+      {%- if is_ghee_pack -%}
+        {%- assign g_handles = 'a2-desi-pahadi-ghee-550ml,a2-desi-pahadi-ghee-1l,a2-desi-pahadi-ghee-2l,a2-desi-pahadi-ghee-5l' | split: ',' -%}
+        {%- assign g_labels = '550 ml,1 Litre,2 Litre,5 Litre' | split: ',' -%}
+        {%- assign g_litres_x100 = '55,100,200,500' | split: ',' -%}
+        <div class="ga-pdp__packs-wrap">
+          <div class="ga-pdp__packs-bar">
+            <p class="ga-pdp__packs-label">Choose Pack</p>
+            <span class="ga-pdp__packs-hint">More value in larger packs</span>
+          </div>
+          <div class="ga-pdp__packs ga-pdp__packs--ghee">
+            {%- for gh in g_handles -%}
+              {%- assign gp = all_products[gh] -%}
+              {%- if gp != blank and gp.id != blank -%}
+                {%- assign gv = gp.selected_or_first_available_variant -%}
+                {%- assign g_label = g_labels[forloop.index0] -%}
+                {%- assign g_l100 = g_litres_x100[forloop.index0] | plus: 0 -%}
+                {%- assign g_per_l = gv.price | times: 100 | divided_by: g_l100 -%}
+                {%- assign g_diff = 0 -%}
+                {%- assign g_pct = 0 -%}
+                {%- if gv.compare_at_price > gv.price -%}
+                  {%- assign g_diff = gv.compare_at_price | minus: gv.price -%}
+                  {%- assign g_pct = g_diff | times: 100 | divided_by: gv.compare_at_price -%}
+                {%- endif -%}
+                <a
+                  href="{{ gp.url }}"
+                  class="ga-pdp__pack{% if gp.id == product.id %} is-selected{% endif %}{% unless gv.available %} is-soldout{% endunless %}"
+                  {% if gp.id == product.id %}aria-current="page"{% endif %}
+                >
+                  <span class="ga-pdp__pack-head">
+                    <span class="ga-pdp__pack-name">{{ g_label }}</span>
+                    {%- if gh == 'a2-desi-pahadi-ghee-5l' -%}
+                      <span class="ga-pdp__pack-tag">Best value</span>
+                    {%- elsif gh == 'a2-desi-pahadi-ghee-1l' -%}
+                      <span class="ga-pdp__pack-tag ga-pdp__pack-tag--pop">Popular</span>
+                    {%- endif -%}
+                  </span>
+                  <span class="ga-pdp__pack-body">
+                    <span class="ga-pdp__pack-price">{{ gv.price | money_without_trailing_zeros }}</span>
+                    {%- if g_diff > 0 -%}
+                      <span class="ga-pdp__pack-save">
+                        <s>{{ gv.compare_at_price | money_without_trailing_zeros }}</s>
+                        {%- if g_diff == 30000 -%}
+                          <span>₹300 off</span>
+                        {%- elsif g_pct > 0 -%}
+                          <span>{{ g_pct }}% off</span>
+                        {%- endif -%}
+                      </span>
+                    {%- endif -%}
+                    <span class="ga-pdp__pack-unit">{{ g_per_l | money_without_trailing_zeros }}/L</span>
+                  </span>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- elsif siblings != blank and siblings.size > 1 -%}
+        <div class="ga-pdp__packs-wrap">
+          <div class="ga-pdp__packs-bar">
+            <p class="ga-pdp__packs-label">Choose Pack</p>
+          </div>
           <div class="ga-pdp__packs">
             {%- for sib in siblings -%}
               {%- assign sv = sib.selected_or_first_available_variant -%}
@@ -105,13 +168,17 @@
                 class="ga-pdp__pack{% if sib.id == product.id %} is-selected{% endif %}{% unless sv.available %} is-soldout{% endunless %}"
                 {% if sib.id == product.id %}aria-current="page"{% endif %}
               >
-                <span class="ga-pdp__pack-name">{{ sib.metafields.ga.card_title.value | default: sib.title | escape }}</span>
-                <span class="ga-pdp__pack-price">{{ sv.price | money }}</span>
-                {%- assign sq = sib.metafields.ga.net_quantity.value -%}
-                {%- assign su = sib.metafields.ga.unit.value -%}
-                {%- if sq != blank and sq > 0 and su != blank -%}
-                  <span class="ga-pdp__pack-unit">{{ sv.price | divided_by: sq | round | money }} / {{ su }}</span>
-                {%- endif -%}
+                <span class="ga-pdp__pack-head">
+                  <span class="ga-pdp__pack-name">{{ sib.metafields.ga.card_title.value | default: sib.title | escape }}</span>
+                </span>
+                <span class="ga-pdp__pack-body">
+                  <span class="ga-pdp__pack-price">{{ sv.price | money_without_trailing_zeros }}</span>
+                  {%- assign sq = sib.metafields.ga.net_quantity.value -%}
+                  {%- assign su = sib.metafields.ga.unit.value -%}
+                  {%- if sq != blank and sq > 0 and su != blank -%}
+                    <span class="ga-pdp__pack-unit">{{ sv.price | divided_by: sq | round | money_without_trailing_zeros }} / {{ su }}</span>
+                  {%- endif -%}
+                </span>
               </a>
             {%- endfor -%}
           </div>
@@ -157,6 +224,18 @@
           {% unless v.available %}disabled{% endunless %}
           onclick="var f=document.getElementById('GaMainProductForm');var id=f.querySelector('input[name=id]').value;var q=Math.max(1,parseInt(f.querySelector('input[name=quantity]').value,10)||1);fetch('{{ routes.cart_add_url }}.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:parseInt(id,10),quantity:q}]})}).then(function(r){if(!r.ok)throw new Error();window.location.href='/checkout';}).catch(function(){f.submit();});"
         >Buy now</button>
+
+        <!-- Verified by Razorpay Badge -->
+        <div class="ga-pdp__razorpay">
+          <img
+            src="https://cdn.shopify.com/s/files/1/1051/8131/5232/files/white_430x.png?v=1798516389"
+            alt="100% Secured &amp; Verified by Razorpay"
+            width="215"
+            height="42"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
       {%- endform -%}
 
       {%- if section.settings.delivery_note != blank -%}
