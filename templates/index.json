@@ -149,10 +149,34 @@
             "image": "shopify://shop_images/WhatsApp_Image_2026-08-21_at_2.49.14_AM_3.jpg",
             "alt": "Ghar Aangan A2 desi Pahadi ghee in Uttarakhand courtyard"
           }
+        },
+        "image_3gnffi": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_5.45.50_PM.jpg",
+            "alt": ""
+          }
+        },
+        "image_tdhR4y": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_5.45.44_PM_1.jpg",
+            "alt": ""
+          }
+        },
+        "image_QR6wyt": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_5.45.44_PM.jpg",
+            "alt": ""
+          }
         }
       },
       "block_order": [
-        "img_1"
+        "img_1",
+        "image_3gnffi",
+        "image_tdhR4y",
+        "image_QR6wyt"
       ],
       "settings": {
         "heading": "Back to the soil",
@@ -168,7 +192,8 @@
         "heading": "From our courtyard to yours",
         "subtext": "Muted by default — tap Unmute anytime for sound.",
         "video_id": "jLSVeNXRaRs",
-        "poster": "shopify://shop_images/WhatsApp_Image_2026-08-21_at_2.49.14_AM_3.jpg"
+        "poster": "shopify://shop_images/WhatsApp_Image_2026-08-21_at_2.49.14_AM_3.jpg",
+        "caption": ""
       }
     },
     "ga_bestsellers": {
@@ -235,8 +260,13 @@
       "type": "ga-proof",
       "settings": {
         "heading": "Tested, and here is the report",
+        "subtext": "Every jar of Ghar Aangan ghee is pure, unadulterated Himalayan cow milk fat crafted in Uttarakhand, verified for A2 beta-casein. Below is our lab testing analysis and production standards.",
+        "badge_label": "NABL Accredited Lab Verified",
         "batch": "",
         "test_date": "",
+        "card_title": "Laboratory Certificate of Analysis",
+        "card_subtext": "Conducted under standard food safety methods. Zero trace of adulterants, vegetable fats, starch, or chemical preservatives.",
+        "footnote": "* Testing performed by certified third-party analytical laboratory in accordance with FSSAI regulations. 100% single ingredient: Pahadi Cow Milk Fat (Tested A2).",
         "report_url": "",
         "honesty_heading": "Honest sourcing note",
         "honesty_text": "A1 or A2 status is defined by the beta-casein protein variant in milk, not by cow breed alone. We work directly with Uttarakhand farmers who rear Badri cattle, local Pahadi cattle, and other breeds including Jersey, batch-testing for A2 beta-casein with full transparency."
@@ -321,7 +351,8 @@
         "v9"
       ],
       "settings": {
-        "heading": "Stories from your aangans"
+        "heading": "Stories from your aangans",
+        "subtext": ""
       }
     },
     "ga_community": {
