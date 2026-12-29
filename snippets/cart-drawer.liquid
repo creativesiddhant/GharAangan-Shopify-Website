@@ -26,6 +26,8 @@
     if item.variant.compare_at_price > item.final_price
       assign item_saving = item.variant.compare_at_price | minus: item.final_price | times: item.quantity
       assign ga_total_savings = ga_total_savings | plus: item_saving
+    elsif item.line_level_total_discount > 0
+      assign ga_total_savings = ga_total_savings | plus: item.line_level_total_discount
     endif
   endfor
   assign ga_upsell_collection = settings.cart_drawer_collection | default: collections.all
@@ -150,8 +152,25 @@
                         {%- endif -%}
                         {%- if line_saving > 0 -%}
                           <span class="ga-cd-item__save">Save {{ line_saving | money }}</span>
+                        {%- elsif item.line_level_total_discount > 0 -%}
+                          <span class="ga-cd-item__save">Save {{ item.line_level_total_discount | money }}</span>
                         {%- endif -%}
                       </div>
+
+                      {%- if item.line_level_discount_allocations.size > 0 -%}
+                        <ul class="ga-cd-discounts" role="list" aria-label="Applied discounts">
+                          {%- for discount in item.line_level_discount_allocations -%}
+                            <li class="ga-cd-discount">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                              </svg>
+                              <span class="ga-cd-discount__title">{{ discount.discount_application.title | escape }}</span>
+                              <span class="ga-cd-discount__amt">−{{ discount.amount | money }}</span>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
 
                       <div class="ga-cd-item__controls">
                         <quantity-input class="quantity ga-qty-pill">
@@ -307,13 +326,18 @@
         {%- endif -%}
 
         <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
-          {%- if cart.cart_level_discount_applications.size > 0 -%}
-            <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
-              {%- for discount in cart.cart_level_discount_applications -%}
-                <li class="discounts__discount discounts__discount--end">
-                  {{- 'icon-discount.svg' | inline_asset_content -}}
-                  {{ discount.title | escape }}
-                  (-{{ discount.total_allocated_amount | money }})
+          {%- if cart.discount_applications.size > 0 -%}
+            <ul class="ga-cd-summary-discounts" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+              {%- for discount in cart.discount_applications -%}
+                <li class="ga-cd-summary-discount">
+                  <span class="ga-cd-summary-discount__label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                      <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                    </svg>
+                    <span>{{ discount.title | escape }}</span>
+                  </span>
+                  <span class="ga-cd-summary-discount__amt">−{{ discount.total_allocated_amount | money }}</span>
                 </li>
               {%- endfor -%}
             </ul>
