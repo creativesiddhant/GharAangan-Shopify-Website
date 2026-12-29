@@ -13,34 +13,6 @@
       <a href="mailto:{{ section.settings.email | escape }}" class="ga-btn ga-btn--secondary">Email us</a>
     </div>
 
-    <div class="ga-card ga-contact__legal" aria-label="Business and registration details">
-      <div class="ga-contact__legal-head">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          <path d="M9 12l2 2 4-4"></path>
-        </svg>
-        <span>Registered Business Details</span>
-      </div>
-      <dl class="ga-contact__legal-grid">
-        <div class="ga-contact__legal-item">
-          <dt>Legal Entity</dt>
-          <dd>{{ section.settings.legal_entity | default: 'Ghar Aangan' | escape }}</dd>
-        </div>
-        <div class="ga-contact__legal-item">
-          <dt>GST Identification Number (GSTIN)</dt>
-          <dd class="ga-contact__mono">{{ section.settings.gstin | default: '05BTTPL1718D1ZQ' | escape }}</dd>
-        </div>
-        <div class="ga-contact__legal-item">
-          <dt>Udyam MSME Registration</dt>
-          <dd class="ga-contact__mono">{{ section.settings.udyam | default: 'UDYAM-UK-07-0048388' | escape }}</dd>
-        </div>
-        <div class="ga-contact__legal-item">
-          <dt>State of Registration</dt>
-          <dd>{{ section.settings.reg_state | default: 'Uttarakhand (State Code: 05)' | escape }}</dd>
-        </div>
-      </dl>
-    </div>
-
     <div class="ga-card ga-contact__form-card">
       {%- form 'contact', class: 'ga-contact__form' -%}
         {%- if form.posted_successfully? -%}
@@ -122,56 +94,6 @@
     color: var(--ga-geru-dark);
     font-weight: 700;
   }
-  .ga-contact__legal {
-    padding: 18px 20px;
-    margin-bottom: 20px;
-    border-top: 3px solid var(--ga-deodar);
-  }
-  .ga-contact__legal-head {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--ga-font-heading);
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--ga-deodar);
-    margin-bottom: 14px;
-  }
-  .ga-contact__legal-head svg {
-    color: var(--ga-leaf);
-    flex-shrink: 0;
-  }
-  .ga-contact__legal-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin: 0;
-  }
-  .ga-contact__legal-item {
-    padding: 10px 12px;
-    background: var(--ga-biswar);
-    border: 1px solid var(--ga-border);
-    border-radius: 10px;
-  }
-  .ga-contact__legal-item dt {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--ga-geru);
-    margin: 0 0 3px;
-  }
-  .ga-contact__legal-item dd {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--ga-deodar);
-    word-break: break-word;
-  }
-  .ga-contact__mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: 0.02em;
-  }
   .ga-contact__addr-card {
     display: flex;
     align-items: flex-start;
@@ -211,13 +133,6 @@
     .ga-contact__quick {
       grid-template-columns: repeat(3, 1fr);
     }
-    .ga-contact__legal {
-      padding: 22px 28px;
-    }
-    .ga-contact__legal-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
     .ga-contact__addr-card {
       padding: 20px 28px;
       align-items: center;
@@ -233,11 +148,7 @@
     { "type": "text", "id": "subtext", "label": "Subtext", "default": "Questions about your order, ghee batches, or delivery? Reach us directly." },
     { "type": "text", "id": "phone", "label": "Phone / WhatsApp", "default": "+91 90272 48335" },
     { "type": "text", "id": "email", "label": "Email", "default": "gharaanganmani@gmail.com" },
-    { "type": "text", "id": "address", "label": "Address", "default": "Rajeev Nagar-1, Bindukhatta, Lalkuan, Nainital, Uttarakhand 262402" },
-    { "type": "text", "id": "legal_entity", "label": "Legal entity", "default": "Ghar Aangan" },
-    { "type": "text", "id": "gstin", "label": "GSTIN", "default": "05BTTPL1718D1ZQ" },
-    { "type": "text", "id": "udyam", "label": "Udyam MSME Registration", "default": "UDYAM-UK-07-0048388" },
-    { "type": "text", "id": "reg_state", "label": "State of Registration", "default": "Uttarakhand (State Code: 05)" }
+    { "type": "text", "id": "address", "label": "Address", "default": "Rajeev Nagar-1, Bindukhatta, Lalkuan, Nainital, Uttarakhand 262402" }
   ]
 }
 {% endschema %}
