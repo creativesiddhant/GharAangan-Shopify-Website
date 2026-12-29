@@ -33,8 +33,61 @@
     },
     "ga_video_reviews": {
       "type": "ga-video-reviews",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "video_id": "MIQTBn6N3pA",
+            "title": "Ghar Aangan Ghee Unboxing"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "video_id": "IKnymFl-grw",
+            "title": "Her Words Say It All | Testimonial by Muskan"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "video_id": "b3qP2A4LTlM",
+            "title": "From Uttarakhand to Punjab | Honest Review"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "video_id": "YdaODr29LMY",
+            "title": "When Women Support Women | Ghar Aangan"
+          }
+        },
+        "v5": {
+          "type": "video",
+          "settings": {
+            "video_id": "XwKeNwU-MCo",
+            "title": "Genuine Testimonial by Mohd Daniyal"
+          }
+        },
+        "v6": {
+          "type": "video",
+          "settings": {
+            "video_id": "2UanbLWqFSk",
+            "title": "A Little Girl's Honest Review"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ],
       "settings": {
-        "heading": "Stories from your aangans"
+        "heading": "Stories from your aangans",
+        "subtext": "Real homes, real kitchens — tap to watch"
       }
     },
     "ga_reviews": {
@@ -80,10 +133,10 @@
   "order": [
     "main",
     "ga_bundle",
+    "ga_video_reviews",
     "ga_proof",
     "ga_process",
     "ga_reviews",
-    "ga_video_reviews",
     "ga_faq",
     "ga_bestsellers"
   ]

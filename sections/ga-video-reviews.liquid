@@ -2,7 +2,7 @@
 {%- if section.blocks.size > 0 -%}
 <section class="ga-section">
   <div class="ga-container">
-    {%- render 'ga-heading', heading: section.settings.heading -%}
+    {%- render 'ga-heading', heading: section.settings.heading, subtext: section.settings.subtext -%}
   </div>
 
   <div class="ga-vrev__track">
@@ -104,7 +104,8 @@
 {
   "name": "GA Video Reviews",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Stories from your aangans" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Stories from your aangans" },
+    { "type": "text", "id": "subtext", "label": "Subtext", "info": "Optional short line below the heading" }
   ],
   "blocks": [
     {
