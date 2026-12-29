@@ -106,14 +106,11 @@
         </div>
       </div>
 
-      <!-- Enabled Payment Icons -->
-      {%- if shop.enabled_payment_types.size > 0 -%}
-        <div class="ga-footer__payments" role="group" aria-label="Accepted payment methods">
-          {%- for type in shop.enabled_payment_types -%}
-            {{ type | payment_type_svg_tag: class: 'ga-footer__pay-icon' }}
-          {%- endfor -%}
-        </div>
-      {%- endif -%}
+      <!-- Accepted Payment Icons (Visa & Mastercard — PayPal hidden) -->
+      <div class="ga-footer__payments" role="group" aria-label="Accepted payment methods">
+        {{ 'visa' | payment_type_svg_tag: class: 'ga-footer__pay-icon' }}
+        {{ 'master' | payment_type_svg_tag: class: 'ga-footer__pay-icon' }}
+      </div>
     </div>
   </div>
 
