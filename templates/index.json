@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "ga_hero": {
@@ -6,8 +15,8 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_10.51.29_PM.jpg",
-            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_10.45.05_PM.jpg",
+            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_5.56.13_AM.jpg",
+            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_5.54.27_AM.jpg",
             "show_text_overlay": false,
             "heading": "Ghee, churned the Pahadi way",
             "subtext": "Traditional bilona ghee and handcrafted Himalayan foods from Uttarakhand.",
@@ -18,8 +27,8 @@
         "slide_2": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_10.20.00_AM.jpg",
             "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_2.10.36_PM.jpg",
+            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_10.20.00_AM.jpg",
             "show_text_overlay": false,
             "heading": "From the Pahad, with Parampara",
             "subtext": "Explore our authentic Pahadi foods crafted with tradition and care.",
@@ -30,8 +39,8 @@
         "slide_3": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_11.55.10_AM.jpg",
             "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_2.10.41_PM.jpg",
+            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-11-17_at_11.55.10_AM.jpg",
             "show_text_overlay": false,
             "heading": "Ghar Jaisa Shuddh",
             "subtext": "Pure mountain honey, heirloom dals, pisyu loon, and mandua atta.",
@@ -40,26 +49,85 @@
           }
         }
       },
-      "block_order": ["slide_1", "slide_2", "slide_3"]
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {}
     },
     "ga_category_row": {
       "type": "ga-category-row",
       "blocks": {
-        "c_all": { "type": "category", "settings": { "label": "Shop all", "link": "shopify://collections/all" } },
-        "c_ghee": { "type": "category", "settings": { "label": "Ghee", "link": "shopify://products/a2-desi-pahadi-ghee-1l" } },
-        "c_honey": { "type": "category", "settings": { "label": "Honey", "link": "shopify://products/pahadi-honey-500g" } },
-        "c_dals": { "type": "category", "settings": { "label": "Dals", "link": "shopify://products/pahadi-rajma-kidney-beans" } },
-        "c_loon": { "type": "category", "settings": { "label": "Loon", "link": "shopify://products/pahadi-pisyu-loon-trio-combo-pack-300g" } },
-        "c_atta": { "type": "category", "settings": { "label": "Atta", "link": "shopify://products/pahadi-mandua-ka-aata-ragi" } }
+        "c_all": {
+          "type": "category",
+          "settings": {
+            "label": "Shop all",
+            "link": "shopify://collections/all"
+          }
+        },
+        "c_ghee": {
+          "type": "category",
+          "settings": {
+            "label": "Ghee",
+            "link": "shopify://products/a2-desi-pahadi-ghee-1l"
+          }
+        },
+        "c_honey": {
+          "type": "category",
+          "settings": {
+            "label": "Honey",
+            "link": "shopify://products/pahadi-honey-500g"
+          }
+        },
+        "c_dals": {
+          "type": "category",
+          "settings": {
+            "label": "Dals",
+            "link": "shopify://products/pahadi-rajma-kidney-beans"
+          }
+        },
+        "c_loon": {
+          "type": "category",
+          "settings": {
+            "label": "Loon",
+            "link": "shopify://products/pahadi-pisyu-loon-trio-combo-pack-300g"
+          }
+        },
+        "c_atta": {
+          "type": "category",
+          "settings": {
+            "label": "Atta",
+            "link": "shopify://products/pahadi-mandua-ka-aata-ragi"
+          }
+        }
       },
-      "block_order": ["c_all", "c_ghee", "c_honey", "c_dals", "c_loon", "c_atta"]
+      "block_order": [
+        "c_all",
+        "c_ghee",
+        "c_honey",
+        "c_dals",
+        "c_loon",
+        "c_atta"
+      ],
+      "settings": {
+        "heading": "Categories"
+      }
     },
     "ga_product_tabs": {
       "type": "ga-product-tabs",
       "blocks": {
-        "t_all": { "type": "tab", "settings": { "label": "All products", "collection": "all" } }
+        "t_all": {
+          "type": "tab",
+          "settings": {
+            "label": "All products",
+            "collection": "all"
+          }
+        }
       },
-      "block_order": ["t_all"],
+      "block_order": [
+        "t_all"
+      ],
       "settings": {
         "heading": "From our Pahadi kitchen",
         "mobile_limit": 6,
@@ -88,13 +156,49 @@
     "ga_process": {
       "type": "ga-process",
       "blocks": {
-        "s1": { "type": "step", "settings": { "title": "A2 Milk Sourcing", "text": "Fresh raw milk sourced daily from free-grazing Himalayan cattle herds, verified for A2 beta-casein." } },
-        "s2": { "type": "step", "settings": { "title": "Firewood Boiling", "text": "Milk is boiled slowly on earthen stoves using firewood, enhancing natural smoky aroma and sanitizing." } },
-        "s3": { "type": "step", "settings": { "title": "Earthen Curd Setting", "text": "The boiled milk is cooled and naturally cultured with curd starter overnight inside earthen pots." } },
-        "s4": { "type": "step", "settings": { "title": "Bilona Wooden Churn", "text": "The curd is churned back-and-forth slowly using traditional wooden whisks to extract pure unsalted butter." } },
-        "s5": { "type": "step", "settings": { "title": "Slow Melting", "text": "The fresh butter is simmered on wood fires until the water evaporates, leaving golden granular ghee." } }
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "A2 Milk Sourcing",
+            "text": "Fresh raw milk sourced daily from free-grazing Himalayan cattle herds, verified for A2 beta-casein."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Firewood Boiling",
+            "text": "Milk is boiled slowly on earthen stoves using firewood, enhancing natural smoky aroma and sanitizing."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Earthen Curd Setting",
+            "text": "The boiled milk is cooled and naturally cultured with curd starter overnight inside earthen pots."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Bilona Wooden Churn",
+            "text": "The curd is churned back-and-forth slowly using traditional wooden whisks to extract pure unsalted butter."
+          }
+        },
+        "s5": {
+          "type": "step",
+          "settings": {
+            "title": "Slow Melting",
+            "text": "The fresh butter is simmered on wood fires until the water evaporates, leaving golden granular ghee."
+          }
+        }
       },
-      "block_order": ["s1", "s2", "s3", "s4", "s5"],
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
       "settings": {
         "heading": "Five steps, no shortcuts",
         "button_label": "See the full method",
@@ -105,6 +209,9 @@
       "type": "ga-proof",
       "settings": {
         "heading": "Tested, and here is the report",
+        "batch": "",
+        "test_date": "",
+        "report_url": "",
         "honesty_heading": "Honest sourcing note",
         "honesty_text": "A1 or A2 status is defined by the beta-casein protein variant in milk, not by cow breed alone. We work directly with Uttarakhand farmers who rear Badri cattle, local Pahadi cattle, and other breeds including Jersey, batch-testing for A2 beta-casein with full transparency."
       }
@@ -112,17 +219,81 @@
     "ga_video_reviews": {
       "type": "ga-video-reviews",
       "blocks": {
-        "v1": { "type": "video", "settings": { "video_id": "IKnymFl-grw", "title": "Her Words Say It All | Testimonial by Muskan" } },
-        "v2": { "type": "video", "settings": { "video_id": "b3qP2A4LTlM", "title": "From Uttarakhand to Punjab | Honest Review" } },
-        "v3": { "type": "video", "settings": { "video_id": "YdaODr29LMY", "title": "When Women Support Women | Ghar Aangan" } },
-        "v4": { "type": "video", "settings": { "video_id": "XwKeNwU-MCo", "title": "Genuine Testimonial by Mohd Daniyal" } },
-        "v5": { "type": "video", "settings": { "video_id": "2UanbLWqFSk", "title": "A Little Girl's Honest Review" } },
-        "v6": { "type": "video", "settings": { "video_id": "MIQTBn6N3pA", "title": "Ghar Aangan Ghee Unboxing" } },
-        "v7": { "type": "video", "settings": { "video_id": "R-_jiqCnIOA", "title": "Every Customer, Every Smile" } },
-        "v8": { "type": "video", "settings": { "video_id": "sagu0lGNL68", "title": "Our Dedication to Every Customer" } },
-        "v9": { "type": "video", "settings": { "video_id": "EA36pnBhptA", "title": "Tiny Little Star Unboxes Ghar Aangan Ghee" } }
+        "v1": {
+          "type": "video",
+          "settings": {
+            "video_id": "IKnymFl-grw",
+            "title": "Her Words Say It All | Testimonial by Muskan"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "video_id": "b3qP2A4LTlM",
+            "title": "From Uttarakhand to Punjab | Honest Review"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "video_id": "YdaODr29LMY",
+            "title": "When Women Support Women | Ghar Aangan"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "video_id": "XwKeNwU-MCo",
+            "title": "Genuine Testimonial by Mohd Daniyal"
+          }
+        },
+        "v5": {
+          "type": "video",
+          "settings": {
+            "video_id": "2UanbLWqFSk",
+            "title": "A Little Girl's Honest Review"
+          }
+        },
+        "v6": {
+          "type": "video",
+          "settings": {
+            "video_id": "MIQTBn6N3pA",
+            "title": "Ghar Aangan Ghee Unboxing"
+          }
+        },
+        "v7": {
+          "type": "video",
+          "settings": {
+            "video_id": "R-_jiqCnIOA",
+            "title": "Every Customer, Every Smile"
+          }
+        },
+        "v8": {
+          "type": "video",
+          "settings": {
+            "video_id": "sagu0lGNL68",
+            "title": "Our Dedication to Every Customer"
+          }
+        },
+        "v9": {
+          "type": "video",
+          "settings": {
+            "video_id": "EA36pnBhptA",
+            "title": "Tiny Little Star Unboxes Ghar Aangan Ghee"
+          }
+        }
       },
-      "block_order": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9"],
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9"
+      ],
       "settings": {
         "heading": "Stories from your aangans"
       }
@@ -130,12 +301,41 @@
     "ga_community": {
       "type": "ga-community",
       "blocks": {
-        "i1": { "type": "tile", "settings": { "image": "shopify://shop_images/im1_1.jpg", "alt": "Ghar Aangan on Instagram" } },
-        "i2": { "type": "tile", "settings": { "image": "shopify://shop_images/im2.jpg", "alt": "Ghar Aangan Pahadi harvest" } },
-        "i3": { "type": "tile", "settings": { "image": "shopify://shop_images/im3.jpg", "alt": "Ghar Aangan bilona ghee" } },
-        "i4": { "type": "tile", "settings": { "image": "shopify://shop_images/im4.jpg", "alt": "Ghar Aangan Uttarakhand kitchen" } }
+        "i1": {
+          "type": "tile",
+          "settings": {
+            "link": "",
+            "alt": "Ghar Aangan on Instagram"
+          }
+        },
+        "i2": {
+          "type": "tile",
+          "settings": {
+            "link": "",
+            "alt": "Ghar Aangan Pahadi harvest"
+          }
+        },
+        "i3": {
+          "type": "tile",
+          "settings": {
+            "link": "",
+            "alt": "Ghar Aangan bilona ghee"
+          }
+        },
+        "i4": {
+          "type": "tile",
+          "settings": {
+            "link": "",
+            "alt": "Ghar Aangan Uttarakhand kitchen"
+          }
+        }
       },
-      "block_order": ["i1", "i2", "i3", "i4"],
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
       "settings": {
         "heading": "From our courtyard",
         "handle": "@officialgharaangan",
@@ -188,7 +388,14 @@
           }
         }
       },
-      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6"],
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
       "settings": {
         "heading": "Ask before you buy",
         "output_schema": true
