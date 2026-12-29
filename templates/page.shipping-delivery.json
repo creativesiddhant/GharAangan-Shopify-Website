@@ -1,0 +1,37 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ga-page-hero",
+      "settings": {
+        "eyebrow": "Ghar Jaisa Shuddh • Parampara Jaisa Anmol",
+        "heading": "Shipping, Customs, Delivery & Refund Policy",
+        "meta": "2026 Edition • Domestic India & Selected International Markets",
+        "intro": "From the hills of Uttarakhand to your home in India and across selected international destinations, we dispatch pure handcrafted A2 Bilona Cow Ghee and Himalayan staples with verified transparency and protective packaging.",
+        "show_contact_bar": true
+      },
+      "blocks": {
+        "a1": { "type": "anchor", "settings": { "label": "Domestic Shipping", "href": "#domestic-shipping" } },
+        "a2": { "type": "anchor", "settings": { "label": "International Policy", "href": "#international-shipping" } },
+        "a3": { "type": "anchor", "settings": { "label": "Rate Table", "href": "#shipping-rates-table" } },
+        "a4": { "type": "anchor", "settings": { "label": "Customs & Duties", "href": "#customs-charges" } },
+        "a5": { "type": "anchor", "settings": { "label": "Refunds & Cancellations", "href": "#cancellation-refunds" } },
+        "a6": { "type": "anchor", "settings": { "label": "Shipping FAQ", "href": "#shipping-faq" } }
+      },
+      "block_order": ["a1", "a2", "a3", "a4", "a5", "a6"]
+    },
+    "policy": {
+      "type": "ga-shipping-policy",
+      "settings": {}
+    },
+    "cta": {
+      "type": "ga-page-cta",
+      "settings": {
+        "eyebrow": "International & domestic support",
+        "heading": "Need Help With Your Shipment?",
+        "text": "For shipment updates, international orders, or damage inquiries, please reach out with your order number and details.",
+        "show_support_buttons": true
+      }
+    }
+  },
+  "order": ["hero", "policy", "cta"]
+}

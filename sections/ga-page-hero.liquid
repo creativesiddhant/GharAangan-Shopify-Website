@@ -1,0 +1,148 @@
+{% comment %} GA: Reusable editorial page hero band with optional anchor pills and mountain ridge divider {% endcomment %}
+<section class="ga-phero">
+  <div class="ga-container ga-phero__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="ga-phero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h1 class="ga-h1 ga-phero__title">{{ section.settings.heading | default: page.title | escape }}</h1>
+    {%- if section.settings.meta != blank -%}
+      <p class="ga-phero__meta">{{ section.settings.meta | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <p class="ga-phero__intro">{{ section.settings.intro | escape }}</p>
+    {%- endif -%}
+
+    {%- assign anchor_blocks = section.blocks | where: 'type', 'anchor' -%}
+    {%- if anchor_blocks.size > 0 -%}
+      <nav class="ga-phero__anchors" aria-label="Jump to section">
+        {%- for block in anchor_blocks -%}
+          <a href="{{ block.settings.href | escape }}" class="ga-phero__pill" {{ block.shopify_attributes }}>
+            {{ block.settings.label | escape }}
+          </a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+
+    {%- if section.settings.show_contact_bar -%}
+      <div class="ga-phero__contacts">
+        <a href="https://wa.me/919027248335" target="_blank" rel="noopener noreferrer">WhatsApp: <strong>+91 90272 48335</strong></a>
+        <a href="tel:+918887857035">Operations: <strong>+91 8887857035</strong></a>
+        <a href="mailto:gharaanganmani@gmail.com"><strong>gharaanganmani@gmail.com</strong></a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{%- render 'ga-ridge', next_color: 'var(--ga-biswar)' -%}
+
+<style>
+  .ga-phero {
+    background-color: var(--ga-deodar);
+    color: var(--ga-white);
+    padding-block: 48px 56px;
+    text-align: center;
+  }
+  .ga-phero__inner {
+    max-width: 820px;
+    margin-inline: auto;
+  }
+  .ga-phero__eyebrow {
+    font-family: var(--ga-font-body);
+    font-size: var(--ga-small);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ga-ghee);
+    margin: 0 0 12px;
+  }
+  .ga-phero__title {
+    color: var(--ga-white);
+    margin: 0 0 16px;
+  }
+  .ga-phero__meta {
+    font-size: var(--ga-small);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ga-ghee);
+    margin: 0 0 14px;
+    opacity: 0.92;
+  }
+  .ga-phero__intro {
+    font-size: var(--ga-body);
+    line-height: 1.65;
+    color: var(--ga-biswar);
+    margin: 0 auto;
+    max-width: 66ch;
+  }
+  .ga-phero__anchors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .ga-phero__pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--ga-radius-chip);
+    background: var(--ga-chuna);
+    color: var(--ga-deodar);
+    font-family: var(--ga-font-body);
+    font-size: var(--ga-small);
+    font-weight: 700;
+    text-decoration: none;
+    border: 1.5px solid var(--ga-border);
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+  .ga-phero__pill:hover {
+    background: var(--ga-geru);
+    border-color: var(--ga-geru);
+    color: var(--ga-white);
+  }
+  .ga-phero__contacts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 20px;
+    margin-top: 20px;
+    font-size: var(--ga-small);
+    color: var(--ga-biswar);
+  }
+  .ga-phero__contacts a {
+    color: var(--ga-biswar);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ga-ghee);
+    padding-bottom: 2px;
+  }
+  @media screen and (min-width: 990px) {
+    .ga-phero {
+      padding-block: 72px 84px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Page Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "meta", "label": "Meta line (optional)" },
+    { "type": "textarea", "id": "intro", "label": "Intro paragraph" },
+    { "type": "checkbox", "id": "show_contact_bar", "label": "Show WhatsApp / Phone / Email bar", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "anchor",
+      "name": "Jump anchor pill",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "href", "label": "Anchor link (e.g. #domestic-shipping)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "GA Page Hero" }]
+}
+{% endschema %}

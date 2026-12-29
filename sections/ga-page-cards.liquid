@@ -1,0 +1,95 @@
+{% comment %} GA: Reusable 3-column editorial card grid (Philosophy, Why Choose Us, Promises, Principles) {% endcomment %}
+{%- assign surface = section.settings.surface | default: 'chuna' -%}
+<section class="ga-section ga-pcards ga-pcards--{{ surface }}">
+  <div class="ga-container">
+    {%- render 'ga-heading', heading: section.settings.heading, subtext: section.settings.subtext -%}
+
+    <div class="ga-pcards__grid">
+      {%- for block in section.blocks -%}
+        <article class="ga-pcards__card" {{ block.shopify_attributes }}>
+          <span class="ga-pcards__mark" aria-hidden="true">✦</span>
+          <h3 class="ga-pcards__title">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.text != blank -%}
+            <p class="ga-pcards__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ga-pcards--biswar { background-color: var(--ga-biswar); }
+  .ga-pcards--chuna {
+    background-color: var(--ga-chuna);
+    border-top: 1px solid var(--ga-border);
+    border-bottom: 1px solid var(--ga-border);
+  }
+  .ga-pcards__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .ga-pcards__card {
+    background: var(--ga-chuna);
+    border: 1.5px solid var(--ga-border);
+    border-radius: var(--ga-radius-card);
+    padding: 24px 20px;
+  }
+  .ga-pcards--chuna .ga-pcards__card {
+    background: var(--ga-biswar);
+  }
+  .ga-pcards__mark {
+    display: inline-block;
+    font-size: 20px;
+    color: var(--ga-geru);
+    margin-bottom: 8px;
+  }
+  .ga-pcards__title {
+    font-family: var(--ga-font-heading);
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ga-deodar);
+    margin: 0 0 8px;
+  }
+  .ga-pcards__text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ga-ink);
+    margin: 0;
+  }
+  @media screen and (min-width: 750px) {
+    .ga-pcards__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .ga-pcards__card {
+      padding: 28px 24px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Page Cards",
+  "settings": [
+    { "type": "select", "id": "surface", "label": "Background", "default": "chuna", "options": [
+      { "value": "biswar", "label": "Biswar (warm cream)" },
+      { "value": "chuna", "label": "Chuna (light cream)" }
+    ]},
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "subtext", "label": "Subtext" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "GA Page Cards" }]
+}
+{% endschema %}

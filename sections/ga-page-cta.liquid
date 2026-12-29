@@ -1,0 +1,95 @@
+{% comment %} GA: Reusable Deodar CTA / Support band with Aipan strip above {% endcomment %}
+<div class="ga-aipan" role="presentation"></div>
+<section class="ga-pcta">
+  <div class="ga-container ga-pcta__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="ga-pcta__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h2 class="ga-h2 ga-pcta__title">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.text != blank -%}
+      <p class="ga-pcta__text">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+
+    <div class="ga-pcta__actions">
+      {%- if section.settings.primary_label != blank -%}
+        <a href="{{ section.settings.primary_link | default: '/collections/all' }}" class="ga-btn ga-btn--auto">
+          {{ section.settings.primary_label | escape }}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.show_support_buttons -%}
+        <a href="https://wa.me/919027248335" target="_blank" rel="noopener noreferrer" class="ga-btn ga-btn--auto ga-pcta__alt">
+          WhatsApp: +91 90272 48335
+        </a>
+        <a href="mailto:gharaanganmani@gmail.com" class="ga-btn ga-btn--auto ga-pcta__alt">
+          Email Support
+        </a>
+        <a href="tel:+918887857035" class="ga-btn ga-btn--auto ga-pcta__alt">
+          Call: +91 8887857035
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ga-pcta {
+    background-color: var(--ga-deodar);
+    color: var(--ga-white);
+    padding-block: 56px 64px;
+    text-align: center;
+  }
+  .ga-pcta__inner {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+  .ga-pcta__eyebrow {
+    font-size: var(--ga-small);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ga-ghee);
+    margin: 0 0 10px;
+  }
+  .ga-pcta__title {
+    color: var(--ga-white);
+    margin: 0 0 14px;
+  }
+  .ga-pcta__text {
+    font-size: var(--ga-body);
+    line-height: 1.65;
+    color: var(--ga-biswar);
+    margin: 0 auto 28px;
+    max-width: 58ch;
+  }
+  .ga-pcta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .ga-pcta__alt {
+    background-color: transparent;
+    border: 2px solid var(--ga-ghee);
+    border-bottom-width: 2px;
+    color: var(--ga-chuna);
+  }
+  .ga-pcta__alt:hover {
+    background-color: var(--ga-ghee);
+    color: var(--ga-deodar);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Page CTA",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Description" },
+    { "type": "text", "id": "primary_label", "label": "Primary button label" },
+    { "type": "url", "id": "primary_link", "label": "Primary button link" },
+    { "type": "checkbox", "id": "show_support_buttons", "label": "Show WhatsApp / Email / Call buttons", "default": false }
+  ],
+  "presets": [{ "name": "GA Page CTA" }]
+}
+{% endschema %}

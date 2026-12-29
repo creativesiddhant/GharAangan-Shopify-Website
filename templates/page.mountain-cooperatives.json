@@ -1,0 +1,82 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ga-page-hero",
+      "settings": {
+        "eyebrow": "Community & empowerment",
+        "heading": "Mountain Cooperatives",
+        "intro": "At Ghar Aangan, our mission goes beyond making pure A2 ghee. We collaborate directly with women-led self-help groups and small farming families across Uttarakhand, ensuring fair wages and preserving native heritage."
+      }
+    },
+    "courtyard": {
+      "type": "ga-page-split",
+      "settings": {
+        "surface": "chuna",
+        "reverse": false,
+        "ratio": "landscape",
+        "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_8.50.49_AM_960x.jpg?v=1798547939",
+        "image_alt": "Smiling woman in a yellow and pink sari milking a brown cow in a courtyard with her calf standing beside her.",
+        "object_position": "50% 22%",
+        "eyebrow": "Daily care in the courtyard",
+        "heading": "Rooted in Real Families",
+        "text_1": "Every morning begins with care for the cattle and respect for the land. Partner families handle sourcing directly in their own courtyards before curd setting and bilona churning.",
+        "text_2": "Keeping production local keeps skills, dignity, and earnings inside the village community."
+      }
+    },
+    "women": {
+      "type": "ga-page-split",
+      "settings": {
+        "surface": "biswar",
+        "reverse": true,
+        "ratio": "portrait",
+        "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_7.46.02_AM_960x.jpg?v=1798547939",
+        "image_alt": "Two women, one in a red kurta and an elder in a teal sari, sitting by lush green paddy fields with a young spotted calf.",
+        "object_position": "50% 22%",
+        "eyebrow": "Women-led self help groups",
+        "heading": "Women-Led Collective Growth",
+        "text_1": "Traditionally, women in the hills of Uttarakhand carry the daily work of dairy farming and household care while lacking direct economic independence. By partnering with village-level self-help groups (SHGs), women remain at the center of our ghee-making collectives.",
+        "text_2": "From curd-setting to wood-fired simmering and wooden Bilona churning, direct bank-transferred earnings help support children's education and family well-being."
+      }
+    },
+    "fair_trade": {
+      "type": "ga-page-split",
+      "settings": {
+        "surface": "chuna",
+        "reverse": false,
+        "ratio": "portrait",
+        "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_7.59.00_AM_960x.jpg?v=1798547939",
+        "image_alt": "Young woman harvesting fresh green fodder with a sickle in tall grass at golden hour.",
+        "object_position": "50% 25%",
+        "eyebrow": "Fair & sustainable",
+        "heading": "Fair Trade & Transparent Wages",
+        "text_1": "In typical industrial milk chains, middle brokers control pricing, leaving small-scale hill farmers underpaid. We work directly with farming families at transparent, direct-from-farm rates.",
+        "text_2": "This direct partnership supports cattle care and keeps traditional dairy farming a respected, viable livelihood."
+      }
+    },
+    "principles": {
+      "type": "ga-page-cards",
+      "settings": {
+        "surface": "biswar",
+        "heading": "How We Preserve Mountain Ecosystems",
+        "subtext": "Cooperative principles"
+      },
+      "blocks": {
+        "p1": { "type": "card", "settings": { "title": "Cattle Care", "text": "Supporting free-grazing Uttarakhand cattle fed on local grains and green mountain fodder, without hormones or artificial feeds." } },
+        "p2": { "type": "card", "settings": { "title": "Eco-Friendly Simmering", "text": "Using fallen pine needles and sustainably sourced dry firewood for heating curd and butter over clay stoves." } },
+        "p3": { "type": "card", "settings": { "title": "Preserving Folk Craft", "text": "Sustaining wooden Bilona churning helps keep traditional wood carving and hand-churning skills alive for the next generation." } }
+      },
+      "block_order": ["p1", "p2", "p3"]
+    },
+    "cta": {
+      "type": "ga-page-cta",
+      "settings": {
+        "eyebrow": "Support sustainable farming",
+        "heading": "Every Jar Empowers a Family",
+        "text": "When you choose Ghar Aangan, you support fair direct wages and traditional Uttarakhand food heritage.",
+        "primary_label": "Shop and support",
+        "primary_link": "/collections/all"
+      }
+    }
+  },
+  "order": ["hero", "courtyard", "women", "fair_trade", "principles", "cta"]
+}

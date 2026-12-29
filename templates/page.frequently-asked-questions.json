@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ga-page-hero",
+      "settings": {
+        "eyebrow": "Purity & service FAQs",
+        "heading": "Frequently Asked Questions",
+        "intro": "Straight answers on our Bilona ghee, cattle sourcing, domestic and international shipping, storage, and Uttarakhand pantry staples."
+      }
+    },
+    "faqs": {
+      "type": "ga-faq-groups",
+      "settings": {
+        "output_schema": true
+      },
+      "blocks": {
+        "g1": { "type": "group", "settings": { "title": "Product Purity & Ingredients" } },
+        "q1": { "type": "faq", "settings": { "question": "What makes Badri Cow Ghee different from normal cow ghee?", "answer": "Badri cattle are a recognised indigenous hill breed of Uttarakhand, associated with the state's steep terrain and livestock heritage. They free-graze on mountain pastures, herbs, and fresh foliage, yielding milk revered for generations in Pahadi households." } },
+        "q2": { "type": "faq", "settings": { "question": "Why do we see Jersey or different cow breeds in your videos? Does breed define A1 or A2?", "answer": "A1 or A2 status is determined by the beta-casein protein genetics in milk, not by cattle breed alone. At Ghar Aangan, we work directly with Uttarakhand farmers who rear Badri cattle, local Uttarakhand cattle, and other breeds including Jersey, batch-testing for verified A2 beta-casein while keeping breed identity and protein genetics distinct and transparent." } },
+        "q3": { "type": "faq", "settings": { "question": "What is the traditional Bilona churning process?", "answer": "First, A2 milk is boiled slowly over firewood. Second, it is cultured overnight into curd in earthen pots. Third, the curd is churned back-and-forth using a wooden whisk (Bilona) to extract butter. Fourth, the butter is slowly simmered over firewood into golden granular ghee." } },
+        "q4": { "type": "faq", "settings": { "question": "Does Ghar Aangan Ghee contain lactose or casein?", "answer": "During slow simmering, milk solids are separated and filtered out. Ghar Aangan ghee contains virtually no lactose or casein compared to whole milk or butter." } },
+        "q5": { "type": "faq", "settings": { "question": "Why is the texture of the ghee granular (danedaar)?", "answer": "A granular (danedaar) texture is a natural characteristic of traditional wood-fired Bilona ghee when cooled slowly at room temperature." } },
+        "g2": { "type": "group", "settings": { "title": "Shipping & Delivery" } },
+        "q6": { "type": "faq", "settings": { "question": "How long does domestic delivery take?", "answer": "We dispatch orders within 24 hours. Fast Delivery (Prepaid) takes 5 to 6 business days, while Standard Shipping (COD) takes 7 to 10 business days across India." } },
+        "q7": { "type": "faq", "settings": { "question": "What packaging do you use for shipping?", "answer": "Our 550 ml, 1 litre, and 2 litre ghee packs use glass jars. Our 5 litre ghee pack uses a traditional steel Dolchi. All orders are wrapped in protective shock-absorbent cushioning." } },
+        "q8": { "type": "faq", "settings": { "question": "What are your domestic shipping charges?", "answer": "Prepaid orders ship free across India. Standard COD shipping carries a ₹100 handling fee. COD is available on 550 ml and 1 L packs; 2 L and 5 L packs are Prepaid Only." } },
+        "q9": { "type": "faq", "settings": { "question": "Do you ship internationally and which countries do you ship to?", "answer": "Yes! International shipping is available to the USA, UAE, Australia, Saudi Arabia, and Singapore. Direct-to-consumer ghee orders to the UK and Canada are currently not activated due to destination dairy regulations. International orders are Prepaid Only." } },
+        "q10": { "type": "faq", "settings": { "question": "How much is international shipping and how is it calculated?", "answer": "Calculated by final packed shipment weight and destination. Default customer rates start from ₹4,499–₹5,999 for up to 1 kg packed weight, scaling up to 10 kg (a 5L steel Dolchi packed parcel is roughly 9 kg)." } },
+        "q11": { "type": "faq", "settings": { "question": "Are customs duties included and can additional charges apply?", "answer": "Shopify checkout duties/taxes are estimates. Carrier brokerage, disbursement, remote-area fees, or courier handling charges may still apply. Where genuine charges arise, Ghar Aangan provides documentation and requests payment via our official Razorpay link (https://razorpay.me/@gharaangan)." } },
+        "q12": { "type": "faq", "settings": { "question": "How long does international delivery take?", "answer": "Estimated express delivery is 7–15 days after dispatch. This is an estimate and may take longer due to customs checks, flights, weather, or public holidays." } },
+        "q13": { "type": "faq", "settings": { "question": "Can I cancel or get a refund for an international order?", "answer": "Cancellations requested before courier dispatch are eligible for refund of recoverable funds. Once dispatched, international freight is non-refundable. Opened food items are not eligible for subjective taste preference returns." } },
+        "q14": { "type": "faq", "settings": { "question": "Can I order Ghar Aangan ghee to the UK or Canada?", "answer": "Currently not active for the UK or Canada due to UK dairy veterinary residue plan rules and Canada's CFIA import clearance requirements." } },
+        "q15": { "type": "faq", "settings": { "question": "What if my glass jar arrives damaged in transit?", "answer": "Do not consume it. Share clear photos or an unboxing video of the outer carton, shipping label, and damaged jar so we can arrange a prompt replacement or refund." } },
+        "g3": { "type": "group", "settings": { "title": "Storage & Shelf Life" } },
+        "q16": { "type": "faq", "settings": { "question": "What is the shelf life of Ghar Aangan Ghee?", "answer": "Pure wood-fired Bilona ghee is highly stable and lasts 12–18 months at room temperature. Always store in a cool, dry place and use a clean, dry spoon." } },
+        "q17": { "type": "faq", "settings": { "question": "Should I refrigerate the ghee?", "answer": "No. Refrigeration introduces moisture and alters the granular texture. Keep it tightly sealed in your pantry away from direct sunlight." } },
+        "q18": { "type": "faq", "settings": { "question": "Why does the color or aroma vary slightly between jars?", "answer": "Our ghee is made in small batches. Natural variations in color and aroma occur depending on the seasonal pasture diet of the cattle." } },
+        "q19": { "type": "faq", "settings": { "question": "Can this ghee be used for high-heat cooking?", "answer": "Yes. Pure ghee has a high smoke point of approximately 250°C (482°F), making it well suited for everyday Indian cooking, tadka, and roasting." } },
+        "g4": { "type": "group", "settings": { "title": "Himalayan Staples & Seasonings" } },
+        "q20": { "type": "faq", "settings": { "question": "How is your Pahadi Gud (Jaggery) prepared?", "answer": "Prepared by slow wood-fired boiling of fresh sugarcane juice—unrefined and blended with traditional herbs, seeds, and dry fruits." } },
+        "q21": { "type": "faq", "settings": { "question": "What is Pisyu Loon and how is it made?", "answer": "Pisyu Loon is Uttarakhand's traditional flavored salt, hand-crushed on stone slabs (Sil-Batta) with native mountain herbs, seeds like bhaang, and red chilis." } },
+        "q22": { "type": "faq", "settings": { "question": "Is Mandua Ka Aata (Ragi) gluten-free?", "answer": "Yes, Mandua (finger millet) flour is naturally gluten-free and stone-ground slowly." } },
+        "q23": { "type": "faq", "settings": { "question": "Are your dals and pulses polished?", "answer": "No, our pulses (Rajma, Bhatt Ki Dal, Gauhat/Kulthi, and Lobia) are unpolished mountain-grown staples." } }
+      },
+      "block_order": [
+        "g1", "q1", "q2", "q3", "q4", "q5",
+        "g2", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15",
+        "g3", "q16", "q17", "q18", "q19",
+        "g4", "q20", "q21", "q22", "q23"
+      ]
+    },
+    "cta": {
+      "type": "ga-page-cta",
+      "settings": {
+        "eyebrow": "Have a question?",
+        "heading": "We're Happy to Help",
+        "text": "If you need help with an order or want to know more about our Uttarakhand staples, reach out anytime.",
+        "primary_label": "Contact us",
+        "primary_link": "/pages/contact",
+        "show_support_buttons": true
+      }
+    }
+  },
+  "order": ["hero", "faqs", "cta"]
+}

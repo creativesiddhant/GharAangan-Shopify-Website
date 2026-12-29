@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ga-page-hero",
+      "settings": {
+        "eyebrow": "Ghar Jaisa Shuddh • Parampara Jaisa Anmol",
+        "heading": "Refund, Return & Customer Support Policy",
+        "intro": "At Ghar Aangan, every jar matters to us. This policy clearly explains our return, replacement, cancellation, and refund principles for both domestic deliveries in India and international shipments.",
+        "show_contact_bar": true
+      }
+    },
+    "policy": {
+      "type": "ga-refund-policy",
+      "settings": {}
+    },
+    "cta": {
+      "type": "ga-page-cta",
+      "settings": {
+        "eyebrow": "Customer resolution desk",
+        "heading": "We Are Here To Assist You",
+        "text": "If you experience any issue with your delivery, contact our team with your order number and unboxing photographs.",
+        "show_support_buttons": true
+      }
+    }
+  },
+  "order": ["hero", "policy", "cta"]
+}

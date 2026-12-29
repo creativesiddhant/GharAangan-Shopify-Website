@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ga-page-hero",
+      "settings": {
+        "eyebrow": "Ancient Indian tradition",
+        "heading": "The Art of Earthen Bilona",
+        "intro": "Unlike industrial ghee made by separating fat from raw cream, our Himalayan ghee is handcrafted using the slow, traditional Bilona method—culturing whole milk into curd before churning by hand."
+      }
+    },
+    "lead": {
+      "type": "ga-page-split",
+      "settings": {
+        "surface": "chuna",
+        "reverse": false,
+        "ratio": "portrait",
+        "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_7.34.34_AM_960x.jpg?v=1798547939",
+        "image_alt": "Close-up of hands wearing green glass bangles milking a cow into a steel bucket of foaming raw milk.",
+        "object_position": "50% 50%",
+        "eyebrow": "From fresh whole milk",
+        "heading": "Handcrafted in Small Batches",
+        "text_1": "Every batch starts with fresh milk gathered directly from partner farming families in Uttarakhand, cultured overnight, and churned rhythmically with a wooden madhani.",
+        "text_2": "Slow simmering clarifies the butter into golden, granular (danedar) ghee with a warm, unmistakable aroma."
+      }
+    },
+    "bilona": {
+      "type": "ga-bilona-content",
+      "settings": {
+        "intro_heading": "Why curds, not cream?",
+        "intro_text": "Traditional practice teaches that true ghee is made by culturing whole A2 milk into curd, then churning the curd back and forth using a wooden whisk (Bilona). Culturing whole milk builds the natural butterfat structure and rich aroma that defines authentic Bilona ghee.",
+        "steps_heading": "Step-by-Step Vedic Method",
+        "steps_subtext": "The 5-step journey",
+        "compare_heading": "Ghar Aangan vs. Industrial Ghee"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "number": "01",
+            "title": "Sourcing Himalayan A2 Milk",
+            "text": "Every morning begins by collecting raw, fresh milk from free-grazing Uttarakhand cattle herds (including Badri and local cattle, verified for A2 beta-casein).",
+            "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_7.41.21_AM_960x.jpg?v=1798547939",
+            "image_alt": "Golden-hour portrait of a brown cow looking at the camera with her calf beside her.",
+            "object_position": "50% 30%"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "number": "02",
+            "title": "Boiling on Firewood",
+            "text": "The fresh milk is slow-boiled in heavy vessels over earthen stoves (Chulha) fueled with dry firewood. Slow heat naturally brings out a subtle smoky depth characteristic of traditional mountain ghee."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "number": "03",
+            "title": "Setting Curd in Clay Vessels",
+            "text": "The boiled milk is cooled to room temperature, inoculated with a traditional curd starter culture, and left to set overnight in thick earthen clay pots."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "number": "04",
+            "title": "Traditional Wooden Bilona Churn",
+            "text": "At sunrise, the set curd is churned back-and-forth using a wooden whisk (Bilona / madhani). This gentle rhythmic churning separates fresh unsalted butter (makkhan) from buttermilk.",
+            "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_7.34.33_AM_960x.jpg?v=1798547939",
+            "image_alt": "Woman in a yellow and orange sari pouring water into a bilona churn vessel with a wooden madhani and rope visible in the courtyard.",
+            "object_position": "50% 22%"
+          }
+        },
+        "s5": {
+          "type": "step",
+          "settings": {
+            "number": "05",
+            "title": "Slow Simmering & Granulation",
+            "text": "The freshly gathered butter is slowly simmered over firewood until moisture evaporates and clear golden ghee emerges. It is filtered and cooled naturally to form fine danedar grains.",
+            "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_7.59.19_AM_960x.jpg?v=1798547940",
+            "image_alt": "Woman in a turquoise dupatta carrying a golden jar of Ghar Aangan ghee on her head through green paddy fields.",
+            "object_position": "50% 18%"
+          }
+        },
+        "r1": { "type": "compare_row", "settings": { "feature": "Sourcing", "ours": "Badri & Uttarakhand cattle (batch-tested A2 beta-casein)", "other": "Mixed farm cow/buffalo milk (A1 + A2)" } },
+        "r2": { "type": "compare_row", "settings": { "feature": "Base Ingredient", "ours": "Fermented whole curd (traditional method)", "other": "Separated raw milk cream (Malai)" } },
+        "r3": { "type": "compare_row", "settings": { "feature": "Churning Tool", "ours": "Wooden whisk (Bilona) churn", "other": "High-speed centrifugal separators" } },
+        "r4": { "type": "compare_row", "settings": { "feature": "Heating Process", "ours": "Slow simmered on firewood", "other": "Rapid industrial steel boilers" } },
+        "r5": { "type": "compare_row", "settings": { "feature": "Purity", "ours": "Natural, granular, zero preservatives", "other": "May contain additives or colorants" } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5", "r1", "r2", "r3", "r4", "r5"]
+    },
+    "cta": {
+      "type": "ga-page-cta",
+      "settings": {
+        "eyebrow": "Taste traditional purity",
+        "heading": "Bring Bilona Ghee Home",
+        "text": "Experience the distinct aroma and granular (danedar) texture of our authentic Himalayan Bilona Ghee.",
+        "primary_label": "Shop Himalayan ghee",
+        "primary_link": "/collections/all"
+      }
+    }
+  },
+  "order": ["hero", "lead", "bilona", "cta"]
+}

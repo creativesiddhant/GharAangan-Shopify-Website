@@ -1,0 +1,133 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ga-page-hero",
+      "settings": {
+        "eyebrow": "Our roots & values",
+        "heading": "Ghar Jaisa Shuddh, Parampara Jaisa Anmol",
+        "intro": "At Ghar Aangan, we believe that food is more than nourishment—it is tradition, heritage, family, and trust. Inspired by the timeless kitchens of Uttarakhand, our mission is to reconnect modern families with authentic Himalayan foods prepared using traditional methods preserved for generations."
+      }
+    },
+    "lead": {
+      "type": "ga-page-split",
+      "settings": {
+        "surface": "biswar",
+        "reverse": false,
+        "ratio": "portrait",
+        "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_7.59.19_AM_960x.jpg?v=1798547940",
+        "image_alt": "Woman in a turquoise dupatta walking through lush green paddy fields carrying a golden jar of Ghar Aangan ghee on her head.",
+        "object_position": "50% 18%",
+        "eyebrow": "We are Ghar Aangan",
+        "heading": "Nourishing Families with Heritage",
+        "text_1": "Sourced directly from clean farms and smallholder families of Uttarakhand, our products bring the authentic, honest taste of the Himalayas right to your home courtyard.",
+        "text_2": "Every jar and pack reflects the simplicity of village life—prepared slowly in small batches, without shortcuts."
+      }
+    },
+    "founder": {
+      "type": "ga-page-split",
+      "settings": {
+        "surface": "chuna",
+        "reverse": true,
+        "ratio": "portrait",
+        "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_7.59.00_AM_960x.jpg?v=1798547939",
+        "image_alt": "Young woman harvesting fresh green fodder with a sickle in tall grass during golden hour.",
+        "object_position": "50% 25%",
+        "eyebrow": "The founder's journey",
+        "heading": "Back to the Soil",
+        "text_1": "Having grown up in the valleys of Uttarakhand, our founder witnessed the steady industrialization of food production and the gradual loss of traditional agricultural methods and kitchen heritage.",
+        "text_2": "Determined to preserve ancestral knowledge, they returned to rural farming communities in Uttarakhand—collaborating with local households and women's collectives to build a direct supply network bringing traditional foods straight to your doorstep."
+      }
+    },
+    "heritage": {
+      "type": "ga-page-split",
+      "settings": {
+        "surface": "biswar",
+        "reverse": false,
+        "ratio": "portrait",
+        "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_7.41.21_AM_960x.jpg?v=1798547939",
+        "image_alt": "Golden-hour close-up portrait of a brown cow looking toward the camera with her calf beside her.",
+        "object_position": "50% 30%",
+        "eyebrow": "Himalayan heritage",
+        "heading": "Purity from the Hills",
+        "text_1": "From handcrafted Bilona A2 Ghee sourced from Badri and local Uttarakhand cattle to mountain-grown grains, heritage pulses, natural jaggery, and traditional Himalayan seasonings, every product carries the warmth of home.",
+        "text_2": "We work directly with local farmers and communities to preserve food traditions while supporting sustainable livelihoods."
+      }
+    },
+    "philosophy": {
+      "type": "ga-page-cards",
+      "settings": {
+        "surface": "chuna",
+        "heading": "Purpose, Vision & Mission",
+        "subtext": "Our philosophy"
+      },
+      "blocks": {
+        "c1": { "type": "card", "settings": { "title": "Purpose", "text": "Revive Himalayan food traditions." } },
+        "c2": { "type": "card", "settings": { "title": "Vision", "text": "Become India's most trusted premium Himalayan food brand." } },
+        "c3": { "type": "card", "settings": { "title": "Mission", "text": "Preserve food heritage, support local farmers, promote sustainable agriculture, deliver handcrafted foods, and build trust through transparency." } }
+      },
+      "block_order": ["c1", "c2", "c3"]
+    },
+    "gallery": {
+      "type": "ga-page-gallery",
+      "settings": {
+        "heading": "From our courtyard & fields",
+        "subtext": "Real moments from the people and cattle behind Ghar Aangan."
+      },
+      "blocks": {
+        "p1": {
+          "type": "photo",
+          "settings": {
+            "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_7.34.34_AM_960x.jpg?v=1798547939",
+            "alt": "Close-up of hands wearing green glass bangles milking a cow into a steel bucket of foaming raw milk.",
+            "caption": "Morning fresh milk",
+            "object_position": "50% 50%"
+          }
+        },
+        "p2": {
+          "type": "photo",
+          "settings": {
+            "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_7.34.33_AM_960x.jpg?v=1798547939",
+            "alt": "Woman in a yellow and orange sari pouring water into a bilona churn vessel with a wooden madhani and rope in a courtyard.",
+            "caption": "Traditional bilona churn",
+            "object_position": "50% 25%"
+          }
+        },
+        "p3": {
+          "type": "photo",
+          "settings": {
+            "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_7.46.02_AM_960x.jpg?v=1798547939",
+            "alt": "Two women sitting beside lush green paddy fields with a young spotted calf.",
+            "caption": "Community & fields",
+            "object_position": "50% 22%"
+          }
+        }
+      },
+      "block_order": ["p1", "p2", "p3"]
+    },
+    "promise": {
+      "type": "ga-page-cards",
+      "settings": {
+        "surface": "chuna",
+        "heading": "The Ghar Aangan Promise",
+        "subtext": "Why families choose us"
+      },
+      "blocks": {
+        "w1": { "type": "card", "settings": { "title": "Traditional Processing", "text": "Slow wood-fired clarification, stone grinding, and hand-crushing on Sil-Batta preserving ancestral techniques." } },
+        "w2": { "type": "card", "settings": { "title": "Rural Empowerment", "text": "Supporting small hill farming families and women's collectives directly for sustainable livelihoods." } },
+        "w3": { "type": "card", "settings": { "title": "Honest Transparency", "text": "No preservatives, artificial colors, flavors, or palm oil. Prepared in small batches with third-party lab testing." } }
+      },
+      "block_order": ["w1", "w2", "w3"]
+    },
+    "cta": {
+      "type": "ga-page-cta",
+      "settings": {
+        "eyebrow": "Experience Himalayan nourishment",
+        "heading": "Bring the Himalayas to Your Home",
+        "text": "Enjoy traditional wood-fired Bilona ghee, heritage dals, jaggery, and hand-ground spices straight from Uttarakhand.",
+        "primary_label": "Shop our collection",
+        "primary_link": "/collections/all"
+      }
+    }
+  },
+  "order": ["hero", "lead", "founder", "heritage", "philosophy", "gallery", "promise", "cta"]
+}

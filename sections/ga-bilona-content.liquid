@@ -1,0 +1,239 @@
+{% comment %} GA: Bilona Method — intro, 5-step journey with optional photos & comparison table {% endcomment %}
+<section class="ga-section ga-bilona">
+  <div class="ga-container">
+    {%- if section.settings.intro_heading != blank -%}
+      <div class="ga-bilona__intro">
+        <h2 class="ga-h2 ga-bilona__intro-title">{{ section.settings.intro_heading | escape }}</h2>
+        <p class="ga-bilona__intro-text">{{ section.settings.intro_text | escape }}</p>
+      </div>
+    {%- endif -%}
+
+    {%- render 'ga-heading', heading: section.settings.steps_heading, subtext: section.settings.steps_subtext -%}
+
+    <div class="ga-bilona__steps">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'step' -%}
+          {%- assign has_img = false -%}
+          {%- if block.settings.image != blank or block.settings.image_url != blank -%}
+            {%- assign has_img = true -%}
+          {%- endif -%}
+          <article class="ga-bilona__step{% if has_img %} ga-bilona__step--media{% endif %}" {{ block.shopify_attributes }}>
+            <div class="ga-bilona__step-head">
+              <span class="ga-bilona__num" aria-hidden="true">{{ block.settings.number | escape }}</span>
+              <div>
+                <h3 class="ga-bilona__step-title">{{ block.settings.title | escape }}</h3>
+                <p class="ga-bilona__step-text">{{ block.settings.text | escape }}</p>
+              </div>
+            </div>
+            {%- if has_img -%}
+              <div class="ga-bilona__step-media">
+                {%- assign s_alt = block.settings.image_alt | default: block.settings.title -%}
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 720 | image_tag:
+                    class: 'ga-bilona__img',
+                    style: 'object-position: ' | append: block.settings.object_position | default: '50% 25%',
+                    width: block.settings.image.width,
+                    height: block.settings.image.height,
+                    loading: 'lazy',
+                    decoding: 'async',
+                    alt: s_alt
+                  }}
+                {%- else -%}
+                  <img
+                    src="{{ block.settings.image_url | escape }}"
+                    alt="{{ s_alt | escape }}"
+                    class="ga-bilona__img"
+                    width="640"
+                    height="800"
+                    style="object-position: {{ block.settings.object_position | default: '50% 25%' }};"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- assign rows = section.blocks | where: 'type', 'compare_row' -%}
+    {%- if rows.size > 0 -%}
+      <div class="ga-bilona__compare">
+        {%- render 'ga-heading', heading: section.settings.compare_heading -%}
+        <div class="ga-bilona__table-wrap">
+          <table class="ga-bilona__table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Ghar Aangan A2 Bilona Ghee</th>
+                <th>Commercial Brand Ghee</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for block in rows -%}
+                <tr {{ block.shopify_attributes }}>
+                  <td><strong>{{ block.settings.feature | escape }}</strong></td>
+                  <td class="ga-bilona__ours">{{ block.settings.ours | escape }}</td>
+                  <td>{{ block.settings.other | escape }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .ga-bilona { background-color: var(--ga-biswar); }
+  .ga-bilona__intro {
+    max-width: 760px;
+    margin: 0 auto 48px;
+    padding: 28px 24px;
+    text-align: center;
+    background: var(--ga-chuna);
+    border: 1.5px solid var(--ga-border);
+    border-radius: var(--ga-radius-card);
+  }
+  .ga-bilona__intro-title { color: var(--ga-deodar); margin: 0 0 12px; }
+  .ga-bilona__intro-text { font-size: var(--ga-body); line-height: 1.65; color: var(--ga-ink); margin: 0; }
+  .ga-bilona__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 980px;
+    margin: 0 auto 56px;
+  }
+  .ga-bilona__step {
+    background: var(--ga-chuna);
+    border: 1.5px solid var(--ga-border);
+    border-radius: var(--ga-radius-card);
+    padding: 24px 20px;
+    display: grid;
+    gap: 20px;
+    align-items: center;
+  }
+  .ga-bilona__step-head {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .ga-bilona__num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--ga-deodar);
+    color: var(--ga-ghee);
+    font-family: var(--ga-font-heading);
+    font-size: 22px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ga-bilona__step-title {
+    font-family: var(--ga-font-heading);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ga-deodar);
+    margin: 0 0 8px;
+  }
+  .ga-bilona__step-text {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ga-ink);
+    margin: 0;
+  }
+  .ga-bilona__step-media {
+    max-width: 340px;
+    width: 100%;
+    margin-inline: auto;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid var(--ga-border);
+  }
+  .ga-bilona__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .ga-bilona__compare { max-width: 980px; margin-inline: auto; }
+  .ga-bilona__table-wrap {
+    overflow-x: auto;
+    border: 1.5px solid var(--ga-deodar);
+    border-radius: var(--ga-radius-card);
+    background: var(--ga-chuna);
+  }
+  .ga-bilona__table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-size: 16px;
+    text-align: left;
+  }
+  .ga-bilona__table th {
+    background: var(--ga-deodar);
+    color: var(--ga-white);
+    padding: 16px;
+    font-family: var(--ga-font-heading);
+    font-weight: 800;
+  }
+  .ga-bilona__table td {
+    padding: 16px;
+    border-bottom: 1px solid var(--ga-border);
+    color: var(--ga-ink);
+    vertical-align: top;
+  }
+  .ga-bilona__table tr:nth-child(even) td { background: var(--ga-biswar); }
+  .ga-bilona__ours { color: var(--ga-deodar); font-weight: 700; }
+  @media screen and (min-width: 750px) {
+    .ga-bilona__step { padding: 32px; }
+    .ga-bilona__step--media {
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
+    }
+    .ga-bilona__step-media { max-width: 280px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GA Bilona Content",
+  "settings": [
+    { "type": "text", "id": "intro_heading", "label": "Intro heading", "default": "Why curds, not cream?" },
+    { "type": "textarea", "id": "intro_text", "label": "Intro text" },
+    { "type": "text", "id": "steps_heading", "label": "Steps heading", "default": "Step-by-Step Vedic Method" },
+    { "type": "text", "id": "steps_subtext", "label": "Steps subtext", "default": "The 5-step journey" },
+    { "type": "text", "id": "compare_heading", "label": "Comparison heading", "default": "Ghar Aangan vs. Industrial Ghee" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Method step",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Step number", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Description" },
+        { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+        { "type": "text", "id": "image_url", "label": "Image URL fallback (optional)" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text" },
+        { "type": "text", "id": "object_position", "label": "Focal point", "default": "50% 25%" }
+      ]
+    },
+    {
+      "type": "compare_row",
+      "name": "Comparison row",
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Feature" },
+        { "type": "text", "id": "ours", "label": "Ghar Aangan" },
+        { "type": "text", "id": "other", "label": "Commercial brand" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "GA Bilona Content" }]
+}
+{% endschema %}
