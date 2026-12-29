@@ -49,6 +49,7 @@
         "c_all": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/20261229_064851_0000.png",
             "label": "Shop all",
             "link": "shopify://collections/all"
           }
