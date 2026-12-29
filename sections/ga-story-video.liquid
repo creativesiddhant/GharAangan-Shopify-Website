@@ -94,7 +94,7 @@
   .ga-svid__sound {
     position: absolute;
     right: 14px;
-    bottom: 14px;
+    top: 14px;
     z-index: 4;
     display: inline-flex;
     align-items: center;
@@ -172,23 +172,49 @@
         var iframe = document.createElement('iframe');
         iframe.className = 'ga-svid__iframe';
         iframe.title = ytHost.dataset.gaSvidTitle || 'Story video';
-        iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
         iframe.allowFullscreen = true;
         iframe.setAttribute('playsinline', '1');
+        var origin = window.location && window.location.origin && window.location.origin !== 'null'
+          ? '&origin=' + encodeURIComponent(window.location.origin)
+          : '';
         iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
-          '?enablejsapi=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=' + encodeURIComponent(id) +
+          '?enablejsapi=1&playsinline=1&rel=0&modestbranding=1&controls=0&loop=1&playlist=' + encodeURIComponent(id) +
           '&mute=' + (muted ? '1' : '0') +
-          '&autoplay=' + (autoplay ? '1' : '0');
+          '&autoplay=' + (autoplay ? '1' : '0') +
+          origin;
+        iframe.addEventListener('load', function () {
+          try {
+            iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ga-svid-' + id }), '*');
+          } catch (_) {}
+        });
         ytHost.innerHTML = '';
         ytHost.appendChild(iframe);
         ytIframe = iframe;
         return iframe;
       }
 
-      function ytCommand(func) {
+      function ytCommand(func, args) {
         if (!ytIframe || !ytIframe.contentWindow) return;
-        ytIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: '' }), '*');
+        ytIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*');
       }
+
+      window.addEventListener('message', function (ev) {
+        if (!ytIframe || !ev.source || ev.source !== ytIframe.contentWindow) return;
+        var data = ev.data;
+        if (typeof data === 'string') {
+          try { data = JSON.parse(data); } catch (_) { return; }
+        }
+        if (!data) return;
+        var state = (data.event === 'onStateChange' && typeof data.info === 'number')
+          ? data.info
+          : (data.event === 'infoDelivery' && data.info && typeof data.info.playerState === 'number' ? data.info.playerState : null);
+        if (state === 0) {
+          ytCommand('seekTo', [0, true]);
+          ytCommand('playVideo');
+        }
+      });
 
       if (ytHost) {
         if ('IntersectionObserver' in window) {
@@ -204,9 +230,16 @@
         }
       }
 
-      if (nativeVid && reduced) {
-        nativeVid.removeAttribute('autoplay');
-        nativeVid.pause();
+      if (nativeVid) {
+        if (reduced) {
+          nativeVid.removeAttribute('autoplay');
+          nativeVid.pause();
+        } else {
+          nativeVid.addEventListener('ended', function () {
+            nativeVid.currentTime = 0;
+            nativeVid.play().catch(function () {});
+          });
+        }
       }
 
       if (btn) {
