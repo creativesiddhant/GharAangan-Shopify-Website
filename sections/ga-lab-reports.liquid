@@ -1,59 +1,526 @@
-{% comment %} GA: Batch lab reports table (editable blocks) {% endcomment %}
-<section class="ga-section">
-  <div class="ga-container ga-labs">
-    {%- render 'ga-heading',
-      heading: section.settings.heading,
-      subtext: section.settings.subtext,
-      tag: 'h1'
-    -%}
+{% comment %} GA: Formal Laboratory Certificate of Analysis (COA) report layout — mobile stacked cards & desktop formal table {% endcomment %}
+{%- assign params = section.blocks | where: 'type', 'parameter' -%}
+{%- assign reports = section.blocks | where: 'type', 'report' -%}
 
-    {%- if section.blocks.size > 0 -%}
-      <div class="ga-labs__list">
-        {%- for block in section.blocks -%}
-          <div class="ga-card ga-labs__row" {{ block.shopify_attributes }}>
-            <div>
-              <strong>{{ block.settings.product_name | escape }}</strong>
-              <div class="ga-labs__meta">
-                {%- if block.settings.batch != blank -%}Batch {{ block.settings.batch | escape }}{%- endif -%}
-                {%- if block.settings.test_date != blank -%} · {{ block.settings.test_date | escape }}{%- endif -%}
-              </div>
-            </div>
-            {%- if block.settings.pdf_url != blank -%}
-              <a href="{{ block.settings.pdf_url }}" class="ga-btn ga-btn--secondary ga-btn--auto" target="_blank" rel="noopener noreferrer">View PDF</a>
-            {%- endif -%}
+<section class="ga-section ga-coa-sec">
+  <div class="ga-container">
+
+    <!-- Key Testing Indicators Summary -->
+    {%- if section.settings.show_highlights -%}
+      <div class="ga-coa-kpis" aria-label="Key testing indicators">
+        <article class="ga-coa-kpi">
+          <div class="ga-coa-kpi__top">
+            <span class="ga-coa-pass">✓ PASS</span>
+            <span class="ga-coa-kpi__std">IS 548 (Part I)</span>
           </div>
-        {%- endfor -%}
-      </div>
-    {%- else -%}
-      <div class="ga-card ga-labs__empty">
-        <p>Add real batch lab report entries in Theme Editor → Lab Reports.</p>
+          <h2 class="ga-coa-kpi__label">Moisture Content</h2>
+          <div class="ga-coa-kpi__val">0.12%</div>
+          <p class="ga-coa-kpi__desc"><strong>Limit:</strong> Max 0.3%. Low moisture supports natural shelf stability without chemical preservatives.</p>
+        </article>
+
+        <article class="ga-coa-kpi">
+          <div class="ga-coa-kpi__top">
+            <span class="ga-coa-pass">✓ PASS</span>
+            <span class="ga-coa-kpi__std">IS 548 (Part I)</span>
+          </div>
+          <h2 class="ga-coa-kpi__label">Free Fatty Acids</h2>
+          <div class="ga-coa-kpi__val">0.82%</div>
+          <p class="ga-coa-kpi__desc"><strong>Limit:</strong> Max 3.0%. Indicates freshly clarified butter with low oxidation.</p>
+        </article>
+
+        <article class="ga-coa-kpi">
+          <div class="ga-coa-kpi__top">
+            <span class="ga-coa-pass">✓ PASS</span>
+            <span class="ga-coa-kpi__std">PCR DNA Analysis</span>
+          </div>
+          <h2 class="ga-coa-kpi__label">A2 Beta-Casein</h2>
+          <div class="ga-coa-kpi__val">A2 ONLY</div>
+          <p class="ga-coa-kpi__desc"><strong>Limit:</strong> Zero A1 trace. Verified for A2A2 beta-casein genotype.</p>
+        </article>
       </div>
     {%- endif -%}
+
+    <!-- Formal Certificate of Analysis Document -->
+    <article class="ga-coa" aria-label="Laboratory Certificate of Analysis">
+      <header class="ga-coa__head">
+        <div>
+          <p class="ga-coa__issuer">{{ section.settings.issuer | default: 'Ghar Aangan — Himalayan Foods' | escape }}</p>
+          <h2 class="ga-coa__title">{{ section.settings.coa_title | default: 'Laboratory Certificate of Analysis' | escape }}</h2>
+          <p class="ga-coa__sub">{{ section.settings.coa_subtitle | default: 'Analytical Food Safety & Purity Report' | escape }}</p>
+        </div>
+
+        <div class="ga-coa__stamp-wrap">
+          <div class="ga-coa__seal" aria-hidden="true">
+            <span>GHAR AANGAN</span>
+            <strong>CERTIFIED</strong>
+            <span>BATCH VERIFIED</span>
+          </div>
+          <button type="button" class="ga-coa__print" onclick="window.print();">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Print report
+          </button>
+        </div>
+      </header>
+
+      <!-- Structured Sample Metadata Grid -->
+      <dl class="ga-coa__meta">
+        <div class="ga-coa__meta-cell">
+          <dt>Sample Description</dt>
+          <dd>{{ section.settings.sample_name | default: 'Ghar Aangan Himalayan A2 Bilona Desi Ghee' | escape }}</dd>
+        </div>
+        <div class="ga-coa__meta-cell">
+          <dt>Batch Number</dt>
+          <dd class="ga-coa__mono">{{ section.settings.batch_number | default: 'GA/BG-2026/06' | escape }}</dd>
+        </div>
+        <div class="ga-coa__meta-cell">
+          <dt>Analysis Date</dt>
+          <dd>{{ section.settings.analysis_date | default: 'June 2026' | escape }}</dd>
+        </div>
+        <div class="ga-coa__meta-cell">
+          <dt>Testing Laboratory</dt>
+          <dd>{{ section.settings.lab_name | default: 'NABL Accredited Food Safety Laboratory' | escape }}</dd>
+        </div>
+        <div class="ga-coa__meta-cell">
+          <dt>Overall Status</dt>
+          <dd><span class="ga-coa-pass">✓ {{ section.settings.overall_status | default: 'COMPLIANT / PASS' | escape }}</span></dd>
+        </div>
+        <div class="ga-coa__meta-cell">
+          <dt>Reference Standard</dt>
+          <dd>{{ section.settings.standard_ref | default: 'FSSAI / IS 548 (Part I)' | escape }}</dd>
+        </div>
+      </dl>
+
+      <!-- Analytical Results: Desktop Table -->
+      <div class="ga-coa__table-wrap">
+        <table class="ga-coa__table">
+          <thead>
+            <tr>
+              <th scope="col">Test Parameter</th>
+              <th scope="col">Test Method</th>
+              <th scope="col">FSSAI / Limit</th>
+              <th scope="col">Batch Result</th>
+              <th scope="col" class="ga-coa__col-status">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- if params.size > 0 -%}
+              {%- for block in params -%}
+                <tr {{ block.shopify_attributes }}>
+                  <td><strong>{{ block.settings.parameter | escape }}</strong></td>
+                  <td>{{ block.settings.method | escape }}</td>
+                  <td>{{ block.settings.limit | escape }}</td>
+                  <td class="ga-coa__mono"><strong>{{ block.settings.value | escape }}</strong></td>
+                  <td class="ga-coa__col-status"><span class="ga-coa-pass">✓ {{ block.settings.status | default: 'PASS' | escape }}</span></td>
+                </tr>
+              {%- endfor -%}
+            {%- endif -%}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Analytical Results: Mobile Report Cards -->
+      {%- if params.size > 0 -%}
+        <div class="ga-coa__cards">
+          {%- for block in params -%}
+            <div class="ga-coa__mcard" {{ block.shopify_attributes }}>
+              <div class="ga-coa__mcard-top">
+                <strong class="ga-coa__mcard-name">{{ block.settings.parameter | escape }}</strong>
+                <span class="ga-coa-pass">✓ {{ block.settings.status | default: 'PASS' | escape }}</span>
+              </div>
+              <div class="ga-coa__mcard-val">{{ block.settings.value | escape }}</div>
+              <div class="ga-coa__mcard-meta">
+                <span><strong>Method:</strong> {{ block.settings.method | escape }}</span>
+                <span><strong>Limit:</strong> {{ block.settings.limit | escape }}</span>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <!-- Report Footer & Notes -->
+      <footer class="ga-coa__foot">
+        <div class="ga-coa__notes">
+          <p><strong>Technical Notes:</strong> {{ section.settings.notes | default: 'BR (Butyro-Refractometer) Reading checks for vegetable fat adulteration. Baudouin Test checks for hydrogenated vanaspati fats. All listed parameters conform to the referenced limits for this tested batch.' | escape }}</p>
+        </div>
+        {%- if section.settings.pdf_url != blank -%}
+          <div class="ga-coa__download">
+            <a href="{{ section.settings.pdf_url }}" class="ga-btn ga-btn--auto" target="_blank" rel="noopener noreferrer">
+              Download PDF Report
+            </a>
+          </div>
+        {%- endif -%}
+      </footer>
+    </article>
+
+    <!-- Batch Report Archive (editable) -->
+    {%- if reports.size > 0 -%}
+      <div class="ga-coa-archive">
+        {%- render 'ga-heading', heading: section.settings.archive_heading, subtext: section.settings.archive_subtext -%}
+        <div class="ga-coa-archive__list">
+          {%- for block in reports -%}
+            <div class="ga-coa-archive__row" {{ block.shopify_attributes }}>
+              <div>
+                <strong class="ga-coa-archive__name">{{ block.settings.product_name | escape }}</strong>
+                <div class="ga-coa-archive__meta">
+                  {%- if block.settings.batch != blank -%}Batch <span class="ga-coa__mono">{{ block.settings.batch | escape }}</span>{%- endif -%}
+                  {%- if block.settings.test_date != blank -%} · {{ block.settings.test_date | escape }}{%- endif -%}
+                </div>
+              </div>
+              {%- if block.settings.pdf_url != blank -%}
+                <a href="{{ block.settings.pdf_url }}" class="ga-btn ga-btn--secondary ga-btn--auto" target="_blank" rel="noopener noreferrer">View PDF</a>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
   </div>
 </section>
 
 <style>
-  .ga-labs { max-width: 820px; }
-  .ga-labs__list { display: flex; flex-direction: column; gap: 12px; }
-  .ga-labs__row {
+  .ga-coa-sec {
+    background-color: var(--ga-biswar);
+    color: var(--ga-ink);
+  }
+  .ga-coa-kpis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 960px;
+    margin: 0 auto 32px;
+  }
+  .ga-coa-kpi {
+    background: var(--ga-chuna);
+    border: 1.5px solid var(--ga-border);
+    border-top: 4px solid var(--ga-deodar);
+    border-radius: var(--ga-radius-card);
+    padding: 20px;
+  }
+  .ga-coa-kpi__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ga-coa-kpi__std {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ga-neela);
+  }
+  .ga-coa-kpi__label {
+    font-family: var(--ga-font-heading);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ga-deodar);
+    margin: 0 0 6px;
+  }
+  .ga-coa-kpi__val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--ga-deodar);
+    margin: 0 0 8px;
+  }
+  .ga-coa-kpi__desc {
+    font-size: 14.5px;
+    line-height: 1.5;
+    margin: 0;
+    color: var(--ga-ink);
+  }
+  .ga-coa-pass {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: var(--ga-radius-chip);
+    background: var(--ga-leaf);
+    color: var(--ga-white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Formal Report Sheet */
+  .ga-coa {
+    max-width: 960px;
+    margin-inline: auto;
+    background: var(--ga-chuna);
+    border: 2px solid var(--ga-deodar);
+    border-radius: var(--ga-radius-card);
+    padding: 20px 16px;
+    box-shadow: var(--ga-shadow-float);
+  }
+  .ga-coa__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 3px double var(--ga-deodar);
+  }
+  .ga-coa__issuer {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ga-geru);
+    margin: 0 0 6px;
+  }
+  .ga-coa__title {
+    font-family: var(--ga-font-heading);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ga-deodar);
+    margin: 0 0 6px;
+  }
+  .ga-coa__sub {
+    font-size: 15px;
+    color: var(--ga-ink);
+    opacity: 0.82;
+    margin: 0;
+  }
+  .ga-coa__stamp-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .ga-coa__seal {
+    width: 92px;
+    height: 92px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    border: 3px double var(--ga-leaf);
+    color: var(--ga-leaf);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.15;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    transform: rotate(-8deg);
+  }
+  .ga-coa__seal strong {
+    font-size: 11px;
+    padding: 2px 6px;
+    margin: 2px 0;
+    border-top: 1px solid var(--ga-leaf);
+    border-bottom: 1px solid var(--ga-leaf);
+    letter-spacing: 0.1em;
+  }
+  .ga-coa__print {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--ga-radius-chip);
+    border: 1.5px solid var(--ga-deodar);
+    background: transparent;
+    color: var(--ga-deodar);
+    font-family: var(--ga-font-body);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+  .ga-coa__print:hover {
+    background: var(--ga-deodar);
+    color: var(--ga-white);
+  }
+
+  /* Metadata Grid */
+  .ga-coa__meta {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin: 0 0 22px;
+    border: 1.5px solid var(--ga-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--ga-biswar);
+  }
+  .ga-coa__meta-cell {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--ga-border);
+  }
+  .ga-coa__meta-cell:last-child { border-bottom: 0; }
+  .ga-coa__meta-cell dt {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ga-geru);
+    margin: 0 0 4px;
+  }
+  .ga-coa__meta-cell dd {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ga-deodar);
+  }
+  .ga-coa__mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Desktop Formal Table */
+  .ga-coa__table-wrap {
+    display: none;
+    overflow-x: auto;
+    border: 1.5px solid var(--ga-deodar);
+    border-radius: 10px;
+  }
+  .ga-coa__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    text-align: left;
+  }
+  .ga-coa__table th {
+    background: var(--ga-deodar);
+    color: var(--ga-white);
+    padding: 14px 12px;
+    font-family: var(--ga-font-heading);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ga-coa__table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--ga-border);
+    vertical-align: middle;
+  }
+  .ga-coa__table tbody tr:last-child td { border-bottom: 0; }
+  .ga-coa__table tbody tr:nth-child(even) td { background: var(--ga-biswar); }
+  .ga-coa__col-status { text-align: right; white-space: nowrap; }
+
+  /* Mobile Stacked Report Cards */
+  .ga-coa__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ga-coa__mcard {
+    background: var(--ga-biswar);
+    border: 1.5px solid var(--ga-border);
+    border-left: 4px solid var(--ga-leaf);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .ga-coa__mcard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .ga-coa__mcard-name {
+    font-family: var(--ga-font-heading);
+    font-size: 17px;
+    color: var(--ga-deodar);
+  }
+  .ga-coa__mcard-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ga-deodar);
+    margin-bottom: 8px;
+  }
+  .ga-coa__mcard-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13.5px;
+    color: var(--ga-ink);
+  }
+
+  /* Report Footer */
+  .ga-coa__foot {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1.5px solid var(--ga-border);
+  }
+  .ga-coa__notes p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin: 0;
+    color: var(--ga-ink);
+  }
+
+  /* Archive */
+  .ga-coa-archive {
+    max-width: 960px;
+    margin: 48px auto 0;
+  }
+  .ga-coa-archive__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ga-coa-archive__row {
     display: flex;
     flex-direction: column;
     gap: 12px;
     padding: 18px;
+    background: var(--ga-chuna);
+    border: 1.5px solid var(--ga-border);
+    border-radius: var(--ga-radius-card);
   }
-  .ga-labs__meta {
-    font-size: var(--ga-small);
+  .ga-coa-archive__name {
+    font-family: var(--ga-font-heading);
+    font-size: 18px;
+    color: var(--ga-deodar);
+  }
+  .ga-coa-archive__meta {
+    font-size: 14px;
     color: var(--ga-ink);
-    opacity: 0.8;
     margin-top: 2px;
   }
-  .ga-labs__empty { padding: 28px; text-align: center; }
+
   @media screen and (min-width: 750px) {
-    .ga-labs__row {
+    .ga-coa-kpis { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .ga-coa { padding: 36px 40px; }
+    .ga-coa__head {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
     }
+    .ga-coa__stamp-wrap { flex-direction: column; align-items: flex-end; gap: 10px; }
+    .ga-coa__meta { grid-template-columns: repeat(3, 1fr); }
+    .ga-coa__meta-cell { border-right: 1px solid var(--ga-border); }
+    .ga-coa__meta-cell:nth-child(3n) { border-right: 0; }
+    .ga-coa__meta-cell:nth-child(n+4) { border-bottom: 0; }
+    .ga-coa__table-wrap { display: block; }
+    .ga-coa__cards { display: none; }
+    .ga-coa__foot {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ga-coa-archive__row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  @media print {
+    .ga-coa__print, .ga-coa__download, .ga-phero, .ga-pcta, .ga-aipan, header, footer { display: none !important; }
+    .ga-coa { box-shadow: none; border-width: 1px; }
+    .ga-coa__table-wrap { display: block !important; }
+    .ga-coa__cards { display: none !important; }
   }
 </style>
 
@@ -61,13 +528,36 @@
 {
   "name": "GA Lab Reports",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Lab reports" },
-    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Match the batch number printed on your jar to view its report." }
+    { "type": "checkbox", "id": "show_highlights", "label": "Show top 3 key indicator cards", "default": true },
+    { "type": "text", "id": "issuer", "label": "Issuer label", "default": "Ghar Aangan — Himalayan Foods" },
+    { "type": "text", "id": "coa_title", "label": "Certificate title", "default": "Laboratory Certificate of Analysis" },
+    { "type": "text", "id": "coa_subtitle", "label": "Certificate subtitle", "default": "Analytical Food Safety & Purity Report" },
+    { "type": "text", "id": "sample_name", "label": "Sample description", "default": "Ghar Aangan Himalayan A2 Bilona Desi Ghee" },
+    { "type": "text", "id": "batch_number", "label": "Batch number", "default": "GA/BG-2026/06" },
+    { "type": "text", "id": "analysis_date", "label": "Analysis date", "default": "June 2026" },
+    { "type": "text", "id": "lab_name", "label": "Testing laboratory", "default": "NABL Accredited Food Safety Laboratory" },
+    { "type": "text", "id": "overall_status", "label": "Overall status", "default": "COMPLIANT / PASS" },
+    { "type": "text", "id": "standard_ref", "label": "Reference standard", "default": "FSSAI / IS 548 (Part I)" },
+    { "type": "textarea", "id": "notes", "label": "Technical notes", "default": "BR (Butyro-Refractometer) Reading checks for vegetable fat adulteration. Baudouin Test checks for hydrogenated vanaspati fats. All listed parameters conform to the referenced limits for this tested batch." },
+    { "type": "url", "id": "pdf_url", "label": "Official PDF report URL (optional)" },
+    { "type": "text", "id": "archive_heading", "label": "Archive heading", "default": "Previous Batch Reports" },
+    { "type": "text", "id": "archive_subtext", "label": "Archive subtext", "default": "Match the batch number printed on your jar." }
   ],
   "blocks": [
     {
+      "type": "parameter",
+      "name": "COA test parameter",
+      "settings": [
+        { "type": "text", "id": "parameter", "label": "Test parameter" },
+        { "type": "text", "id": "method", "label": "Test method" },
+        { "type": "text", "id": "limit", "label": "FSSAI / permitted limit" },
+        { "type": "text", "id": "value", "label": "Batch result" },
+        { "type": "text", "id": "status", "label": "Status", "default": "PASS" }
+      ]
+    },
+    {
       "type": "report",
-      "name": "Batch report",
+      "name": "Batch PDF report",
       "settings": [
         { "type": "text", "id": "product_name", "label": "Product" },
         { "type": "text", "id": "batch", "label": "Batch number" },

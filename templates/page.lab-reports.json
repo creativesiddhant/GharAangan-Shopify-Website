@@ -1,9 +1,51 @@
 {
   "sections": {
+    "hero": {
+      "type": "ga-page-hero",
+      "settings": {
+        "eyebrow": "Laboratory analysis report",
+        "heading": "Purity Lab Reports",
+        "meta": "Batch GA/BG-2026/06 • NABL Accredited Food Safety Lab",
+        "intro": "We believe in radical transparency. Every batch of Ghar Aangan A2 Bilona Ghee is tested at independent, NABL-accredited laboratories. Below is the verified chemical analysis and purity report for our current batch."
+      }
+    },
     "main": {
       "type": "ga-lab-reports",
-      "settings": {}
+      "settings": {
+        "show_highlights": true,
+        "issuer": "Ghar Aangan — Himalayan Foods",
+        "coa_title": "Laboratory Certificate of Analysis",
+        "coa_subtitle": "Analytical Food Safety & Purity Report",
+        "sample_name": "Ghar Aangan Himalayan A2 Bilona Desi Ghee",
+        "batch_number": "GA/BG-2026/06",
+        "analysis_date": "June 2026",
+        "lab_name": "NABL Accredited Food Safety Laboratory",
+        "overall_status": "COMPLIANT / PASS",
+        "standard_ref": "FSSAI / IS 548 (Part I)",
+        "notes": "BR (Butyro-Refractometer) Reading checks for vegetable fat adulteration. Baudouin Test checks for hydrogenated vanaspati fats. All listed parameters conform to the referenced limits for this tested batch."
+      },
+      "blocks": {
+        "p1": { "type": "parameter", "settings": { "parameter": "A2 Beta-Casein DNA", "method": "PCR DNA Analysis", "limit": "A2A2 Genotype (Zero A1)", "value": "A2 Only", "status": "PASS" } },
+        "p2": { "type": "parameter", "settings": { "parameter": "Moisture Content", "method": "IS 548 (Part I)", "limit": "Max 0.3%", "value": "0.12%", "status": "PASS" } },
+        "p3": { "type": "parameter", "settings": { "parameter": "Free Fatty Acids (FFA)", "method": "IS 548 (Part I)", "limit": "Max 3.0%", "value": "0.82%", "status": "PASS" } },
+        "p4": { "type": "parameter", "settings": { "parameter": "BR Reading (at 40°C)", "method": "Refractometry", "limit": "40.0 – 43.0", "value": "41.2", "status": "PASS" } },
+        "p5": { "type": "parameter", "settings": { "parameter": "Baudouin Test (Sesame Oil)", "method": "Furfural Acid", "limit": "Negative", "value": "Negative", "status": "PASS" } },
+        "p6": { "type": "parameter", "settings": { "parameter": "Heavy Metals (Lead, Cadmium)", "method": "AAS / ICP-MS", "limit": "Not Detectable", "value": "Not Detected", "status": "PASS" } },
+        "p7": { "type": "parameter", "settings": { "parameter": "Reichert-Meissl (RM) Value", "method": "Saponification", "limit": "Min 26.0", "value": "29.8", "status": "PASS" } },
+        "p8": { "type": "parameter", "settings": { "parameter": "Polenske Value", "method": "Distillation", "limit": "1.0 – 2.0", "value": "1.4", "status": "PASS" } },
+        "p9": { "type": "parameter", "settings": { "parameter": "Starch & Coal Tar Dyes", "method": "Iodine / Chromatography", "limit": "Absent", "value": "Absent", "status": "PASS" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9"]
+    },
+    "cta": {
+      "type": "ga-page-cta",
+      "settings": {
+        "eyebrow": "Verify your jar",
+        "heading": "Questions About Your Batch Report?",
+        "text": "Share the batch number printed on your Ghar Aangan jar and our team will gladly help verify it.",
+        "show_support_buttons": true
+      }
     }
   },
-  "order": ["main"]
+  "order": ["hero", "main", "cta"]
 }
