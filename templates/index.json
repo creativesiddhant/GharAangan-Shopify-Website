@@ -444,6 +444,18 @@
         "heading": "Ask before you buy",
         "output_schema": true
       }
+    },
+    "ga_amazon": {
+      "type": "ga-amazon-banner",
+      "settings": {
+        "image_url": "https://cdn.shopify.com/s/files/1/1051/8131/5232/files/WhatsApp_Image_2026-12-29_at_10.35.58_PM_960x.jpg?v=1798564022",
+        "image_alt": "Ghar Aangan A2 Bilona Ghee available at Amazon.in with Himalayan mountain village backdrop",
+        "eyebrow": "Also on marketplace",
+        "heading": "Also available on Amazon.in",
+        "text": "Our A2 Bilona Ghee range is now listed there too — stay here for our full Pahadi pantry, or shop on Amazon if that’s what you prefer.",
+        "button_label": "View on Amazon.in",
+        "button_link": "https://www.amazon.in/l/27943762031?me=AF6AO1KAK0S82&ref_=ssf_share"
+      }
     }
   },
   "order": [
@@ -457,6 +469,7 @@
     "ga_proof",
     "ga_video_reviews",
     "ga_community",
-    "ga_faq"
+    "ga_faq",
+    "ga_amazon"
   ]
 }
