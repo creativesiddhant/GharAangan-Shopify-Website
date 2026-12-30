@@ -377,42 +377,56 @@
   color: var(--ga-leaf);
 }
 
-/* Verified by Razorpay Trust Strip (sleek compact inline bar) */
+/* Verified by Razorpay Trust Caption (quiet, unboxed reassurance below Buy now) */
 .ga-pdp__razorpay {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
   margin-top: 10px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--ga-chuna);
-  border: 1px solid var(--ga-border);
+  padding: 2px 4px;
+  background: transparent;
+  border: 0;
 }
 
 .ga-pdp__razorpay-text {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ga-deodar);
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ga-ink);
+  opacity: 0.78;
   white-space: nowrap;
+}
+
+.ga-pdp__razorpay-text svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0.85;
 }
 
 .ga-pdp__razorpay img {
   display: block;
-  height: 44px;
+  height: 24px;
   width: auto;
-  max-width: 150px;
-  border-radius: 6px;
+  max-width: 88px;
+  border-radius: 4px;
   object-fit: contain;
+  opacity: 0.92;
 }
 
 @media screen and (min-width: 750px) {
+  .ga-pdp__razorpay {
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .ga-pdp__razorpay-text {
+    font-size: 13px;
+  }
   .ga-pdp__razorpay img {
-    height: 48px;
-    max-width: 168px;
+    height: 26px;
+    max-width: 96px;
   }
 }
 
