@@ -294,4 +294,29 @@
       announce('Copy code: ' + code);
     }
   });
+
+  /* Sync cart count & drawer when returning via Back button (bfcache) from checkout or another page */
+  function refreshCartFromServer() {
+    var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) ? window.Shopify.routes.root : '/';
+    fetch(root + '?sections=cart-drawer,cart-icon-bubble', {
+      cache: 'no-store',
+      headers: { Accept: 'application/json' }
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (sections) {
+        if (sections) return syncCartAndDrawer(sections, false);
+        return fetch(root + 'cart.js', { cache: 'no-store', headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (cart) { if (cart) applyCartCount(cart.item_count); });
+      })
+      .catch(function () {});
+  }
+
+  window.addEventListener('pageshow', function (event) {
+    var navEntries = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+    var isBackForward = navEntries && navEntries[0] && navEntries[0].type === 'back_forward';
+    if (event.persisted || isBackForward) {
+      refreshCartFromServer();
+    }
+  });
 })();
