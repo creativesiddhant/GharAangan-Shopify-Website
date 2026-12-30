@@ -340,6 +340,36 @@
       position: static;
     }
   }
+  /* GA: Tablet landscape (990px–1199px) single-row fit */
+  @media screen and (min-width: 990px) and (max-width: 1199px) {
+    .ga-header__inner {
+      gap: 14px;
+      height: 88px;
+    }
+    .ga-header__logo-img {
+      height: 72px;
+      max-width: 160px;
+    }
+    .ga-header__search {
+      flex: 1 1 170px;
+      min-width: 140px;
+      max-width: 260px;
+      padding-left: 14px;
+    }
+    .ga-header__nav {
+      gap: 14px;
+    }
+    .ga-header__nav-link {
+      font-size: 15px;
+    }
+    .ga-header__cart {
+      padding: 0 12px;
+      gap: 6px;
+    }
+    .ga-header__cart-label {
+      display: none;
+    }
+  }
 </style>
 <header class="ga-header{% if section.settings.sticky %} is-sticky{% endif %}" id="GaHeader">
   <div class="ga-container ga-header__inner">

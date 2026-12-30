@@ -718,3 +718,28 @@ ga-sticky-atc[data-visible] {
     top: 96px;
   }
 }
+
+/* GA: Tablet portrait & landscape PDP polish (placed last to win cascade) */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .ga-pdp__gallery-wrap {
+    max-width: 520px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 750px) and (max-width: 1199px) {
+  body.ga-theme.template-product {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media screen and (min-width: 990px) and (max-width: 1279px) {
+  .ga-pdp__grid {
+    grid-template-columns: 48% 1fr;
+    gap: 28px;
+  }
+  .ga-pdp__packs--ghee {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

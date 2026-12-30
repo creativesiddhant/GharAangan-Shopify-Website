@@ -78,6 +78,20 @@
     text-align: center;
     line-height: 1.15;
   }
+  /* GA: Tablet portrait centered category row */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .ga-catrow__track {
+      justify-content: center;
+      gap: 20px;
+    }
+    .ga-catrow__item {
+      flex: 0 0 96px;
+    }
+    .ga-catrow__img-wrap {
+      width: 96px;
+      height: 96px;
+    }
+  }
   @media screen and (min-width: 990px) {
     .ga-catrow__track {
       justify-content: center;

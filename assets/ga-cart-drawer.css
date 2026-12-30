@@ -1060,3 +1060,21 @@ cart-items:not(.is-empty) .ga-cart-empty-page {
   color: var(--ga-leaf);
   white-space: nowrap;
 }
+
+/* GA: 48px minimum touch targets on tablet touchscreens */
+@media (pointer: coarse) and (min-width: 750px) {
+  .ga-ptabs__chip,
+  .ga-pcard__chip {
+    min-height: 48px;
+  }
+  cart-drawer .ga-cd-close,
+  .ga-remove-btn {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+  }
+  .ga-cd-upsell__btn {
+    min-height: 48px;
+  }
+}

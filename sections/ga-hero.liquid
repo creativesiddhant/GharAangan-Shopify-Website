@@ -158,6 +158,18 @@
       padding-block: 56px 96px;
     }
   }
+  /* GA: Tablet landscape/portrait hero height & 48px touch arrows */
+  @media screen and (min-width: 750px) and (max-width: 1279px) {
+    .ga-hero__img,
+    .ga-hero__placeholder {
+      max-height: clamp(340px, 60vh, 560px);
+      object-fit: cover;
+    }
+    .ga-hero__arrow {
+      width: 48px;
+      height: 48px;
+    }
+  }
 </style>
 <section class="ga-hero" aria-label="Featured highlights" data-ga-hero>
   <h1 class="visually-hidden">{{ shop.name | escape }} — Pure A2 Desi Pahadi Ghee &amp; Uttarakhand Foods</h1>

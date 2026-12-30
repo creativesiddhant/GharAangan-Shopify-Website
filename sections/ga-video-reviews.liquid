@@ -123,6 +123,12 @@
     font-weight: 700;
     text-align: left;
   }
+  /* GA: Tablet portrait 3-up video tile carousel */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .ga-vrev__track {
+      grid-auto-columns: calc(33.333% - 8px);
+    }
+  }
   @media screen and (min-width: 990px) {
     .ga-vrev__carousel {
       max-width: var(--ga-max-width);
